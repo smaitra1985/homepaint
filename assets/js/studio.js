@@ -105,7 +105,7 @@
     [
       "studioViewport", "studioCanvas", "stageEmpty", "fileInput", "replaceInput",
       "sampleStrip", "statusBar", "statusText", "brushCursor",
-      "polygonBar", "polyCount", "polyCloseBtn", "polyUndoBtn", "polyCancelBtn",
+      "polygonBar", "polyCount", "polyWallName", "polyDesignSelect", "polyCloseBtn", "polyUndoBtn", "polyCancelBtn",
       "baOverlay", "baDivider", "sbsView", "sbsOrig", "sbsAfter",
       "zoomReadout", "btnFit", "btnZoomIn", "btnZoomOut", "btnFullscreen", "fsExitBtn",
       "btnUndo", "btnRedo", "btnRotateLeft", "btnRotateRight",
@@ -113,7 +113,7 @@
       "layersList", "btnAddLayer", "chkShowOverlay",
       "wallTabsList", "btnQuickAddWall",
       "brushSizeRange", "brushSizeVal", "opacityRange", "opacityVal",
-      "featherRange", "featherVal", "finishSelect", "brushDescText",
+      "featherRange", "featherVal", "finishSelect", "wallDesignSelect", "quickDesignSelect", "brushDescText",
       "svCanvas", "svDot", "hueCanvas", "hueDot", "svWrap", "hueWrap",
       "activeColourBox", "activeColourHexText", "activeColourNameText",
       "hexInput", "btnApplyHex", "btnToggleFav",
@@ -186,6 +186,7 @@
       hex: HP.normalizeHex(hex) || "#2A4B3C",
       opacity: state.opacity,
       finish: state.finish,
+      pattern: "solid", // solid | roller | sponge | brushed | stripes | stucco
       visible: true,
       maskCanvas,
       maskCtx: maskCanvas.getContext("2d", { willReadFrequently: true }),
@@ -226,6 +227,11 @@
       el.opacityVal.textContent = Math.round(layer.opacity * 100) + "%";
     }
     if (el.finishSelect) el.finishSelect.value = layer.finish;
+    const pat = layer.pattern || "solid";
+    if (el.wallDesignSelect) el.wallDesignSelect.value = pat;
+    if (el.quickDesignSelect) el.quickDesignSelect.value = pat;
+    if (el.polyDesignSelect) el.polyDesignSelect.value = pat;
+    if (el.polyWallName) el.polyWallName.textContent = `Wall: ${layer.name} (${layer.hex})`;
     renderLayers();
     if (state.imgLoaded) {
       setStatus(`Painting: ${layer.name} (${layer.hex}) — Pick a different wall tab above to use another colour.`);
@@ -306,7 +312,7 @@
         <span class="layer-swatch" style="background:${l.hex};"></span>
         <div class="layer-info">
           <div class="layer-name">${HP.escapeHtml(l.name)}</div>
-          <div class="layer-meta">${l.hex} · ${Math.round(l.opacity * 100)}% · ${l.finish}</div>
+          <div class="layer-meta">${l.hex} · ${Math.round(l.opacity * 100)}% · ${l.pattern || "solid"} · ${l.finish}</div>
         </div>
         <button type="button" class="layer-icon-btn" data-action="vis" title="${l.visible ? "Hide wall" : "Show wall"}">${l.visible ? "👁" : "⊘"}</button>
         <button type="button" class="layer-icon-btn" data-action="rename" title="Rename wall">✎</button>
@@ -372,6 +378,7 @@
           hex: l.hex,
           opacity: l.opacity,
           finish: l.finish,
+          pattern: l.pattern || "solid",
           visible: l.visible,
           hasPaint: l.hasPaint,
           maskCopy: copy
@@ -394,6 +401,7 @@
         hex: s.hex,
         opacity: s.opacity,
         finish: s.finish,
+        pattern: s.pattern || "solid",
         visible: s.visible,
         hasPaint: s.hasPaint,
         maskCanvas,
@@ -588,6 +596,7 @@
         const tLum = 0.299 * t.r + 0.587 * t.g + 0.114 * t.b;
         const isLightPaint = tLum > 190;
         const strength = layer.opacity;
+        const pat = layer.pattern || "solid";
         const sheenBoost = layer.finish === "gloss" ? 0.16 : layer.finish === "satin" ? 0.08 : layer.finish === "eggshell" ? 0.03 : 0;
 
         for (let i = 0; i < out.length; i += 4) {
@@ -607,9 +616,44 @@
             lightFactor = 0.22 + Math.min(1.38, lightFactor) * 0.80;
           }
 
-          let pr = t.r * lightFactor;
-          let pg = t.g * lightFactor;
-          let pb = t.b * lightFactor;
+          // Per-wall procedural brush design / texture modulation (exported cleanly in JPG!)
+          let patDelta = 0;
+          if (pat !== "solid") {
+            const pIdx = i >> 2;
+            const px = pIdx % w;
+            const py = (pIdx - px) / w;
+            if (pat === "roller") {
+              // Subtle roller-nap stipple & gentle vertical lap feel
+              const h1 = Math.sin(px * 1.7 + py * 0.9) * Math.cos(py * 1.9 - px * 0.4);
+              const lap = Math.sin(px * 0.09) * 0.25;
+              patDelta = (h1 * 0.7 + lap) * 14;
+            } else if (pat === "sponge") {
+              // Organic mottled limewash / sponge clouding
+              const cloud = Math.sin(px * 0.055 + Math.cos(py * 0.04) * 2.1) +
+                            Math.cos(py * 0.065 + Math.sin(px * 0.05) * 1.8) +
+                            Math.sin((px + py) * 0.14) * 0.45;
+              patDelta = cloud * 13;
+            } else if (pat === "brushed") {
+              // Artisan cross-hatch brushwork lines
+              const v = Math.sin(px * 0.48 + Math.sin(py * 0.07) * 1.6);
+              const hz = Math.sin(py * 0.36 + Math.cos(px * 0.05) * 1.4) * 0.55;
+              patDelta = (v * 0.65 + hz) * 14;
+            } else if (pat === "stripes") {
+              // Elegant subtle tone-on-tone vertical accent stripes
+              const stripe = ((Math.floor(px / 34)) % 2 === 0) ? 1 : -1;
+              patDelta = stripe * 15;
+            } else if (pat === "stucco") {
+              // Fine tactile plaster / sandstone grit
+              const hash = ((px * 374761393 + py * 668265263) ^ (px * py)) & 255;
+              const fine = (hash / 127.5 - 1);
+              const wave = Math.sin(px * 0.12) * Math.cos(py * 0.11) * 0.4;
+              patDelta = (fine * 0.78 + wave) * 18;
+            }
+          }
+
+          let pr = t.r * lightFactor + patDelta;
+          let pg = t.g * lightFactor + patDelta;
+          let pb = t.b * lightFactor + patDelta;
 
           // Subtle micro-highlight sheen for satin / semi-gloss finishes
           if (sheenBoost > 0 && lum > refLum) {
@@ -975,6 +1019,9 @@
     if (state.tool === "polygon" && state.polyPts.length > 0) {
       el.polygonBar.classList.remove("hidden");
       el.polyCount.textContent = `${state.polyPts.length} pts`;
+      const al = getActiveLayer();
+      if (al && el.polyWallName) el.polyWallName.textContent = `Wall: ${al.name} (${al.hex})`;
+      if (al && el.polyDesignSelect) el.polyDesignSelect.value = al.pattern || "solid";
     } else {
       el.polygonBar.classList.add("hidden");
     }
@@ -1045,12 +1092,18 @@
 
     c.addEventListener("pointermove", (e) => {
       if (!state.imgLoaded) return;
-      // Update brush cursor preview on non-touch desktop
+      // Update shape-aware brush cursor preview on non-touch desktop
       if (e.pointerType === "mouse" && state.viewMode === "edit" && (state.tool === "brush" || state.tool === "eraser")) {
-        const sizePx = Math.max(8, state.brushSize * state.zoom);
+        const bt = state.tool === "eraser" ? "round" : (state.brushType || "flat");
+        const basePx = Math.max(10, state.brushSize * state.zoom);
+        let cw = basePx, ch = basePx;
+        if (bt === "roller") { cw = basePx * 1.45; ch = Math.max(12, basePx * 0.56); }
+        else if (bt === "trim") { cw = basePx * 1.3; ch = Math.max(8, basePx * 0.34); }
+        else if (bt === "fan") { cw = basePx * 1.4; ch = Math.max(10, basePx * 0.72); }
+        el.brushCursor.className = `brush-cursor shape-${bt}`;
         el.brushCursor.style.display = "block";
-        el.brushCursor.style.width = sizePx + "px";
-        el.brushCursor.style.height = sizePx + "px";
+        el.brushCursor.style.width = cw + "px";
+        el.brushCursor.style.height = ch + "px";
         el.brushCursor.style.left = e.clientX + "px";
         el.brushCursor.style.top = e.clientY + "px";
       } else {
@@ -1624,6 +1677,7 @@
       cname: findColourName(l.hex),
       rgb: HP.hexToRgb(l.hex),
       finish: l.finish,
+      pattern: l.pattern || "solid",
       opacity: Math.round(l.opacity * 100) + "%"
     }));
     const h = 340 + items.length * rowH + 100;
@@ -1692,8 +1746,8 @@
       ctx.fillText(`rgb(${it.rgb.r}, ${it.rgb.g}, ${it.rgb.b})`, 730, y + 68);
 
       ctx.fillStyle = "#1F2421";
-      ctx.font = '600 17px -apple-system, sans-serif';
-      ctx.fillText(`${it.finish} · ${it.opacity}`, 940, y + 54);
+      ctx.font = '600 16px -apple-system, sans-serif';
+      ctx.fillText(`${it.finish} · ${it.pattern} · ${it.opacity}`, 920, y + 54);
 
       y += rowH;
     });
@@ -1914,6 +1968,23 @@
         renderLayers();
         scheduleRender();
       }
+    });
+
+    // Keep all 3 Wall Brush Design / Texture pickers synchronized for the selected wall
+    function applyWallDesign(val) {
+      const al = getActiveLayer();
+      if (!al) return;
+      al.pattern = val;
+      if (el.wallDesignSelect) el.wallDesignSelect.value = val;
+      if (el.quickDesignSelect) el.quickDesignSelect.value = val;
+      if (el.polyDesignSelect) el.polyDesignSelect.value = val;
+      state.compDirty = true;
+      renderLayers();
+      scheduleRender();
+      HP.showToast(`${al.name}: ${val} brush design applied`);
+    }
+    [el.wallDesignSelect, el.quickDesignSelect, el.polyDesignSelect].forEach((sel) => {
+      if (sel) sel.addEventListener("change", () => applyWallDesign(sel.value));
     });
     el.chkShowOverlay.addEventListener("change", () => {
       state.showOverlay = el.chkShowOverlay.checked;

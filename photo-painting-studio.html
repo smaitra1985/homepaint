@@ -131,6 +131,17 @@
                 <option value="gloss">Semi-Gloss</option>
               </select>
             </div>
+            <div class="form-group mb-1">
+              <label for="wallDesignSelect" class="form-label" style="font-size:0.8rem;">Wall Brush Design / Texture</label>
+              <select id="wallDesignSelect" class="form-control" style="min-height:38px;padding:6px 10px;font-size:0.85rem;">
+                <option value="solid">Smooth Solid Paint</option>
+                <option value="roller">Roller Stipple Texture</option>
+                <option value="sponge">Sponge / Limewash Cloud</option>
+                <option value="brushed">Artisan Cross-Brushed</option>
+                <option value="stripes">Subtle Vertical Stripes</option>
+                <option value="stucco">Sand / Stucco Texture</option>
+              </select>
+            </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;margin:8px 0 4px;cursor:pointer;">
               <input type="checkbox" id="chkShowOverlay" /> Highlight active selection mask
             </label>
@@ -181,6 +192,14 @@
             <span class="wall-tabs-label">Walls:</span>
             <div id="wallTabsList" style="display:flex;align-items:center;gap:6px;"></div>
             <button type="button" id="btnQuickAddWall" class="wall-tab-add">+ Add Wall</button>
+            <select id="quickDesignSelect" aria-label="Brush design for selected wall" title="Change brush design texture for selected wall" style="margin-left:auto;padding:5px 8px;border-radius:999px;border:1.5px solid var(--border-strong);background:#fff;font-size:0.74rem;font-weight:700;color:var(--forest-dark);flex-shrink:0;">
+              <option value="solid">Design: Solid</option>
+              <option value="roller">Design: Roller</option>
+              <option value="sponge">Design: Sponge</option>
+              <option value="brushed">Design: Brushed</option>
+              <option value="stripes">Design: Stripes</option>
+              <option value="stucco">Design: Stucco</option>
+            </select>
           </div>
 
           <div class="stage-viewport" id="studioViewport">
@@ -206,12 +225,27 @@
               </div>
             </div>
 
-            <!-- Polygon Active Bar -->
-            <div id="polygonBar" class="polygon-bar hidden">
-              <span id="polyCount">0 pts</span>
-              <button type="button" id="polyCloseBtn">Close Polygon</button>
-              <button type="button" id="polyUndoBtn" class="cancel">Undo pt</button>
-              <button type="button" id="polyCancelBtn" class="cancel">Cancel</button>
+            <!-- Polygon Active Side Pop-up (stays out of the way of top walls & ceiling) -->
+            <div id="polygonBar" class="polygon-bar hidden" role="dialog" aria-label="Polygon selection controls">
+              <div class="polygon-bar-header">
+                <span>Polygon</span>
+                <span id="polyCount">0 pts</span>
+              </div>
+              <div id="polyWallName" class="polygon-bar-wall">Wall: Back Wall</div>
+              <label style="font-size:0.7rem;color:rgba(255,255,255,0.8);display:block;">
+                Brush Design
+                <select id="polyDesignSelect" style="margin-top:3px;">
+                  <option value="solid">Smooth Solid</option>
+                  <option value="roller">Roller Texture</option>
+                  <option value="sponge">Sponge / Cloud</option>
+                  <option value="brushed">Cross-Brushed</option>
+                  <option value="stripes">Vertical Stripes</option>
+                  <option value="stucco">Sand / Stucco</option>
+                </select>
+              </label>
+              <button type="button" id="polyCloseBtn">✓ Close Polygon</button>
+              <button type="button" id="polyUndoBtn" class="cancel">↶ Undo Point</button>
+              <button type="button" id="polyCancelBtn" class="cancel">✕ Cancel</button>
             </div>
 
             <!-- Upload Empty State -->
