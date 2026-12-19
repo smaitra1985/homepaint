@@ -17,31 +17,101 @@ window.HP_DATA = (function () {
     "Blue", "Green", "Yellow", "Pink", "Purple", "Red", "Orange", "Neutral"
   ];
 
-  // Sample photos available immediately inside the Photo Painting Studio
+  // ALL 13 original local photos available immediately inside the Photo Painting Studio
+  // (CORS-free same-origin files so JPG download always works cleanly)
   const STUDIO_SAMPLES = [
+    // ---- Interior Ready-Made Photos (10) ----
     {
       id: "living",
-      label: "Living Room",
+      label: "Minimal Living Room",
+      group: "Interior",
       src: "assets/images/sample-living-room.jpg",
       alt: "Bright modern living room with clean flat off-white back and side walls ready to paint"
     },
     {
+      id: "hero-living",
+      label: "Warm Cream Living",
+      group: "Interior",
+      src: "assets/images/hero-living-room.jpg",
+      alt: "Sunlit warm minimalist living room with cream walls, forest green sofa, and terracotta cushions"
+    },
+    {
+      id: "luxury-living",
+      label: "Luxury Fluted Lounge",
+      group: "Interior",
+      src: "assets/images/int-luxury-living.jpg",
+      alt: "Luxury contemporary Indian living room with warm cream walls and deep forest green accent"
+    },
+    {
+      id: "small-living",
+      label: "Small Apartment Living",
+      group: "Interior",
+      src: "assets/images/int-small-living.jpg",
+      alt: "Compact urban living room painted in airy beige and soft sage green two-tone walls"
+    },
+    {
+      id: "traditional-indian",
+      label: "Traditional Indian Room",
+      group: "Interior",
+      src: "assets/images/int-traditional-indian.jpg",
+      alt: "Traditional Indian living room with ivory walls, terracotta alcove, and carved teak table"
+    },
+    {
       id: "bedroom",
-      label: "Master Bedroom",
+      label: "Modern Bedroom",
+      group: "Interior",
       src: "assets/images/sample-bedroom.jpg",
       alt: "Minimalist master bedroom with clear flat cream accent wall behind upholstered bed"
     },
     {
+      id: "master-bedroom",
+      label: "Sage Master Bedroom",
+      group: "Interior",
+      src: "assets/images/int-master-bedroom.jpg",
+      alt: "Serene master bedroom with muted sage-green accent wall and warm off-white side walls"
+    },
+    {
+      id: "kids-bedroom",
+      label: "Kids Bedroom",
+      group: "Interior",
+      src: "assets/images/int-kids-bedroom.jpg",
+      alt: "Cheerful children bedroom with soft sky blue and warm cream two-tone walls"
+    },
+    {
+      id: "dining-room",
+      label: "Terracotta Dining Room",
+      group: "Interior",
+      src: "assets/images/int-dining-room.jpg",
+      alt: "Warm modern dining room with muted terracotta accent wall, ivory ceiling, and walnut table"
+    },
+    {
+      id: "home-office",
+      label: "Home Office / Study",
+      group: "Interior",
+      src: "assets/images/int-home-office.jpg",
+      alt: "Calm modern home office with matte slate-green walls, oak desk, and cream bookshelves"
+    },
+    // ---- Exterior Ready-Made Photos (3) ----
+    {
       id: "exterior-modern",
-      label: "Modern House Exterior",
+      label: "2-Floor Modern Exterior",
+      group: "Exterior",
       src: "assets/images/hero-exterior-indian.jpg",
       alt: "Contemporary two-storey Indian house front elevation with smooth plastered walls"
     },
     {
       id: "exterior-small",
-      label: "Small House Front",
+      label: "Single-Floor House Front",
+      group: "Exterior",
       src: "assets/images/ext-single-floor.jpg",
       alt: "Single-floor small Indian house front elevation with veranda and smooth painted facade"
+    },
+    {
+      id: "exterior-villa",
+      label: "Luxury Garden Villa",
+      group: "Exterior",
+      src: "assets/images/ext-villa.jpg",
+      alt: "Luxury modern villa exterior with ivory stucco walls, olive stone accent, and terracotta eaves"
     }
   ];
 
@@ -72,7 +142,7 @@ window.HP_DATA = (function () {
       accent: { name: "Brushed Gold", hex: "#B89352" },
       finish: "Royal Silk / Soft Sheen",
       matching: ["Veined Marble & Teak", "Charcoal & Champagne"],
-      sample: "living",
+      sample: "luxury-living",
       desc: "Pairs creamy perimeter walls with a dramatic dark green feature wall for effortless luxury."
     },
     {
@@ -86,7 +156,7 @@ window.HP_DATA = (function () {
       accent: { name: "Natural Oak", hex: "#B08968" },
       finish: "Eggshell Matte",
       matching: ["Crisp White Ceiling", "Light Grey Rug"],
-      sample: "living",
+      sample: "small-living",
       desc: "Soft low-contrast two-colour wall paint combination makes small living rooms feel taller and brighter."
     },
     {
@@ -100,7 +170,7 @@ window.HP_DATA = (function () {
       accent: { name: "Clay Linen", hex: "#C28B72" },
       finish: "Washable Matte",
       matching: ["Warm Walnut Furniture", "Cream Curtains"],
-      sample: "bedroom",
+      sample: "master-bedroom",
       desc: "A restful botanical accent wall behind the headboard encourages calm mornings and cozy evenings."
     },
     {
@@ -128,7 +198,7 @@ window.HP_DATA = (function () {
       accent: { name: "Honey Birch", hex: "#D6A76C" },
       finish: "Stain-Resistant Washable Emulsion",
       matching: ["Mustard Toy Bins", "Cloud White Trim"],
-      sample: "bedroom",
+      sample: "kids-bedroom",
       desc: "Cheerful without overstimulating — durable washable paint keeps scuffs easy to wipe away."
     },
     {
@@ -184,7 +254,7 @@ window.HP_DATA = (function () {
       accent: { name: "Dark Walnut", hex: "#5C4033" },
       finish: "Washable Soft Matte",
       matching: ["Rattan Pendant", "Cream Table Linen"],
-      sample: "living",
+      sample: "dining-room",
       desc: "Warm clay tones stimulate conversation and glow beautifully beneath evening dining pendants."
     },
     {
@@ -226,7 +296,7 @@ window.HP_DATA = (function () {
       accent: { name: "Aged Brass", hex: "#AE894B" },
       finish: "Matte / Eggshell",
       matching: ["Charcoal Chair", "Indoor Greenery"],
-      sample: "living",
+      sample: "home-office",
       desc: "Makes video-call backgrounds look composed and architectural while staying soothing all day."
     },
     {
@@ -282,7 +352,7 @@ window.HP_DATA = (function () {
       accent: { name: "Antique Brass", hex: "#B58E47" },
       finish: "Rich Matte / Silk Emulsion",
       matching: ["Carved Teakwood", "Handloom Cushions"],
-      sample: "living",
+      sample: "traditional-indian",
       desc: "Honours classic Indian craftsmanship by pairing luminous ivory walls with earthy terracotta arches."
     },
     {
@@ -378,7 +448,7 @@ window.HP_DATA = (function () {
       secondary: { name: "Olive Stone", hex: "#5C684F" },
       accent: { name: "Terracotta Eaves", hex: "#A86144" },
       finish: "Premium Weather-Shield Matte",
-      sample: "exterior-modern",
+      sample: "exterior-villa",
       desc: "Mediterranean-inspired villa palette that harmonizes effortlessly with lawns and tropical palms."
     },
     {
@@ -591,6 +661,66 @@ window.HP_DATA = (function () {
         { room: "Window Frames", color: "Espresso Brown", hex: "#4B3B31", finish: "Satin Enamel" }
       ],
       main: "#F2EFE6", secondary: "#5C684F", accent: "#A86144", sample: "exterior-modern"
+    },
+    {
+      id: "proj-dining-terracotta",
+      title: "Warm Terracotta Dining & Study",
+      style: "Earthy Modern",
+      img: "assets/images/int-dining-room.jpg",
+      alt: "Warm dining room with muted terracotta accent wall, soft ivory ceiling, and walnut furniture",
+      summary: "Inviting clay dining walls paired with focused slate-green study walls for balanced open-plan living.",
+      rooms: [
+        { room: "Dining Feature Wall", color: "Terracotta-N", hex: "#924B3F", finish: "Soft Matte" },
+        { room: "Adjacent Walls", color: "Soft Ivory", hex: "#F2ECE0", finish: "Eggshell" },
+        { room: "Home Office", color: "Slate Green", hex: "#50615A", finish: "Dead-Flat" },
+        { room: "Ceiling", color: "Pure Ivory", hex: "#F3EEDD", finish: "Ceiling Matte" }
+      ],
+      main: "#F2ECE0", secondary: "#924B3F", accent: "#50615A", sample: "dining-room"
+    },
+    {
+      id: "proj-kids-family",
+      title: "Bright Family & Kids Bedroom Suite",
+      style: "Fresh & Washable",
+      img: "assets/images/int-kids-bedroom.jpg",
+      alt: "Cheerful modern children bedroom painted in soft sky blue and warm cream two-tone walls",
+      summary: "Stain-resistant joyful blues and serene sage bedrooms balanced with soft off-white ceilings.",
+      rooms: [
+        { room: "Kids Upper Wall", color: "Soft Cream", hex: "#F5F0E3", finish: "Washable Matte" },
+        { room: "Kids Lower Wall", color: "Light Sky", hex: "#C4DEE8", finish: "Satin Washable" },
+        { room: "Master Bedroom", color: "Muted Sage", hex: "#6F8374", finish: "Washable Matte" },
+        { room: "Guest Wall", color: "Foam White", hex: "#F5EADB", finish: "Eggshell" }
+      ],
+      main: "#F5F0E3", secondary: "#C4DEE8", accent: "#6F8374", sample: "kids-bedroom"
+    },
+    {
+      id: "proj-executive-home",
+      title: "Executive Home Office & Lounge",
+      style: "Contemporary Luxury",
+      img: "assets/images/int-home-office.jpg",
+      alt: "Calm modern home office with matte slate-green walls, oak desk, and cream bookshelves",
+      summary: "Video-call-ready slate green study linked seamlessly with a dramatic forest green lounge panel.",
+      rooms: [
+        { room: "Study Walls", color: "Slate Green", hex: "#50615A", finish: "Matte" },
+        { room: "Lounge Feature", color: "Deep Pine", hex: "#1F3B30", finish: "Royal Silk" },
+        { room: "Hall & Shelves", color: "Alabaster", hex: "#EDEAE0", finish: "Eggshell" },
+        { room: "Trim Accent", color: "Aged Brass Tone", hex: "#AE894B", finish: "Satin" }
+      ],
+      main: "#EDEAE0", secondary: "#50615A", accent: "#1F3B30", sample: "home-office"
+    },
+    {
+      id: "proj-compact-front",
+      title: "Single-Floor Small House Exterior",
+      style: "Budget Indian Elevation",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Small single-floor Indian house front elevation with cream walls, terracotta accent, and charcoal trim",
+      summary: "Stretches a compact frontage visually with sun-smart cream walls, earthy clay bands, and dark window trim.",
+      rooms: [
+        { room: "Main Facade", color: "Ivory Cream", hex: "#F3ECDF", finish: "Exterior Matte" },
+        { room: "Veranda Accent", color: "Muted Terracotta", hex: "#BC6D50", finish: "Weatherproof" },
+        { room: "Window Frames", color: "Charcoal Trim", hex: "#3A3F3D", finish: "Satin Enamel" },
+        { room: "Plinth Base", color: "Stone Grey", hex: "#7D7B75", finish: "Anti-Damp Matte" }
+      ],
+      main: "#F3ECDF", secondary: "#BC6D50", accent: "#3A3F3D", sample: "exterior-small"
     }
   ];
 

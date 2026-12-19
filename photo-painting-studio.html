@@ -202,6 +202,7 @@
               <button type="button" class="view-tab" data-view="sidebyside" role="tab">Side by Side</button>
             </div>
             <div class="stage-actions">
+              <button type="button" id="btnOpenSamplesModal" class="mini-btn">🖼️ 13 Samples</button>
               <button type="button" id="btnFullscreen" class="mini-btn">⛶ Fullscreen</button>
               <button type="button" id="btnOpenExport" class="btn btn-terracotta btn-sm">Download JPG</button>
             </div>
@@ -257,7 +258,12 @@
                   Choose Photo from Device
                   <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
                 </label>
-                <p class="help-text mt-2 mb-1">Or try a ready sample photo right now:</p>
+                <p class="help-text mt-2 mb-1">Or pick from <strong>13 ready-made interior &amp; exterior photos</strong>:</p>
+                <div class="sample-filter-tabs" id="sampleFilterTabs">
+                  <button type="button" class="fam-pill active" data-sgrp="All">All (13)</button>
+                  <button type="button" class="fam-pill" data-sgrp="Interior">Interior (10)</button>
+                  <button type="button" class="fam-pill" data-sgrp="Exterior">Exterior (3)</button>
+                </div>
                 <div id="sampleStrip" class="sample-strip"></div>
               </div>
             </div>
@@ -447,6 +453,24 @@
 
   <!-- Brush Cursor Ring -->
   <div id="brushCursor" class="brush-cursor" aria-hidden="true"></div>
+
+  <!-- Ready-Made Photos Modal (switch rooms or exteriors anytime) -->
+  <div id="samplesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="samplesModalTitle">
+    <div class="modal" style="width:min(100%, 860px);">
+      <div class="modal-header">
+        <h3 id="samplesModalTitle" class="mb-0">Ready-Made Interior &amp; Exterior Photos (13)</h3>
+        <button type="button" id="btnCloseSamples" class="modal-close" aria-label="Close samples gallery">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sample-filter-tabs mb-2" id="modalSampleTabs" style="justify-content:flex-start;">
+          <button type="button" class="fam-pill active" data-msgrp="All">All (13)</button>
+          <button type="button" class="fam-pill" data-msgrp="Interior">Interior (10)</button>
+          <button type="button" class="fam-pill" data-msgrp="Exterior">Exterior (3)</button>
+        </div>
+        <div id="modalSampleGrid" class="sample-strip" style="max-height:58vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Export Modal -->
   <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">

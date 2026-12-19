@@ -104,7 +104,8 @@
   function cacheElements() {
     [
       "studioViewport", "studioCanvas", "stageEmpty", "fileInput", "replaceInput",
-      "sampleStrip", "statusBar", "statusText", "brushCursor",
+      "sampleStrip", "sampleFilterTabs", "btnOpenSamplesModal", "samplesModal", "btnCloseSamples", "modalSampleTabs", "modalSampleGrid",
+      "statusBar", "statusText", "brushCursor",
       "polygonBar", "polyCount", "polyWallName", "polyDesignSelect", "polyCloseBtn", "polyUndoBtn", "polyCancelBtn",
       "baOverlay", "baDivider", "sbsView", "sbsOrig", "sbsAfter",
       "zoomReadout", "btnFit", "btnZoomIn", "btnZoomOut", "btnFullscreen", "fsExitBtn",
@@ -1578,20 +1579,64 @@
     HP.showToast(`Applied palette: ${label || "Custom"}`);
   }
 
-  // ---- Sample Strip ----
-  function renderSamples() {
-    el.sampleStrip.innerHTML = DATA.STUDIO_SAMPLES.map((s) => `
-      <button type="button" class="sample-card" data-sample-id="${s.id}">
+  // ---- Sample Strip & Modal Gallery (all 13 interior & exterior photos) ----
+  function renderSampleGrid(targetEl, group, onPick) {
+    if (!targetEl) return;
+    const list = group === "All"
+      ? DATA.STUDIO_SAMPLES
+      : DATA.STUDIO_SAMPLES.filter((s) => s.group === group);
+    targetEl.innerHTML = list.map((s) => `
+      <button type="button" class="sample-card" data-sample-id="${s.id}" title="${HP.escapeHtml(s.label)} (${s.group})">
         <img src="${s.src}" alt="${HP.escapeHtml(s.alt)}" loading="lazy" />
         <span>${HP.escapeHtml(s.label)}</span>
       </button>
     `).join("");
-    el.sampleStrip.querySelectorAll(".sample-card").forEach((btn) => {
+    targetEl.querySelectorAll(".sample-card").forEach((btn) => {
       btn.addEventListener("click", () => {
         const s = DATA.STUDIO_SAMPLES.find((x) => x.id === btn.getAttribute("data-sample-id"));
-        if (s) loadSamplePhoto(s.src, s.label);
+        if (s) {
+          loadSamplePhoto(s.src, s.label);
+          if (onPick) onPick();
+        }
       });
     });
+  }
+
+  function renderSamples() {
+    renderSampleGrid(el.sampleStrip, "All");
+    if (el.sampleFilterTabs) {
+      el.sampleFilterTabs.querySelectorAll("[data-sgrp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el.sampleFilterTabs.querySelectorAll("[data-sgrp]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSampleGrid(el.sampleStrip, btn.getAttribute("data-sgrp"));
+        });
+      });
+    }
+
+    renderSampleGrid(el.modalSampleGrid, "All", () => {
+      if (el.samplesModal) el.samplesModal.classList.remove("open");
+    });
+    if (el.modalSampleTabs) {
+      el.modalSampleTabs.querySelectorAll("[data-msgrp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el.modalSampleTabs.querySelectorAll("[data-msgrp]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSampleGrid(el.modalSampleGrid, btn.getAttribute("data-msgrp"), () => {
+            if (el.samplesModal) el.samplesModal.classList.remove("open");
+          });
+        });
+      });
+    }
+    if (el.btnOpenSamplesModal && el.samplesModal) {
+      el.btnOpenSamplesModal.addEventListener("click", () => el.samplesModal.classList.add("open"));
+    }
+    if (el.btnCloseSamples && el.samplesModal) {
+      el.btnCloseSamples.addEventListener("click", () => el.samplesModal.classList.remove("open"));
+      el.samplesModal.addEventListener("click", (e) => {
+        if (e.target === el.samplesModal) el.samplesModal.classList.remove("open");
+      });
+    }
   }
 
   // ---- Export Actual Working JPG + Colour Information Sheet ----
@@ -2119,6 +2164,7 @@
         state.spaceDown = true;
       } else if (e.key === "Escape") {
         el.exportModal.classList.remove("open");
+        if (el.samplesModal) el.samplesModal.classList.remove("open");
         if (el.studioViewport.classList.contains("fullscreen")) {
           el.studioViewport.classList.remove("fullscreen");
           setTimeout(fitToScreen, 60);
