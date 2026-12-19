@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colour Combination Generator — Two &amp; Three Colour Wall Palettes | HomePaint</title>
+  <meta name="description" content="Generate balanced complementary, analogous, monochromatic, triadic, warm, cool, luxury, minimalist, traditional Indian, two-colour, and three-colour wall paint combinations. Lock colours, copy HEX codes, save locally, download palette cards, or apply directly to your photo." />
+  <link rel="canonical" href="https://homepaint.example/colour-combination-generator.html" />
+  <meta property="og:title" content="Colour Combination Generator — HomePaint" />
+  <meta property="og:description" content="Create custom wall paint colour combinations, lock favourites, download palette cards, and apply them to your room photo." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .gen-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) {
+      .gen-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .gen-strip.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .gen-strip.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .gen-col {
+      min-height: 220px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease;
+    }
+    @media (min-width: 768px) {
+      .gen-col { min-height: 310px; }
+    }
+    .gen-col-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .gen-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(128,128,128,0.35);
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(6px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gen-hex-btn {
+      background: none;
+      border: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Colour Combination Generator</span>
+        </nav>
+        <span class="eyebrow">11 Harmony &amp; Home Style Modes</span>
+        <h1>Wall Colour Combination Generator</h1>
+        <p class="lead mb-0">Generate balanced two-colour, three-colour, warm, cool, luxury, minimalist, or traditional Indian house palettes. Lock colours you love, tweak any swatch, copy HEX codes, save locally, download a palette card, or apply directly to your photo.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="panel mb-3">
+          <div class="form-row cols-3" style="align-items:end;">
+            <div class="form-group mb-0">
+              <label for="genMode" class="form-label">Harmony / Combination Style</label>
+              <select id="genMode" class="form-control">
+                <option value="two">Two-Colour Wall Combination</option>
+                <option value="three" selected>Three-Colour Wall Combination</option>
+                <option value="complementary">Complementary Colours</option>
+                <option value="analogous">Analogous Colours</option>
+                <option value="monochromatic">Monochromatic Colours</option>
+                <option value="triadic">Triadic Colours</option>
+                <option value="warm">Warm Colour Combinations</option>
+                <option value="cool">Cool Colour Combinations</option>
+                <option value="luxury">Luxury Combinations</option>
+                <option value="minimalist">Minimalist Combinations</option>
+                <option value="indian">Traditional Indian Combinations</option>
+              </select>
+            </div>
+            <div class="form-group mb-0">
+              <label for="baseHex" class="form-label">Base Seed Colour (optional)</label>
+              <div class="flex-wrap" style="flex-wrap:nowrap;">
+                <input type="color" id="basePicker" value="#2A4B3C" style="width:48px;height:44px;border:1px solid var(--border-strong);border-radius:8px;padding:2px;background:#fff;cursor:pointer;" aria-label="Pick base seed colour" />
+                <input type="text" id="baseHex" class="form-control mono" value="#2A4B3C" maxlength="7" aria-label="Base seed HEX" />
+              </div>
+            </div>
+            <div class="flex-wrap">
+              <button type="button" id="btnGenerate" class="btn btn-primary" style="flex:1;">↻ Generate New Palette</button>
+              <button type="button" id="btnRandom" class="btn btn-outline">Surprise Me</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="genStrip" class="gen-strip cols-3" aria-live="polite"></div>
+
+        <div class="flex-wrap mb-4">
+          <button type="button" id="btnSavePalette" class="btn btn-outline btn-sm">💾 Save Palette Locally</button>
+          <button type="button" id="btnDownloadPalette" class="btn btn-outline btn-sm">⬇ Download Palette Card (.jpg)</button>
+          <button type="button" id="btnCopyAll" class="btn btn-outline btn-sm">📋 Copy All HEX Codes</button>
+          <a id="btnApplyStudio" href="photo-painting-studio.html" class="btn btn-terracotta btn-sm">Apply Palette To My Photo →</a>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-size:1.35rem;">Saved Palettes (Stored in Your Browser)</h2>
+          <div id="savedList" class="grid grid-3 mt-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const LS_KEY = "hp_saved_generated_palettes";
+      const strip = document.getElementById("genStrip");
+      const modeSel = document.getElementById("genMode");
+      const basePicker = document.getElementById("basePicker");
+      const baseHex = document.getElementById("baseHex");
+      const applyBtn = document.getElementById("btnApplyStudio");
+      const savedList = document.getElementById("savedList");
+
+      let current = [
+        { role: "Main Wall (60%)", hex: "#F2ECE1", locked: false },
+        { role: "Secondary Wall (30%)", hex: "#2A4B3C", locked: false },
+        { role: "Accent (10%)", hex: "#B86144", locked: false }
+      ];
+
+      function rand(min, max) { return min + Math.random() * (max - min); }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function generate(useRandomSeed) {
+        const mode = modeSel.value;
+        let seedHex = HP.normalizeHex(baseHex.value) || "#2A4B3C";
+        if (useRandomSeed) {
+          seedHex = HP.hslToHex(Math.round(rand(0, 360)), Math.round(rand(22, 62)), Math.round(rand(32, 62)));
+          baseHex.value = seedHex;
+          basePicker.value = seedHex;
+        }
+        const rgb = HP.hexToRgb(seedHex);
+        const { h, s } = HP.rgbToHsl(rgb.r, rgb.g, rgb.b);
+        const j = () => Math.round(rand(-10, 10));
+
+        let next = [];
+        switch (mode) {
+          case "two":
+            next = [
+              { role: "Main Wall", hex: HP.hslToHex((h + j()) % 360, Math.min(20, Math.max(8, s * 0.35)), Math.round(rand(89, 95))) },
+              { role: "Accent / Lower Wall", hex: HP.hslToHex(h, Math.min(55, Math.max(18, s)), Math.round(rand(32, 56))) }
+            ];
+            break;
+          case "three":
+            next = [
+              { role: "Main Wall (60%)", hex: HP.hslToHex(40 + j(), Math.round(rand(14, 28)), Math.round(rand(89, 95))) },
+              { role: "Secondary Wall (30%)", hex: HP.hslToHex(h, Math.min(50, Math.max(18, s)), Math.round(rand(30, 54))) },
+              { role: "Accent (10%)", hex: HP.hslToHex((h + 160 + j()) % 360, Math.round(rand(34, 54)), Math.round(rand(44, 62))) }
+            ];
+            break;
+          case "complementary":
+            next = [
+              { role: "Neutral Base", hex: HP.hslToHex(h, 14, 92) },
+              { role: "Primary Hue", hex: HP.hslToHex(h, Math.max(28, s), 42) },
+              { role: "Complement", hex: HP.hslToHex((h + 180) % 360, Math.max(28, s), 48) }
+            ];
+            break;
+          case "analogous":
+            next = [
+              { role: "Soft Lead", hex: HP.hslToHex((h - 28 + 360) % 360, Math.max(18, s * 0.7), 80) },
+              { role: "Core Tone", hex: HP.hslToHex(h, Math.max(24, s), 52) },
+              { role: "Deep Neighbour", hex: HP.hslToHex((h + 28) % 360, Math.max(26, s), 34) }
+            ];
+            break;
+          case "monochromatic":
+            next = [
+              { role: "Light Tint", hex: HP.hslToHex(h, Math.max(10, s * 0.5), 91) },
+              { role: "Mid Tone", hex: HP.hslToHex(h, Math.max(16, s * 0.75), 62) },
+              { role: "Deep Shade", hex: HP.hslToHex(h, Math.max(22, s), 28) }
+            ];
+            break;
+          case "triadic":
+            next = [
+              { role: "Base Soft", hex: HP.hslToHex(h, Math.min(30, Math.max(15, s)), 84) },
+              { role: "Triad 2", hex: HP.hslToHex((h + 120) % 360, Math.round(rand(28, 46)), 46) },
+              { role: "Triad 3", hex: HP.hslToHex((h + 240) % 360, Math.round(rand(28, 46)), 42) }
+            ];
+            break;
+          case "warm":
+            next = pick([
+              [{ role: "Warm Cream", hex: "#F4ECE0" }, { role: "Sand Beige", hex: "#D7C2AA" }, { role: "Terracotta", hex: "#B86144" }],
+              [{ role: "Ivory Mist", hex: "#F5EFE3" }, { role: "Clay Ochre", hex: "#C88A52" }, { role: "Espresso", hex: "#5A3D31" }],
+              [{ role: "Buttercream", hex: "#F2E6C8" }, { role: "Dusty Rose", hex: "#C9968F" }, { role: "Burnt Sienna", hex: "#9C543A" }]
+            ]);
+            break;
+          case "cool":
+            next = pick([
+              [{ role: "Porcelain White", hex: "#F1F3F2" }, { role: "Sea Salt", hex: "#C6D3CE" }, { role: "Deep Slate", hex: "#384E57" }],
+              [{ role: "Soft Mist", hex: "#EDF0F2" }, { role: "Bright Skies", hex: "#A8C3D6" }, { role: "Hale Navy", hex: "#384556" }],
+              [{ role: "Mint Whisper", hex: "#EBF1EC" }, { role: "Muted Sage", hex: "#7C9182" }, { role: "Forest Pine", hex: "#2A4B3C" }]
+            ]);
+            break;
+          case "luxury":
+            next = pick([
+              [{ role: "Alabaster Silk", hex: "#EFEAE0" }, { role: "Deep Forest", hex: "#1F3B30" }, { role: "Antique Brass", hex: "#B89352" }],
+              [{ role: "Warm Stone", hex: "#DDD6C9" }, { role: "Midnight Navy", hex: "#243242" }, { role: "Champagne", hex: "#C9B18A" }],
+              [{ role: "Pearl Ivory", hex: "#F3EFE7" }, { role: "Charcoal Plum", hex: "#433840" }, { role: "Burnished Gold", hex: "#B08D57" }]
+            ]);
+            break;
+          case "minimalist":
+            next = pick([
+              [{ role: "Alabaster", hex: "#EDEAE0" }, { role: "Warm Greige", hex: "#D1CBC1" }, { role: "Muted Taupe", hex: "#8E8478" }],
+              [{ role: "Chantilly White", hex: "#F4F3EE" }, { role: "Pale Oak", hex: "#DDD9CE" }, { role: "Stone Charcoal", hex: "#434A48" }],
+              [{ role: "Linen Cream", hex: "#F2ECE1" }, { role: "Soft Putty", hex: "#CCC4B6" }, { role: "Natural Walnut", hex: "#7C6451" }]
+            ]);
+            break;
+          case "indian":
+            next = pick([
+              [{ role: "Pure Ivory", hex: "#F3EEDD" }, { role: "Sindoor Clay", hex: "#AE5A43" }, { role: "Teak Brown", hex: "#5C3D2B" }],
+              [{ role: "Old Lace", hex: "#EFDFCB" }, { role: "Marigold Gold", hex: "#D49B3E" }, { role: "Peacock Green", hex: "#28584B" }],
+              [{ role: "Warm Cream", hex: "#F2E9D8" }, { role: "Lotus Blush", hex: "#D5A199" }, { role: "Indigo Blue", hex: "#2E4361" }]
+            ]);
+            break;
+        }
+
+        // Preserve locked slots
+        current = next.map((item, idx) => {
+          const prev = current[idx];
+          if (prev && prev.locked) return prev;
+          return { role: item.role, hex: HP.normalizeHex(item.hex), locked: false };
+        });
+        render();
+      }
+
+      function render() {
+        strip.className = `gen-strip cols-${current.length}`;
+        strip.innerHTML = current.map((c, idx) => {
+          const fg = HP.contrastText(c.hex);
+          return `
+            <div class="gen-col" style="background:${c.hex};color:${fg};">
+              <div class="gen-col-top">
+                <span style="font-size:0.78rem;font-weight:700;opacity:0.86;text-transform:uppercase;letter-spacing:0.06em;">${HP.escapeHtml(c.role)}</span>
+                <button type="button" class="gen-pill" data-lock="${idx}" style="color:${fg};">${c.locked ? "🔒 Locked" : "🔓 Lock"}</button>
+              </div>
+              <div style="margin-top:40px;">
+                <button type="button" class="gen-hex-btn" data-copy="${c.hex}" style="color:${fg};" title="Click to copy HEX">${c.hex}</button>
+                <div class="flex-wrap mt-1" style="gap:8px;">
+                  <label style="font-size:0.76rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                    Edit <input type="color" data-edit="${idx}" value="${c.hex}" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.6);border-radius:6px;padding:0;background:transparent;cursor:pointer;" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        strip.querySelectorAll("[data-lock]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const i = parseInt(b.getAttribute("data-lock"), 10);
+            current[i].locked = !current[i].locked;
+            render();
+          });
+        });
+        strip.querySelectorAll("[data-copy]").forEach((b) => {
+          b.addEventListener("click", () => HP.copyText(b.getAttribute("data-copy")));
+        });
+        strip.querySelectorAll("[data-edit]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const i = parseInt(inp.getAttribute("data-edit"), 10);
+            current[i].hex = inp.value.toUpperCase();
+            render();
+          });
+        });
+
+        applyBtn.href = HP.studioLink({
+          main: current[0] ? current[0].hex : "#F2ECE1",
+          secondary: current[1] ? current[1].hex : current[0].hex,
+          accent: current[2] ? current[2].hex : (current[1] ? current[1].hex : "#B86144"),
+          label: modeSel.options[modeSel.selectedIndex].text
+        });
+      }
+
+      function loadSaved() {
+        try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (_) { return []; }
+      }
+      function renderSaved() {
+        const list = loadSaved();
+        if (!list.length) {
+          savedList.innerHTML = `<p class="help-text mb-0">No saved palettes yet. Click "Save Palette Locally" above to keep your favourites.</p>`;
+          return;
+        }
+        savedList.innerHTML = list.map((p, idx) => `
+          <div class="panel" style="padding:14px;">
+            <div style="display:grid;grid-template-columns:repeat(${p.cols.length},1fr);height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:8px;">
+              ${p.cols.map((c) => `<div style="background:${c.hex};" title="${c.hex}"></div>`).join("")}
+            </div>
+            <strong style="font-size:0.9rem;display:block;">${HP.escapeHtml(p.name)}</strong>
+            <span class="mono help-text">${p.cols.map((c) => c.hex).join(" · ")}</span>
+            <div class="flex-wrap mt-2" style="gap:6px;">
+              <button type="button" class="mini-btn" data-load="${idx}">Load</button>
+              <a class="mini-btn primary" href="${HP.studioLink({ main: p.cols[0]?.hex, secondary: p.cols[1]?.hex, accent: p.cols[2]?.hex, label: p.name })}">To Photo</a>
+              <button type="button" class="mini-btn danger" data-del="${idx}" style="flex:0;">×</button>
+            </div>
+          </div>
+        `).join("");
+        savedList.querySelectorAll("[data-load]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const p = list[parseInt(b.getAttribute("data-load"), 10)];
+            if (p) { current = p.cols.map((c) => ({ ...c, locked: false })); render(); HP.showToast("Loaded saved palette"); }
+          });
+        });
+        savedList.querySelectorAll("[data-del]").forEach((b) => {
+          b.addEventListener("click", () => {
+            list.splice(parseInt(b.getAttribute("data-del"), 10), 1);
+            localStorage.setItem(LS_KEY, JSON.stringify(list));
+            renderSaved();
+          });
+        });
+      }
+
+      document.getElementById("btnGenerate").addEventListener("click", () => generate(false));
+      document.getElementById("btnRandom").addEventListener("click", () => generate(true));
+      modeSel.addEventListener("change", () => generate(false));
+      basePicker.addEventListener("input", () => { baseHex.value = basePicker.value.toUpperCase(); });
+      baseHex.addEventListener("input", () => {
+        const n = HP.normalizeHex(baseHex.value);
+        if (n) basePicker.value = n;
+      });
+      document.getElementById("btnCopyAll").addEventListener("click", () => {
+        HP.copyText(current.map((c) => `${c.role}: ${c.hex}`).join(" | "), "Copied all HEX codes");
+      });
+      document.getElementById("btnSavePalette").addEventListener("click", () => {
+        const label = prompt("Name this palette:", modeSel.options[modeSel.selectedIndex].text);
+        if (!label || !label.trim()) return;
+        const list = loadSaved();
+        list.unshift({ name: label.trim().slice(0, 40), cols: current.map((c) => ({ role: c.role, hex: c.hex })) });
+        localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 18)));
+        renderSaved();
+        HP.showToast("Saved palette locally");
+      });
+      document.getElementById("btnDownloadPalette").addEventListener("click", () => {
+        const w = 1200, h = 680;
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FAF7F2";
+        ctx.fillRect(0, 0, w, h);
+        const colW = (w - 80) / current.length;
+        current.forEach((item, i) => {
+          const x = 40 + i * colW;
+          ctx.fillStyle = item.hex;
+          ctx.fillRect(x, 120, colW - 8, 420);
+          ctx.fillStyle = "#1F2421";
+          ctx.font = "700 24px monospace";
+          ctx.fillText(item.hex, x + 8, 578);
+          ctx.fillStyle = "#525B55";
+          ctx.font = "600 16px sans-serif";
+          ctx.fillText(item.role, x + 8, 608);
+        });
+        ctx.fillStyle = "#1E4434";
+        ctx.font = "700 36px Georgia, serif";
+        ctx.fillText("HomePaint Colour Combination", 40, 68);
+        ctx.fillStyle = "#B86144";
+        ctx.font = "600 18px sans-serif";
+        ctx.fillText(modeSel.options[modeSel.selectedIndex].text + "  ·  Imagine It. Paint It. Make It Home.", 40, 98);
+        c.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "HomePaint-Colour-Palette.jpg";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          HP.showToast("Downloaded HomePaint-Colour-Palette.jpg");
+        }, "image/jpeg", 0.92);
+      });
+
+      render();
+      renderSaved();
+    })();
+  </script>
+</body>
+</html>

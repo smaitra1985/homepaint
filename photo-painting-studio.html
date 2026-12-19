@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Painting Studio — Upload Photo Wall Paint Visualizer Free | HomePaint</title>
+  <meta name="description" content="Upload your room or house photo and manually paint walls free in your browser with brush, polygon, rectangle, and eraser tools. Zero login, no AI APIs, works on mobile, and downloads real JPG files." />
+  <link rel="canonical" href="https://homepaint.example/photo-painting-studio.html" />
+  <meta property="og:title" content="HomePaint Photo Painting Studio — Free Manual Wall Paint Visualizer" />
+  <meta property="og:description" content="Test paint colours on your own wall photo free — brush, polygon, rectangle, multi-wall colours, before/after slider, and working JPG export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/sample-living-room.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/studio.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HomePaint Photo Painting Studio",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any modern web browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free manual browser-based wall paint visualizer using HTML5 Canvas. Upload a room or exterior photo, select walls manually, test colours, compare before and after, and export JPG images locally."
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="studio-page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Photo Painting Studio</span>
+        </nav>
+        <div class="studio-header-row">
+          <div>
+            <h1>Manual Photo Painting Studio</h1>
+            <p class="mb-0" style="font-size:0.93rem;">Upload your photo, manually select walls, apply realistic colours and download a real JPG — free, no login, no app required.</p>
+          </div>
+          <span class="privacy-pill">🔒 Processed locally in your browser — never uploaded</span>
+        </div>
+        <div id="projectLabelBadge" class="notice forest mt-2 hidden" style="padding:8px 14px;font-size:0.84rem;"></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="studio-shell">
+        <!-- LEFT PANEL: Tools & Multi-Wall Layers -->
+        <aside class="studio-panel" aria-label="Wall selection tools">
+          <button type="button" class="panel-toggle-btn">
+            <span>Tools &amp; Wall Layers</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="studio-panel-body">
+            <div class="studio-subhead">Selection Tools</div>
+            <div class="tool-grid" role="toolbar" aria-label="Drawing tools">
+              <button type="button" class="tool-btn active" data-tool="brush" title="Freehand Brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a3 3 0 0 1 3 3L11 16l-4 1 1-4Z"/><path d="M4 20c2 0 3-1 3-3"/></svg>
+                Brush
+              </button>
+              <button type="button" class="tool-btn" data-tool="polygon" title="Polygon corner selection">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,4 19,6 21,18 7,20 3,12"/></svg>
+                Polygon
+              </button>
+              <button type="button" class="tool-btn" data-tool="rect" title="Rectangle wall selection">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+                Rectangle
+              </button>
+              <button type="button" class="tool-btn" data-tool="eraser" title="Eraser for edges, doors &amp; windows">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4L15 3l6 6-12 12Z"/><path d="M22 21H7"/></svg>
+                Eraser
+              </button>
+              <button type="button" class="tool-btn" data-tool="pan" title="Move zoomed photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M7 7l-3 5 3 5M17 7l3 5-3 5"/></svg>
+                Pan
+              </button>
+            </div>
+
+            <div class="studio-subhead">Brush Type</div>
+            <div class="brush-type-grid" id="brushTypeGrid" role="radiogroup" aria-label="Brush style">
+              <button type="button" class="brush-type-btn active" data-brush="flat" title="Standard smooth flat wall brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="8" rx="1"/><path d="M12 12v8"/></svg>
+                Flat
+              </button>
+              <button type="button" class="brush-type-btn" data-brush="roller" title="Wide textured paint roller">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="14" height="6" rx="2"/><path d="M17 7h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-7v8"/></svg>
+                Roller
+              </button>
+              <button type="button" class="brush-type-btn" data-brush="trim" title="Angled cutting-in trim brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15 14 5l5 5-10 10H4v-5Z"/></svg>
+                Trim
+              </button>
+              <button type="button" class="brush-type-btn" data-brush="round" title="Precision round detail brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+                Round
+              </button>
+              <button type="button" class="brush-type-btn" data-brush="sponge" title="Textured sponge / stipple dab effect">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="15" cy="7" r="1.5"/><circle cx="11" cy="13" r="2.2"/><circle cx="17" cy="15" r="2"/><circle cx="7" cy="16" r="1.4"/></svg>
+                Sponge
+              </button>
+              <button type="button" class="brush-type-btn" data-brush="fan" title="Soft feathered fan blending brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V12M12 12 4 6M12 12 8 4M12 12l4-8M12 12l8-6"/></svg>
+                Fan
+              </button>
+            </div>
+            <p id="brushDescText" class="help-text mb-2" style="font-size:0.74rem;">Smooth solid wall coverage — great for general painting.</p>
+
+            <div class="studio-subhead">Brush &amp; Blending</div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Brush Size</span><span id="brushSizeVal">42 px</span></div>
+              <input id="brushSizeRange" class="studio-range" type="range" min="6" max="160" value="42" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Paint Strength</span><span id="opacityVal">92%</span></div>
+              <input id="opacityRange" class="studio-range" type="range" min="15" max="100" value="92" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Edge Softness</span><span id="featherVal">2 px</span></div>
+              <input id="featherRange" class="studio-range" type="range" min="0" max="8" value="2" />
+            </div>
+            <div class="form-group mb-1">
+              <label for="finishSelect" class="form-label" style="font-size:0.8rem;">Surface Finish Simulation</label>
+              <select id="finishSelect" class="form-control" style="min-height:38px;padding:6px 10px;font-size:0.85rem;">
+                <option value="matte">Matte / Flat</option>
+                <option value="eggshell">Eggshell</option>
+                <option value="satin">Satin / Silk</option>
+                <option value="gloss">Semi-Gloss</option>
+              </select>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;margin:8px 0 4px;cursor:pointer;">
+              <input type="checkbox" id="chkShowOverlay" /> Highlight active selection mask
+            </label>
+
+            <div class="studio-subhead">Wall Regions (Multi-Colour)</div>
+            <div id="layersList" class="layers-list"></div>
+            <button type="button" id="btnAddLayer" class="mini-btn primary btn-block">+ Add Another Wall</button>
+
+            <div class="studio-subhead">Actions</div>
+            <div class="mini-btn-row mb-1">
+              <button type="button" id="btnUndo" class="mini-btn" disabled>↶ Undo</button>
+              <button type="button" id="btnRedo" class="mini-btn" disabled>↷ Redo</button>
+            </div>
+            <div class="mini-btn-row mb-1">
+              <button type="button" id="btnRotateLeft" class="mini-btn">↺ Rotate L</button>
+              <button type="button" id="btnRotateRight" class="mini-btn">↻ Rotate R</button>
+            </div>
+            <div class="mini-btn-row">
+              <button type="button" id="btnClearLayer" class="mini-btn danger">Clear Wall</button>
+              <button type="button" id="btnClearAll" class="mini-btn danger">Clear All</button>
+            </div>
+            <div class="mini-btn-row mt-1">
+              <label class="mini-btn" style="cursor:pointer;">
+                Replace Photo
+                <input type="file" id="replaceInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
+              </label>
+              <button type="button" id="btnResetPhoto" class="mini-btn danger">Reset</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER STAGE: Canvas, Upload, Compare & Export -->
+        <section class="studio-stage-card" aria-label="Photo visualizer canvas">
+          <div class="stage-topbar">
+            <div class="view-tabs" role="tablist" aria-label="Preview modes">
+              <button type="button" class="view-tab active" data-view="edit" role="tab">Edit</button>
+              <button type="button" class="view-tab" data-view="compare" role="tab">Before / After</button>
+              <button type="button" class="view-tab" data-view="sidebyside" role="tab">Side by Side</button>
+            </div>
+            <div class="stage-actions">
+              <button type="button" id="btnFullscreen" class="mini-btn">⛶ Fullscreen</button>
+              <button type="button" id="btnOpenExport" class="btn btn-terracotta btn-sm">Download JPG</button>
+            </div>
+          </div>
+
+          <div class="stage-viewport" id="studioViewport">
+            <button type="button" id="fsExitBtn" class="btn btn-outline btn-sm fs-exit-btn">✕ Exit Fullscreen</button>
+            <canvas id="studioCanvas"></canvas>
+
+            <!-- Before / After Draggable Divider -->
+            <div id="baOverlay" class="ba-slider-overlay hidden">
+              <span class="compare-label left">Original</span>
+              <span class="compare-label right">Painted</span>
+              <div id="baDivider" class="ba-divider" role="slider" aria-label="Before and after comparison divider"></div>
+            </div>
+
+            <!-- Side by Side View -->
+            <div id="sbsView" class="sbs-view hidden">
+              <div class="sbs-pane">
+                <span>Original Photo</span>
+                <canvas id="sbsOrig"></canvas>
+              </div>
+              <div class="sbs-pane">
+                <span>Painted Preview</span>
+                <canvas id="sbsAfter"></canvas>
+              </div>
+            </div>
+
+            <!-- Polygon Active Bar -->
+            <div id="polygonBar" class="polygon-bar hidden">
+              <span id="polyCount">0 pts</span>
+              <button type="button" id="polyCloseBtn">Close Polygon</button>
+              <button type="button" id="polyUndoBtn" class="cancel">Undo pt</button>
+              <button type="button" id="polyCancelBtn" class="cancel">Cancel</button>
+            </div>
+
+            <!-- Upload Empty State -->
+            <div id="stageEmpty" class="stage-empty">
+              <div class="upload-box">
+                <div class="upload-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h2 style="font-size:1.45rem;margin-bottom:6px;">Upload Your Room or House Photo</h2>
+                <p style="font-size:0.9rem;margin-bottom:16px;">Drag &amp; drop or choose a JPG, JPEG, PNG, or WEBP photograph. Works smoothly on phone &amp; desktop browsers.</p>
+                <label class="btn btn-primary" style="cursor:pointer;">
+                  Choose Photo from Device
+                  <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
+                </label>
+                <p class="help-text mt-2 mb-1">Or try a ready sample photo right now:</p>
+                <div id="sampleStrip" class="sample-strip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-bottombar">
+            <div class="zoom-group">
+              <button type="button" id="btnZoomOut" class="mini-btn" style="min-width:34px;">−</button>
+              <span id="zoomReadout" class="zoom-readout">100%</span>
+              <button type="button" id="btnZoomIn" class="mini-btn" style="min-width:34px;">+</button>
+              <button type="button" id="btnFit" class="mini-btn">Fit</button>
+            </div>
+            <span style="font-size:0.76rem;">Tip: Pinch or scroll to zoom · Use Eraser around windows &amp; trim</span>
+          </div>
+
+          <div id="statusBar" class="status-bar" role="status" aria-live="polite">
+            <span id="statusText">Upload a room or house photo (JPG, PNG, WEBP) or tap a sample to begin.</span>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: Colour Picker, Swatches, Roles & Palettes -->
+        <aside class="studio-panel" aria-label="Colour picker and palettes">
+          <button type="button" class="panel-toggle-btn">
+            <span>Colours &amp; Palettes</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="studio-panel-body">
+            <div class="active-colour-preview">
+              <div id="activeColourBox" class="active-colour-box" style="background:#2A4B3C;"></div>
+              <div style="flex:1;min-width:0;">
+                <div id="activeColourNameText" style="font-weight:700;font-size:0.88rem;">Forest Green</div>
+                <div id="activeColourHexText" class="mono" style="font-size:0.82rem;color:var(--text-muted);">#2A4B3C</div>
+              </div>
+              <button type="button" id="btnToggleFav" class="mini-btn" style="flex:0;">♡ Save</button>
+            </div>
+
+            <div class="colour-wheel-wrap">
+              <div id="svWrap" class="sv-picker" aria-label="Saturation and brightness picker">
+                <canvas id="svCanvas"></canvas>
+                <div id="svDot" class="picker-dot"></div>
+              </div>
+              <div id="hueWrap" class="hue-strip-wrap" aria-label="Hue slider">
+                <canvas id="hueCanvas"></canvas>
+                <div id="hueDot" class="picker-dot"></div>
+              </div>
+            </div>
+
+            <div class="flex-wrap mb-1" style="flex-wrap:nowrap;">
+              <input id="hexInput" type="text" class="form-control mono" maxlength="7" value="#2A4B3C" aria-label="HEX colour code" style="min-height:38px;padding:6px 10px;" />
+              <button type="button" id="btnApplyHex" class="btn btn-primary btn-sm">Apply</button>
+            </div>
+
+            <div class="rgb-grid">
+              <div><label for="rgbR">R</label><input id="rgbR" type="number" min="0" max="255" value="42" /></div>
+              <div><label for="rgbG">G</label><input id="rgbG" type="number" min="0" max="255" value="75" /></div>
+              <div><label for="rgbB">B</label><input id="rgbB" type="number" min="0" max="255" value="60" /></div>
+            </div>
+
+            <div class="studio-subhead">Main / Secondary / Accent Roles</div>
+            <div class="role-tabs">
+              <button type="button" class="role-chip active" data-role="main"><i id="roleMainSwatch"></i>Main</button>
+              <button type="button" class="role-chip" data-role="secondary"><i id="roleSecSwatch"></i>Secondary</button>
+              <button type="button" class="role-chip" data-role="accent"><i id="roleAccSwatch"></i>Accent</button>
+            </div>
+
+            <div class="studio-subhead">Filter by Colour Family</div>
+            <div id="familyPills" class="family-pills"></div>
+            <div id="swatchGrid" class="swatch-grid"></div>
+
+            <div class="studio-subhead">Paint Brand Shades (23 Brands)</div>
+            <select id="studioBrandSelect" class="form-control mb-1" style="min-height:36px;padding:5px 8px;font-size:0.8rem;" aria-label="Filter by paint brand"></select>
+            <input id="studioBrandSearch" type="search" class="form-control mb-1" style="min-height:36px;padding:5px 9px;font-size:0.8rem;" placeholder="Search shade name or code..." aria-label="Search brand shade" />
+            <div id="studioBrandResults" style="max-height:190px;overflow-y:auto;display:grid;gap:4px;margin-bottom:6px;"></div>
+            <p class="help-text mb-1" style="font-size:0.7rem;">Approx. HEX only; verify physical fan decks. Not affiliated with any brand.</p>
+
+            <div class="studio-subhead">Recent Colours</div>
+            <div id="recentGrid" class="swatch-grid"></div>
+
+            <div class="studio-subhead">Favourite Colours</div>
+            <div id="favGrid" class="swatch-grid"></div>
+
+            <div class="studio-subhead">Ready-Made Palettes</div>
+            <div id="readyPalettes"></div>
+
+            <div class="studio-subhead">Saved Locally</div>
+            <button type="button" id="btnSaveProject" class="mini-btn btn-block mb-1">💾 Save Current Wall Colours</button>
+            <div id="savedProjectsList"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- How To Use & Honest Manual Explanation -->
+      <section class="section-tight">
+        <div class="section-header mb-2">
+          <h2>How to Paint Your Wall Photo in 4 Simple Steps</h2>
+          <p class="lead">Looking for an <strong>AI room paint color visualizer online</strong>? HomePaint takes an honest, privacy-first approach — manual control with zero paid AI credits, zero watermarks forced on you, and crisp texture-preserving blending.</p>
+        </div>
+        <div class="quick-steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Upload a Photo</h3>
+            <p class="mb-0" style="font-size:0.88rem;">Take a well-lit daylight photo of your living room, bedroom, kitchen, or house exterior and drop it right here.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Manually Select Walls</h3>
+            <p class="mb-0" style="font-size:0.88rem;">Trace straight wall edges with the Polygon or Rectangle tool, fill curves with the Brush, and refine around frames with the Eraser.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Apply Different Colours</h3>
+            <p class="mb-0" style="font-size:0.88rem;">Add extra wall layers for two-colour combinations, accent walls, ceilings, or exterior trims. Shadows and plaster grain stay natural.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Compare &amp; Download JPG</h3>
+            <p class="mb-0" style="font-size:0.88rem;">Drag the Before/After slider, then download a real JPG photo and printable Colour Information Sheet to take to your paint store.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Use Cases (natural, honest coverage of room & exterior workflows) -->
+      <section class="section-tight">
+        <div class="panel">
+          <h2 style="font-size:1.45rem;">What You Can Preview in HomePaint Studio</h2>
+          <p class="mb-2" style="font-size:0.93rem;">Whether you need a <strong>house paint color visualizer from photo</strong> on your laptop or a <strong>mobile browser wall paint visualizer no app</strong> on your phone, our manual canvas editor gives you crisp control as a <strong>free wall color changer online no login</strong>:</p>
+          <div class="grid grid-3" style="gap:14px;">
+            <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <h3 style="font-size:1rem;margin-bottom:4px;">Interiors &amp; Accent Walls</h3>
+              <p class="mb-0" style="font-size:0.86rem;">Use it as a <strong>living room paint color visualizer upload photo</strong>, <strong>bedroom wall paint color simulator online</strong>, <strong>accent wall color visualizer from photo</strong>, or <strong>small room paint color preview online free</strong>.</p>
+            </div>
+            <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <h3 style="font-size:1rem;margin-bottom:4px;">Two-Tone, Kitchen &amp; Ceilings</h3>
+              <p class="mb-0" style="font-size:0.86rem;">Add separate wall layers for a <strong>two color wall paint combination visualizer</strong>, <strong>kitchen wall and cabinet paint visualizer</strong>, or <strong>ceiling and wall paint color combination simulator</strong>.</p>
+            </div>
+            <div style="background:var(--bg-page);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <h3 style="font-size:1rem;margin-bottom:4px;">Exteriors &amp; Direct Comparisons</h3>
+              <p class="mb-0" style="font-size:0.86rem;">Test facades with a <strong>home exterior paint color visualizer free</strong>, compare options in the <strong>before and after wall paint color simulator</strong>, and check contrast with our <strong>light vs dark wall paint visualizer online</strong>.</p>
+            </div>
+          </div>
+          <p class="mt-2 mb-0" style="font-size:0.88rem;color:var(--text-muted);">If you searched for an <strong>ai home painting preview tool free online</strong> to <strong>test paint colors on my wall photo free</strong>, remember that HomePaint intentionally avoids paid AI detection — manual brush, polygon, and rectangle tools give you predictable, private results right in your browser.</p>
+        </div>
+      </section>
+
+      <!-- Honest Studio FAQ -->
+      <section class="section-tight">
+        <h2>Common Questions About the Photo Visualizer</h2>
+        <div class="faq-list mt-2">
+          <details class="faq-item">
+            <summary>Does HomePaint use automatic AI wall detection?</summary>
+            <div class="faq-answer">No. HomePaint intentionally uses manual browser-based tools (Brush, Polygon, Rectangle, and Eraser) rather than paid AI APIs. You stay in complete control of which wall areas change colour, and windows, furniture, and doors stay untouched.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I test exterior house paint colours and kitchen walls?</summary>
+            <div class="faq-answer">Yes! Upload any outdoor facade photo to use it as a free <strong>home exterior paint color visualizer</strong>, or upload a kitchen/bedroom photo to preview two-colour combinations, accent walls, and ceiling/wall pairings.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I download my edited JPG on iPhone Safari or Android Chrome?</summary>
+            <div class="faq-answer">Tap <strong>Download JPG</strong> above the canvas, then choose High Quality or Smaller File-Size. Android Chrome saves directly to your <em>Downloads</em> folder. On iPhone Safari, tap <em>Download</em> in the prompt and find your JPG in the <em>Files</em> app under Downloads (you can then Save Image to Photos).</div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Brush Cursor Ring -->
+  <div id="brushCursor" class="brush-cursor" aria-hidden="true"></div>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="exportModalTitle" class="mb-0">Download Your Painted Design</h3>
+        <button type="button" id="btnCloseExport" class="modal-close" aria-label="Close download dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="exportProjectName" class="form-label">Project / Filename</label>
+          <input id="exportProjectName" type="text" class="form-control" value="My-Design" maxlength="48" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:18px;cursor:pointer;">
+          <input type="checkbox" id="chkWatermark" /> Include subtle HomePaint watermark corner badge
+        </label>
+
+        <div class="grid grid-2" style="gap:12px;">
+          <button type="button" id="btnDownloadHQ" class="btn btn-primary btn-block">⬇ High Quality JPG</button>
+          <button type="button" id="btnDownloadSmall" class="btn btn-outline btn-block">⬇ Smaller File-Size JPG</button>
+        </div>
+        <button type="button" id="btnDownloadSheet" class="btn btn-terracotta btn-block mt-2">📄 Download Colour Information Sheet (.jpg)</button>
+
+        <div class="notice info mt-3">
+          <div>
+            <strong>Mobile browser download instructions</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem;">
+              <li><strong>Android Chrome / Firefox:</strong> File saves directly to your <em>Downloads</em> folder and Gallery.</li>
+              <li><strong>iPhone / iPad Safari:</strong> Tap <em>Download</em> when prompted, then open the <em>Downloads</em> icon in Safari or check the <em>Files</em> app to save to Photos.</li>
+              <li><strong>Note:</strong> Exported JPGs contain only your painted photograph (never a screenshot of the editor buttons).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/studio.js"></script>
+</body>
+</html>

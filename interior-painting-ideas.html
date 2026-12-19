@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior Painting Ideas — 18 Room Colour Combinations &amp; HEX Codes | HomePaint</title>
+  <meta name="description" content="Explore searchable interior painting ideas for modern living rooms, master bedrooms, kitchens, dining rooms, bathrooms, study rooms, traditional Indian interiors, and rental homes — with HEX codes and finish tips." />
+  <link rel="canonical" href="https://homepaint.example/interior-painting-ideas.html" />
+  <meta property="og:title" content="Interior Painting Ideas &amp; Room Wall Colour Combinations — HomePaint" />
+  <meta property="og:description" content="Browse 18 interior room categories with Main, Secondary &amp; Accent HEX palettes and apply colours directly to your own room photo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/int-luxury-living.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Interior Painting Ideas</span>
+        </nav>
+        <span class="eyebrow">18 Searchable Room Categories</span>
+        <h1>Interior Painting Ideas &amp; Wall Colour Combinations</h1>
+        <p class="lead mb-0">Discover balanced Main, Secondary, and Accent colour palettes with HEX codes, recommended paint finishes, and one-tap buttons to preview each palette on your own room photograph.</p>
+      </div>
+    </section>
+
+    <div class="container mt-3">
+      <div class="ad-slot-wrapper" data-ad-slot="topBanner"></div>
+    </div>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar cols-2">
+          <input id="intSearch" type="search" class="form-control" placeholder="Search room type, colour, finish, or style (e.g., sage, kitchen, Indian, matte)..." aria-label="Search interior painting ideas" />
+          <select id="intRoomSelect" class="form-control" aria-label="Filter by room type">
+            <option value="All">All 18 Room Types</option>
+          </select>
+        </div>
+        <div id="intChips" class="chip-scroll"></div>
+        <p id="intCount" class="help-text mb-2"></p>
+        <div id="intGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Want to Preview These Colours on Your Own Walls?</h2>
+            <p>Upload a photo of your living room, bedroom, or kitchen to our free manual Photo Painting Studio — no login required.</p>
+          </div>
+          <a href="photo-painting-studio.html" class="btn btn-terracotta">Upload Room Photo Free</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const items = window.HP_DATA.INTERIOR_IDEAS;
+      const search = document.getElementById("intSearch");
+      const select = document.getElementById("intRoomSelect");
+      const chips = document.getElementById("intChips");
+      const grid = document.getElementById("intGrid");
+      const countEl = document.getElementById("intCount");
+
+      const rooms = ["All", ...items.map((x) => x.roomType)];
+      select.innerHTML = rooms.map((r) => `<option value="${HP.escapeHtml(r)}">${HP.escapeHtml(r === "All" ? "All 18 Room Types" : r)}</option>`).join("");
+
+      const quickGroups = ["All", "Modern Living Rooms", "Luxury Living Rooms", "Small Living Rooms", "Master Bedrooms", "Children's Bedrooms", "Modular Kitchens", "Dining Rooms", "Bathrooms", "Home Offices", "Traditional Indian Interiors", "Rental Homes"];
+      let activeRoom = "All";
+
+      function renderChips() {
+        chips.innerHTML = quickGroups.map((g) => `<button type="button" class="filter-chip${activeRoom === g ? " active" : ""}" data-room="${HP.escapeHtml(g)}">${HP.escapeHtml(g)}</button>`).join("");
+        chips.querySelectorAll(".filter-chip").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeRoom = b.getAttribute("data-room");
+            select.value = activeRoom;
+            renderChips();
+            render();
+          });
+        });
+      }
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          const matchRoom = activeRoom === "All" || it.roomType === activeRoom;
+          const hay = `${it.title} ${it.roomType} ${it.desc} ${it.finish} ${it.main.name} ${it.secondary.name} ${it.accent.name} ${it.main.hex} ${it.secondary.hex} ${it.accent.hex} ${it.matching.join(" ")}`.toLowerCase();
+          return matchRoom && (!q || hay.includes(q));
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${items.length} interior painting ideas. Click any swatch to copy its HEX code.`;
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>No matching room ideas</h3><p class="mb-0">Try clearing your search or selecting "All 18 Room Types".</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((it) => {
+          const link = HP.studioLink({ main: it.main.hex, secondary: it.secondary.hex, accent: it.accent.hex, label: it.title, sample: it.sample });
+          return `
+            <article class="card">
+              <div class="card-media">
+                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" loading="lazy" />
+                <span class="card-badge">${HP.escapeHtml(it.roomType)}</span>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title" style="font-size:1.18rem;">${HP.escapeHtml(it.title)}</h2>
+                <p class="card-text">${HP.escapeHtml(it.desc)}</p>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.main.hex}')">
+                    <div class="swatch-color" style="background:${it.main.hex};"></div>
+                    <span class="swatch-role">Main</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.main.name)}</span>
+                    <span class="swatch-hex">${it.main.hex}</span>
+                  </button>
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.secondary.hex}')">
+                    <div class="swatch-color" style="background:${it.secondary.hex};"></div>
+                    <span class="swatch-role">Secondary</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.secondary.name)}</span>
+                    <span class="swatch-hex">${it.secondary.hex}</span>
+                  </button>
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.accent.hex}')">
+                    <div class="swatch-color" style="background:${it.accent.hex};"></div>
+                    <span class="swatch-role">Accent</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.accent.name)}</span>
+                    <span class="swatch-hex">${it.accent.hex}</span>
+                  </button>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-soft);margin-bottom:8px;">
+                  <strong>Suggested finish:</strong> ${HP.escapeHtml(it.finish)}<br />
+                  <strong>Matches well with:</strong> ${HP.escapeHtml(it.matching.join(" · "))}
+                </p>
+                <div class="card-footer">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${it.main.name}: ${it.main.hex}, ${it.secondary.name}: ${it.secondary.hex}, ${it.accent.name}: ${it.accent.hex}', 'Copied all 3 HEX codes')">Copy Palette</button>
+                  <a href="${link}" class="btn btn-primary btn-sm">Apply Colours To My Photo</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      search.addEventListener("input", render);
+      select.addEventListener("change", () => {
+        activeRoom = select.value;
+        renderChips();
+        render();
+      });
+      renderChips();
+      render();
+    })();
+  </script>
+</body>
+</html>

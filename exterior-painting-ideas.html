@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exterior Painting Ideas — Modern Indian House Exterior Colours &amp; HEX | HomePaint</title>
+  <meta name="description" content="Explore 15 searchable exterior house painting ideas for modern Indian houses, small house front elevations, single-floor, double-floor, villas, bungalows, duplexes, boundary walls, balconies, and gates." />
+  <link rel="canonical" href="https://homepaint.example/exterior-painting-ideas.html" />
+  <meta property="og:title" content="Exterior House Painting Ideas &amp; Colour Combinations — HomePaint" />
+  <meta property="og:description" content="Modern Indian house exterior colours with HEX codes, weatherproof finishes, and direct photo preview." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-exterior-indian.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Exterior Painting Ideas</span>
+        </nav>
+        <span class="eyebrow forest">15 House Exterior Categories</span>
+        <h1>Exterior Painting Ideas &amp; House Colour Combinations</h1>
+        <p class="lead mb-0">Find durable, dust-forgiving, modern Indian house exterior colours for front elevations, villas, duplexes, compound walls, balconies, and main gates — complete with approximate HEX codes.</p>
+      </div>
+    </section>
+
+    <div class="container mt-3">
+      <div class="ad-slot-wrapper" data-ad-slot="topBanner"></div>
+    </div>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar cols-2">
+          <input id="extSearch" type="search" class="form-control" placeholder="Search style, floor count, colour, or area (e.g., villa, small, terracotta, gate)..." aria-label="Search exterior painting ideas" />
+          <select id="extSelect" class="form-control" aria-label="Filter by exterior category"></select>
+        </div>
+        <div id="extChips" class="chip-scroll"></div>
+        <p id="extCount" class="help-text mb-2"></p>
+        <div id="extGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="panel mb-3">
+          <h2 style="font-size:1.35rem;">How to Preview Exterior Colours on Your Own Home</h2>
+          <p class="mb-0" style="font-size:0.93rem;">Take a clear daytime front-elevation photo and open our free manual studio as an <strong>outside house paint simulator upload photo</strong> tool. Use the Polygon tool to trace straight parapet walls and upper blocks for a crisp <strong>modern house exterior color combination visualizer</strong>, or try a quick shade check with our <strong>house front paint color visualizer online free</strong> before painting physical exterior patches.</p>
+        </div>
+        <div class="cta-banner">
+          <div>
+            <h2>Try These Colours on Your Own House Front Photo</h2>
+            <p>Use HomePaint as a free <strong>outside house paint simulator</strong> — upload a front elevation photo and manually paint facade walls, pillars, and trims.</p>
+          </div>
+          <a href="photo-painting-studio.html?sample=exterior-modern" class="btn btn-terracotta">Paint My House Free</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const items = window.HP_DATA.EXTERIOR_IDEAS;
+      const search = document.getElementById("extSearch");
+      const select = document.getElementById("extSelect");
+      const chips = document.getElementById("extChips");
+      const grid = document.getElementById("extGrid");
+      const countEl = document.getElementById("extCount");
+
+      const cats = ["All", ...items.map((x) => x.category)];
+      select.innerHTML = cats.map((c) => `<option value="${HP.escapeHtml(c)}">${HP.escapeHtml(c === "All" ? "All 15 Exterior Categories" : c)}</option>`).join("");
+      const quick = ["All", "Modern Indian Houses", "Small House Front Elevations", "Single-Floor Houses", "Double-Floor Houses", "Villas", "Bungalows", "Traditional Houses", "Duplexes", "Boundary Walls", "Gates and Entrances"];
+      let activeCat = "All";
+
+      function renderChips() {
+        chips.innerHTML = quick.map((g) => `<button type="button" class="filter-chip${activeCat === g ? " active" : ""}" data-cat="${HP.escapeHtml(g)}">${HP.escapeHtml(g)}</button>`).join("");
+        chips.querySelectorAll(".filter-chip").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeCat = b.getAttribute("data-cat");
+            select.value = activeCat;
+            renderChips();
+            render();
+          });
+        });
+      }
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          const matchCat = activeCat === "All" || it.category === activeCat;
+          const hay = `${it.title} ${it.category} ${it.desc} ${it.finish} ${it.main.name} ${it.secondary.name} ${it.accent.name} ${it.main.hex} ${it.secondary.hex} ${it.accent.hex}`.toLowerCase();
+          return matchCat && (!q || hay.includes(q));
+        });
+        countEl.textContent = `Showing ${filtered.length} of ${items.length} exterior house colour designs. Click any swatch to copy HEX.`;
+
+        grid.innerHTML = filtered.length ? filtered.map((it) => {
+          const link = HP.studioLink({ main: it.main.hex, secondary: it.secondary.hex, accent: it.accent.hex, label: it.title, sample: it.sample });
+          return `
+            <article class="card">
+              <div class="card-media">
+                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" loading="lazy" />
+                <span class="card-badge">${HP.escapeHtml(it.category)}</span>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title" style="font-size:1.18rem;">${HP.escapeHtml(it.title)}</h2>
+                <p class="card-text">${HP.escapeHtml(it.desc)}</p>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.main.hex}')">
+                    <div class="swatch-color" style="background:${it.main.hex};"></div>
+                    <span class="swatch-role">Body</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.main.name)}</span>
+                    <span class="swatch-hex">${it.main.hex}</span>
+                  </button>
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.secondary.hex}')">
+                    <div class="swatch-color" style="background:${it.secondary.hex};"></div>
+                    <span class="swatch-role">Secondary</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.secondary.name)}</span>
+                    <span class="swatch-hex">${it.secondary.hex}</span>
+                  </button>
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${it.accent.hex}')">
+                    <div class="swatch-color" style="background:${it.accent.hex};"></div>
+                    <span class="swatch-role">Trim / Band</span>
+                    <span class="swatch-name">${HP.escapeHtml(it.accent.name)}</span>
+                    <span class="swatch-hex">${it.accent.hex}</span>
+                  </button>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-soft);margin-bottom:8px;"><strong>Recommended coating:</strong> ${HP.escapeHtml(it.finish)}</p>
+                <div class="card-footer">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${it.main.name}: ${it.main.hex}, ${it.secondary.name}: ${it.secondary.hex}, ${it.accent.name}: ${it.accent.hex}', 'Copied exterior palette')">Copy HEX</button>
+                  <a href="${link}" class="btn btn-primary btn-sm">Apply To Photo</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("") : `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>No matching exterior designs</h3><p class="mb-0">Try another keyword or clear filters.</p></div>`;
+      }
+
+      search.addEventListener("input", render);
+      select.addEventListener("change", () => { activeCat = select.value; renderChips(); render(); });
+      renderChips();
+      render();
+    })();
+  </script>
+</body>
+</html>

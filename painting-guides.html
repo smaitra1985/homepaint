@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painting Guides &amp; Blog — Home Painting Tips, Prep &amp; Finishes | HomePaint</title>
+  <meta name="description" content="Original home painting guides covering best bedroom wall colours, living room colour combinations, small room ideas, modern Indian house exteriors, paint quantity math, wall prep, primer vs putty, and paint finishes." />
+  <link rel="canonical" href="https://homepaint.example/painting-guides.html" />
+  <meta property="og:title" content="Painting Guides &amp; Practical Homeowner Articles — HomePaint" />
+  <meta property="og:description" content="12 original step-by-step painting guides from choosing finishes to preparing walls for Indian weather." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Painting Guides</span>
+        </nav>
+        <span class="eyebrow forest">12 Original Home Painting Articles</span>
+        <h1>Painting Guides &amp; Practical Advice</h1>
+        <p class="lead mb-0">Straightforward, jargon-free guides covering colour selection, wall preparation, primer vs putty, paint finishes, Indian exterior durability, and step-by-step house painting.</p>
+      </div>
+    </section>
+
+    <div class="container mt-3">
+      <div class="ad-slot-wrapper" data-ad-slot="topBanner"></div>
+    </div>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar cols-2">
+          <input id="guideSearch" type="search" class="form-control" placeholder="Search guides (e.g., primer, bedroom, exterior, matte, mistake)..." aria-label="Search painting guides" />
+          <select id="guideCat" class="form-control" aria-label="Filter by topic"></select>
+        </div>
+
+        <div id="guideGrid" class="grid grid-3 mb-4"></div>
+
+        <!-- Full crawlable inline guide articles -->
+        <div id="guideArticles" style="display:grid;gap:28px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const guides = window.HP_DATA.PAINTING_GUIDES;
+      const search = document.getElementById("guideSearch");
+      const catSel = document.getElementById("guideCat");
+      const grid = document.getElementById("guideGrid");
+      const articles = document.getElementById("guideArticles");
+
+      const cats = ["All", ...new Set(guides.map((g) => g.category))];
+      catSel.innerHTML = cats.map((c) => `<option value="${HP.escapeHtml(c)}">${c === "All" ? "All Topics" : HP.escapeHtml(c)}</option>`).join("");
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const cat = catSel.value;
+        const list = guides.filter((g) => {
+          const mc = cat === "All" || g.category === cat;
+          const mq = !q || `${g.title} ${g.excerpt} ${g.category} ${g.body}`.toLowerCase().includes(q);
+          return mc && mq;
+        });
+
+        grid.innerHTML = list.map((g) => `
+          <article class="card">
+            <div class="card-media">
+              <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" />
+              <span class="card-badge">${HP.escapeHtml(g.category)}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">${HP.escapeHtml(g.readTime)}</div>
+              <h2 class="card-title" style="font-size:1.15rem;">${HP.escapeHtml(g.title)}</h2>
+              <p class="card-text">${HP.escapeHtml(g.excerpt)}</p>
+              <div class="card-footer">
+                <a href="#${g.id}" class="btn btn-outline btn-sm">Read Full Guide ↓</a>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        articles.innerHTML = list.map((g) => `
+          <article id="${g.id}" class="panel prose" style="max-width:none;">
+            <span class="eyebrow">${HP.escapeHtml(g.category)} · ${HP.escapeHtml(g.readTime)}</span>
+            <h2 style="margin-top:0.2em;">${HP.escapeHtml(g.title)}</h2>
+            <div class="prose">${g.body}</div>
+          </article>
+        `).join("");
+      }
+
+      search.addEventListener("input", render);
+      catSel.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

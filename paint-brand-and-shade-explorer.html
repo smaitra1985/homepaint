@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paint Brand &amp; Shade Explorer — 23 Major Indian &amp; World Brands | HomePaint</title>
+  <meta name="description" content="Search verified paint shade names, official codes, and approximate HEX previews across 23 major Indian and global paint brands including Asian Paints, Berger, Nerolac, Indigo, Dulux, Shalimar, Birla Opus, JSW, Sherwin-Williams, Benjamin Moore, Behr, Farrow &amp; Ball, Little Greene, Jotun, Tikkurila, Caparol, Sikkens, Valspar, Dunn-Edwards, Nippon Paint, PPG, Taubmans, and Resene." />
+  <link rel="canonical" href="https://homepaint.example/paint-brand-and-shade-explorer.html" />
+  <meta property="og:title" content="Paint Brand &amp; Shade Explorer — HomePaint" />
+  <meta property="og:description" content="Verified official shade names &amp; codes with approximate HEX previews, similar shades, favourites, and photo visualizer links." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Paint Brand and Shade Explorer</span>
+        </nav>
+        <span class="eyebrow forest">8 Indian + 15 World Brands</span>
+        <h1>Paint Brand &amp; Shade Explorer</h1>
+        <p class="lead mb-0">Explore verified shade names and official reference codes across 23 major Indian and global paint companies, find similar cross-brand shades, save favourites, copy approximate HEX values, and apply any shade directly to your wall photo.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="notice terracotta mb-3">
+          <div>
+            <strong>Honest Shade &amp; Affiliation Notice:</strong> HomePaint is an independent tool and is <strong>not officially affiliated with, endorsed by, or sponsored by</strong> any paint brand listed below. All digital HEX values are <em>approximate</em> sRGB previews — actual paint appearance varies with natural lighting, finish sheen, base coat, and surface texture. Always verify against an authorized physical fan deck before ordering paint.
+          </div>
+        </div>
+
+        <div class="filter-bar cols-3">
+          <input id="shadeSearch" type="search" class="form-control" placeholder="Search shade name, code, or brand (e.g., Alabaster, 7892, Hague Blue, Jotun)..." aria-label="Search paint shades" />
+          <select id="brandFilter" class="form-control" aria-label="Filter by brand"></select>
+          <select id="familyFilter" class="form-control" aria-label="Filter by colour family"></select>
+        </div>
+
+        <div class="chip-scroll" id="regionChips" style="margin-bottom:14px;">
+          <button type="button" class="filter-chip active" data-region="All">All Regions (23 Brands)</button>
+          <button type="button" class="filter-chip" data-region="India">India (8 Brands)</button>
+          <button type="button" class="filter-chip" data-region="International">World / International (15 Brands)</button>
+        </div>
+
+        <div class="flex-wrap mb-2" style="justify-content:space-between;">
+          <p id="shadeCount" class="help-text mb-0"></p>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="chkOnlyFav" /> Show favourites only
+          </label>
+        </div>
+
+        <div id="shadeGrid" class="grid grid-3"></div>
+
+        <!-- Honest note about brands with smaller public shade samples -->
+        <div class="panel mt-4">
+          <h2 style="font-size:1.3rem;">Brand Coverage &amp; Verification Policy (23 Major Brands)</h2>
+          <p style="font-size:0.92rem;">We cover <strong>8 major Indian paint companies</strong> (Asian Paints, Berger Paints, Kansai Nerolac, Indigo Paints, Dulux, Shalimar Paints, Birla Opus, JSW Paints) and <strong>15 major global paint companies</strong> (Sherwin-Williams, Benjamin Moore, Behr, PPG Paints, Valspar, Dunn-Edwards, Farrow &amp; Ball, Little Greene, Jotun, Tikkurila, Caparol, Sikkens, Nippon Paint, Taubmans, Resene). Every listed code and name comes from publicly documented colour references — we never invent official shade names or codes. Click any brand below to filter.</p>
+          <div id="brandBadges" class="flex-wrap mt-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Similar Shades Modal -->
+  <div id="simModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="simTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="simTitle" class="mb-0">Similar Shades &amp; Matching Combo</h3>
+        <button type="button" id="simClose" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="simBody"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const D = window.HP_DATA;
+      const LS_FAV = "hp_brand_favs";
+
+      const search = document.getElementById("shadeSearch");
+      const brandSel = document.getElementById("brandFilter");
+      const famSel = document.getElementById("familyFilter");
+      const chkFav = document.getElementById("chkOnlyFav");
+      const countEl = document.getElementById("shadeCount");
+      const grid = document.getElementById("shadeGrid");
+      const badges = document.getElementById("brandBadges");
+
+      function getFavs() {
+        try { return JSON.parse(localStorage.getItem(LS_FAV) || "[]"); } catch (_) { return []; }
+      }
+      function toggleFav(key) {
+        let favs = getFavs();
+        if (favs.includes(key)) { favs = favs.filter((x) => x !== key); HP.showToast("Removed from favourites"); }
+        else { favs.unshift(key); HP.showToast("Saved shade to favourites"); }
+        localStorage.setItem(LS_FAV, JSON.stringify(favs));
+        render();
+      }
+
+      let activeRegion = "All";
+
+      brandSel.innerHTML = `<option value="All">All 23 Brands</option>` +
+        `<optgroup label="Indian Brands (8)">` + D.PAINT_BRANDS.filter((b) => b.region === "India").map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>` +
+        `<optgroup label="World / International Brands (15)">` + D.PAINT_BRANDS.filter((b) => b.region === "International").map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>`;
+
+      document.querySelectorAll("#regionChips .filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#regionChips .filter-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeRegion = chip.getAttribute("data-region");
+          brandSel.value = "All";
+          render();
+        });
+      });
+
+      famSel.innerHTML = D.COLOUR_FAMILIES.map((f) => `<option value="${f}">${f === "All" ? "All Colour Families" : f}</option>`).join("");
+
+      badges.innerHTML = D.PAINT_BRANDS.map((b) => {
+        const cnt = D.BRAND_SHADES.filter((s) => s.brand === b.name).length;
+        return `<span class="filter-chip" style="cursor:pointer;" data-pick-brand="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)} <small style="opacity:0.7;">(${cnt})</small></span>`;
+      }).join("");
+      badges.querySelectorAll("[data-pick-brand]").forEach((el) => {
+        el.addEventListener("click", () => {
+          brandSel.value = el.getAttribute("data-pick-brand");
+          render();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      });
+
+      function openSimilar(shade) {
+        const similar = D.BRAND_SHADES
+          .filter((s) => !(s.brand === shade.brand && s.code === shade.code))
+          .map((s) => ({ ...s, dist: HP.colourDistance(shade.hex, s.hex) }))
+          .sort((a, b) => a.dist - b.dist)
+          .slice(0, 4);
+
+        const { h, s } = HP.rgbToHsl(...Object.values(HP.hexToRgb(shade.hex)));
+        const comp = HP.hslToHex((h + 180) % 360, Math.min(48, Math.max(18, s)), 46);
+        const light = HP.hslToHex(h, Math.min(18, s * 0.4), 93);
+
+        document.getElementById("simTitle").textContent = `${shade.name} (${shade.code})`;
+        document.getElementById("simBody").innerHTML = `
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div style="width:70px;height:70px;border-radius:12px;background:${shade.hex};border:1px solid rgba(0,0,0,0.16);flex-shrink:0;"></div>
+            <div>
+              <strong>${HP.escapeHtml(shade.brand)} — ${HP.escapeHtml(shade.name)}</strong><br />
+              <span class="mono" style="font-size:0.88rem;">Code: ${HP.escapeHtml(shade.code)} · Approx HEX: ${shade.hex}</span><br />
+              <span class="help-text">Family: ${shade.family} · ${shade.region}</span>
+            </div>
+          </div>
+          <h4>Closest Similar Verified Shades</h4>
+          <div class="grid grid-2 mb-3" style="gap:10px;">
+            ${similar.map((x) => `
+              <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;">
+                <div style="width:38px;height:38px;border-radius:8px;background:${x.hex};border:1px solid rgba(0,0,0,0.15);flex-shrink:0;"></div>
+                <div style="font-size:0.82rem;min-width:0;">
+                  <strong>${HP.escapeHtml(x.name)}</strong><br />
+                  <span style="color:var(--text-soft);">${HP.escapeHtml(x.brand)} · ${HP.escapeHtml(x.code)} (${x.hex})</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <h4>Suggested Matching Combination</h4>
+          <div class="swatch-row mb-2">
+            <div class="swatch-chip"><div class="swatch-color" style="background:${light};"></div><span class="swatch-role">Main</span><span class="swatch-hex">${light}</span></div>
+            <div class="swatch-chip"><div class="swatch-color" style="background:${shade.hex};"></div><span class="swatch-role">Selected</span><span class="swatch-hex">${shade.hex}</span></div>
+            <div class="swatch-chip"><div class="swatch-color" style="background:${comp};"></div><span class="swatch-role">Accent</span><span class="swatch-hex">${comp}</span></div>
+          </div>
+          <a href="${HP.studioLink({ main: light, secondary: shade.hex, accent: comp, label: shade.brand + " " + shade.name })}" class="btn btn-primary btn-block">Apply This Combo To My Photo</a>
+        `;
+        document.getElementById("simModal").classList.add("open");
+      }
+
+      document.getElementById("simClose").addEventListener("click", () => document.getElementById("simModal").classList.remove("open"));
+      document.getElementById("simModal").addEventListener("click", (e) => { if (e.target.id === "simModal") e.target.classList.remove("open"); });
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const brand = brandSel.value;
+        const fam = famSel.value;
+        const favs = getFavs();
+        const onlyFav = chkFav.checked;
+
+        const filtered = D.BRAND_SHADES.filter((s) => {
+          const key = `${s.brand}|${s.code}`;
+          if (onlyFav && !favs.includes(key)) return false;
+          if (activeRegion !== "All" && s.region !== activeRegion) return false;
+          if (brand !== "All" && s.brand !== brand) return false;
+          if (fam !== "All" && s.family !== fam) return false;
+          if (!q) return true;
+          return `${s.brand} ${s.name} ${s.code} ${s.hex} ${s.family} ${s.region}`.toLowerCase().includes(q);
+        });
+
+        countEl.textContent = `Showing ${filtered.length} verified reference shade${filtered.length === 1 ? "" : "s"} (out of ${D.BRAND_SHADES.length} curated verified codes).`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>No verified shades match this filter</h3><p class="mb-0">${brand === "Shalimar Paints" ? "We intentionally avoid inventing Shalimar shade codes without verified public sRGB swatches. Check your local Shalimar Colorspace fan deck for official codes." : "Try clearing your search or unchecking favourites."}</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((s) => {
+          const key = `${s.brand}|${s.code}`;
+          const isFav = favs.includes(key);
+          const link = HP.studioLink({ main: "#F2ECE1", secondary: s.hex, accent: s.hex, label: `${s.brand} ${s.name} (${s.code})` });
+          return `
+            <article class="card">
+              <div style="height:126px;background:${s.hex};position:relative;border-bottom:1px solid var(--border);">
+                <span class="card-badge">${HP.escapeHtml(s.brand)}</span>
+                <button type="button" data-fav="${HP.escapeHtml(key)}" aria-label="Toggle favourite" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,0.12);background:rgba(255,255,255,0.92);font-size:1rem;display:grid;place-items:center;">${isFav ? "♥" : "♡"}</button>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">${HP.escapeHtml(s.family)} · ${HP.escapeHtml(s.region)}</div>
+                <h2 class="card-title" style="font-size:1.18rem;">${HP.escapeHtml(s.name)}</h2>
+                <p class="mono mb-2" style="font-size:0.86rem;color:var(--text-main);">
+                  Code: <strong>${HP.escapeHtml(s.code)}</strong> · Approx: <strong>${s.hex}</strong>
+                </p>
+                <div class="flex-wrap" style="gap:6px;margin-top:auto;">
+                  <button type="button" class="mini-btn" onclick="HomePaint.copyText('${s.hex}')">Copy HEX</button>
+                  <button type="button" class="mini-btn" data-sim="${HP.escapeHtml(key)}">Similar</button>
+                  <a href="${link}" class="mini-btn primary">Apply To Photo</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", () => toggleFav(b.getAttribute("data-fav"))));
+        grid.querySelectorAll("[data-sim]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const [br, cd] = b.getAttribute("data-sim").split("|");
+            const shade = D.BRAND_SHADES.find((x) => x.brand === br && x.code === cd);
+            if (shade) openSimilar(shade);
+          });
+        });
+      }
+
+      search.addEventListener("input", render);
+      brandSel.addEventListener("change", render);
+      famSel.addEventListener("change", render);
+      chkFav.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomePaint — Free Manual Wall Paint Visualizer, Home Painting Ideas &amp; Calculators</title>
+  <meta name="description" content="Transform your home with the perfect paint colours. Use our free manual upload photo wall paint visualizer with roller, trim, flat, sponge &amp; fan brushes, 23 major Indian &amp; world paint brands, interior and exterior ideas, and calculators." />
+  <link rel="canonical" href="https://homepaint.example/" />
+  <meta property="og:title" content="HomePaint — Imagine It. Paint It. Make It Home." />
+  <meta property="og:description" content="Free browser-based manual wall paint visualizer with 6 brush types, 23 Indian &amp; world paint brands, interior/exterior ideas, and painting calculators." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-living-room.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is HomePaint really free with no login required?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every core tool — uploading your own photo, manual wall painting with roller, flat, trim, round, sponge and fan brushes, comparing before and after, downloading actual JPG images, generating colour palettes, exploring 23 paint brands, and using all three calculators — is 100% free with no account or app download required." }
+      },
+      {
+        "@type": "Question",
+        "name": "Looking for an AI room paint color visualizer online? How is HomePaint different?",
+        "acceptedAnswer": { "@type": "Answer", "text": "HomePaint does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser using HTML5 Canvas where you select your own wall areas with brush, polygon, rectangle, and eraser tools." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my personal room and house photographs uploaded to any server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Your photographs are processed directly inside your web browser using HTML5 Canvas and are never uploaded or stored on external servers." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does HomePaint work on mobile browsers like Android Chrome and iPhone Safari?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The website and Photo Painting Studio are mobile-first with touch-friendly selection tools, collapsible toolbars, zoom/pan gestures, and real JPG downloads." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-blob b1" aria-hidden="true"></div>
+      <div class="hero-blob b2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="fade-up visible">
+          <span class="eyebrow forest"><span class="live-dot green"></span> Free · Manual Control · No Login · No App</span>
+          <h1>Transform Your Home With The Perfect Paint Colours.</h1>
+          <p class="lead">Explore beautiful home painting ideas, try wall colours on your own photos, create colour combinations and plan your next painting project — all in one place.</p>
+          <div class="hero-actions">
+            <a href="photo-painting-studio.html?sample=living" class="btn btn-primary">Design My Room</a>
+            <a href="photo-painting-studio.html?sample=exterior-modern" class="btn btn-terracotta">Paint My House</a>
+            <a href="ready-made-projects.html" class="btn btn-outline">Explore Ready-Made Designs</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ 6 Real Brush Types</span>
+            <span>✓ 23 Indian &amp; World Brands</span>
+            <span>✓ Real JPG Downloads</span>
+            <span>✓ Zero Paid AI APIs</span>
+          </div>
+        </div>
+
+        <div class="hero-visual scale-in visible">
+          <div class="hero-img-main">
+            <img src="assets/images/hero-living-room.jpg" alt="Sunlit modern living room with warm cream walls, forest green sofa, and muted terracotta accents" />
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-swatches" aria-hidden="true">
+              <i style="background:#F2ECE1;"></i>
+              <i style="background:#2A4B3C;"></i>
+              <i style="background:#B86144;"></i>
+            </div>
+            <div>
+              <strong style="font-size:0.86rem;display:block;color:var(--forest-dark);">HomePaint Signature Trio</strong>
+              <span style="font-size:0.76rem;color:var(--text-soft);">Warm Cream · Forest Green · Terracotta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Bar to Every Dedicated Section -->
+      <div class="container mt-3">
+        <nav class="section-jump-bar" aria-label="Jump to website sections">
+          <a href="#sec-studio" class="jump-pill">Photo Studio</a>
+          <a href="#sec-brushes" class="jump-pill">Brushes &amp; Rollers</a>
+          <a href="#sec-interior" class="jump-pill">Interior Ideas</a>
+          <a href="#sec-exterior" class="jump-pill">Exterior Ideas</a>
+          <a href="#sec-projects" class="jump-pill">Ready-Made Projects</a>
+          <a href="#sec-generator" class="jump-pill">Colour Generator</a>
+          <a href="#sec-brands" class="jump-pill">23 Paint Brands</a>
+          <a href="#sec-calculators" class="jump-pill">Calculators</a>
+          <a href="#sec-guides" class="jump-pill">Guides</a>
+          <a href="#sec-faq" class="jump-pill">FAQ</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Dormant Google AdSense Responsive Unit -->
+    <div class="container">
+      <div class="ad-slot-wrapper" data-ad-slot="topBanner"></div>
+    </div>
+
+    <!-- SECTION 1: PHOTO PAINTING STUDIO -->
+    <section id="sec-studio" class="section section-white">
+      <div class="container">
+        <div class="hero-grid" style="align-items:center;">
+          <div class="scale-in">
+            <div class="compare-demo" id="homeCompareDemo" role="region" aria-label="Interactive before and after wall colour comparison preview">
+              <img src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting" />
+              <div class="compare-overlay-after" id="homeCompareAfter">
+                <img src="assets/images/sample-living-room.jpg" alt="Living room wall previewed in deep forest green tint" />
+                <div class="compare-tint"></div>
+              </div>
+              <div class="compare-handle" id="homeCompareHandle"></div>
+              <span class="compare-label left">Forest Green Preview</span>
+              <span class="compare-label right">Original Wall</span>
+            </div>
+          </div>
+
+          <div class="fade-up">
+            <span class="section-divider-label">01 · Manual Photo Visualizer</span>
+            <h2>Free Manual Wall Colour Changer — No AI Credits Needed</h2>
+            <p>Looking for an <strong>AI room paint color visualizer online</strong>? HomePaint gives you a practical manual alternative: upload your photo and trace your own wall areas with Roller, Flat, Trim, Round, Sponge, Fan, Polygon, Rectangle, and Eraser tools — zero paid AI subscriptions and zero server uploads.</p>
+            <ul style="color:var(--text-muted);padding-left:20px;margin-bottom:22px;">
+              <li>Paint multiple walls in different colours for <strong>two-color wall paint combinations</strong>.</li>
+              <li>Realistic shadow &amp; plaster-texture-preserving blending.</li>
+              <li>Mobile browser friendly — Android Chrome, iPhone Safari &amp; tablets.</li>
+              <li>Download real full-resolution JPGs plus a Colour Information Sheet.</li>
+            </ul>
+            <div class="flex-wrap">
+              <a href="photo-painting-studio.html" class="btn btn-primary">Try On My Photo Free</a>
+              <a href="photo-painting-studio.html?sample=bedroom" class="btn btn-outline">Test Bedroom Sample</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BRUSHES & ROLLERS -->
+    <section id="sec-brushes" class="section section-sage">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">02 · Brushes &amp; Painting Rollers</span>
+            <h2>6 Real Brush Types Built Right Into the Studio</h2>
+            <p class="mb-0">Hover to preview each brush stroke, then click to launch the Photo Painting Studio with that exact brush ready.</p>
+          </div>
+          <a href="painting-brushes-and-tools.html" class="btn btn-primary btn-sm">Full Brush &amp; Tool Guide →</a>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="brush-card fade-up">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <rect x="16" y="14" width="208" height="32" rx="4" fill="#2A4B3C" opacity="0.82"/>
+                <path class="anim-stroke" d="M22 24h196M22 36h196" stroke="#8FA395" stroke-width="2" stroke-dasharray="4 6"/>
+              </svg>
+            </div>
+            <span class="brush-tag">Wide Coverage</span>
+            <h3 class="font-serif mb-0">Paint Roller</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Wide textured pass with subtle stippled roller-nap feel for fast full-wall painting.</p>
+            <a href="photo-painting-studio.html?brush=roller&amp;sample=living" class="btn btn-primary btn-sm mt-auto">Use Roller Brush →</a>
+          </article>
+
+          <article class="brush-card fade-up delay-1">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <path class="anim-stroke" d="M20 30 Q 80 18, 120 30 T 220 30" fill="none" stroke="#1E4434" stroke-width="22" stroke-linecap="square"/>
+              </svg>
+            </div>
+            <span class="brush-tag">Smooth Solid</span>
+            <h3 class="font-serif mb-0">Flat Wall Brush</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Clean square-edge coverage ideal for flat walls, alcoves, and modular cabinets.</p>
+            <a href="photo-painting-studio.html?brush=flat&amp;sample=living" class="btn btn-primary btn-sm mt-auto">Use Flat Brush →</a>
+          </article>
+
+          <article class="brush-card fade-up delay-2">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <path class="anim-stroke" d="M24 44 L216 16" stroke="#B86144" stroke-width="11" stroke-linecap="butt"/>
+                <path d="M24 50 L216 22" stroke="#D9CBB8" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+            <span class="brush-tag">Sharp Corners</span>
+            <h3 class="font-serif mb-0">Angled Trim Brush</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Crisp 45° cutting-in edge for clean ceiling lines, windows, doors &amp; skirting.</p>
+            <a href="photo-painting-studio.html?brush=trim&amp;sample=living" class="btn btn-terracotta btn-sm mt-auto">Use Trim Brush →</a>
+          </article>
+
+          <article class="brush-card fade-up">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <path class="anim-stroke" d="M26 32 C 60 10, 100 50, 140 28 S 200 18, 218 32" fill="none" stroke="#434B56" stroke-width="14" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="brush-tag">Precision Detail</span>
+            <h3 class="font-serif mb-0">Round Detail Brush</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Smooth rounded tip for curved arches, wall niches, mouldings &amp; tight spots.</p>
+            <a href="photo-painting-studio.html?brush=round&amp;sample=bedroom" class="btn btn-primary btn-sm mt-auto">Use Round Brush →</a>
+          </article>
+
+          <article class="brush-card fade-up delay-1">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <g fill="#B86144">
+                  <circle cx="38" cy="30" r="10" opacity="0.55"/><circle cx="62" cy="24" r="13" opacity="0.4"/>
+                  <circle cx="88" cy="34" r="11" opacity="0.65"/><circle cx="116" cy="26" r="14" opacity="0.45"/>
+                  <circle cx="144" cy="33" r="12" opacity="0.6"/><circle cx="174" cy="25" r="13" opacity="0.5"/>
+                  <circle cx="202" cy="32" r="11" opacity="0.58"/>
+                </g>
+              </svg>
+            </div>
+            <span class="brush-tag">Decorative Finish</span>
+            <h3 class="font-serif mb-0">Textured Sponge</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Organic mottled stipple dabs for limewash, earthy terracotta, &amp; textured feature walls.</p>
+            <a href="photo-painting-studio.html?brush=sponge&amp;sample=bedroom" class="btn btn-terracotta btn-sm mt-auto">Use Sponge Brush →</a>
+          </article>
+
+          <article class="brush-card fade-up delay-2">
+            <div class="brush-stroke-preview">
+              <svg viewBox="0 0 240 60" aria-hidden="true">
+                <g fill="none" stroke="#5C7362" stroke-linecap="round">
+                  <path class="anim-stroke" d="M22 18 L218 22" stroke-width="2.5" opacity="0.5"/>
+                  <path class="anim-stroke" d="M22 25 L218 27" stroke-width="3" opacity="0.7"/>
+                  <path class="anim-stroke" d="M22 32 L218 33" stroke-width="3" opacity="0.65"/>
+                  <path class="anim-stroke" d="M22 39 L218 40" stroke-width="2.5" opacity="0.5"/>
+                  <path class="anim-stroke" d="M22 46 L218 46" stroke-width="2" opacity="0.35"/>
+                </g>
+              </svg>
+            </div>
+            <span class="brush-tag">Soft Transitions</span>
+            <h3 class="font-serif mb-0">Fan Blending Brush</h3>
+            <p class="mb-2" style="font-size:0.88rem;">Feathered multi-bristle streaks for soft highlights and gentle wall transitions.</p>
+            <a href="photo-painting-studio.html?brush=fan&amp;sample=living" class="btn btn-primary btn-sm mt-auto">Use Fan Brush →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERIOR PAINTING IDEAS -->
+    <section id="sec-interior" class="section section-cream">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">03 · Interior Painting Ideas</span>
+            <h2>Popular Interior Room Colour Ideas</h2>
+            <p class="mb-0">18 room styles with Main, Secondary &amp; Accent HEX palettes and one-tap photo preview.</p>
+          </div>
+          <a href="interior-painting-ideas.html" class="btn btn-primary btn-sm">View All 18 Room Styles →</a>
+        </div>
+        <div id="homeInteriorGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXTERIOR PAINTING IDEAS -->
+    <section id="sec-exterior" class="section section-white">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">04 · Exterior Painting Ideas</span>
+            <h2>Modern Indian House Exterior Colours</h2>
+            <p class="mb-0">Dust-hiding, heat-smart facade schemes across 15 exterior styles — from small fronts to luxury villas.</p>
+          </div>
+          <a href="exterior-painting-ideas.html" class="btn btn-terracotta btn-sm">View All 15 Exterior Styles →</a>
+        </div>
+        <div id="homeExteriorGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: READY-MADE PROJECTS -->
+    <section id="sec-projects" class="section section-sage">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">05 · Ready-Made Projects</span>
+            <h2>Complete Whole-Home Colour Sets</h2>
+            <p class="mb-0">Coordinated room-by-room palettes so your living room, bedrooms, dining &amp; facade flow together seamlessly.</p>
+          </div>
+          <a href="ready-made-projects.html" class="btn btn-primary btn-sm">Explore All Projects →</a>
+        </div>
+        <div id="homeProjectsGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COLOUR COMBINATION GENERATOR -->
+    <section id="sec-generator" class="section section-terracotta-soft">
+      <div class="container">
+        <div class="hero-grid" style="align-items:center;">
+          <div class="fade-up">
+            <span class="section-divider-label">06 · Colour Combination Generator</span>
+            <h2>Create Custom Wall Palettes in One Click</h2>
+            <p>Generate two-colour, three-colour, complementary, analogous, monochromatic, triadic, warm, cool, luxury, minimalist, and traditional Indian colour combinations. Lock shades you love, download a palette card, or apply directly to your wall photo.</p>
+            <div class="flex-wrap">
+              <a href="colour-combination-generator.html" class="btn btn-terracotta">Open Colour Generator →</a>
+              <button type="button" id="btnShuffleMini" class="btn btn-outline">↻ Preview Another Combo</button>
+            </div>
+          </div>
+          <div class="scale-in">
+            <div class="mini-pal-showcase" id="miniPalShowcase"></div>
+            <p class="help-text text-center mt-2 mb-0">Click any swatch above to copy its HEX code, or tap <strong>Preview Another Combo</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: 23 INDIAN & WORLD PAINT BRANDS (Animated Marquee!) -->
+    <section id="sec-brands" class="section section-dark-forest">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">07 · Paint Brand &amp; Shade Explorer</span>
+            <h2>184 Verified Shades From 23 Indian &amp; World Brands</h2>
+            <p class="mb-0">Browse official reference codes across India, USA, UK, Europe, Middle East, Japan &amp; Australia — and apply any shade straight onto your wall photo.</p>
+          </div>
+          <a href="paint-brand-and-shade-explorer.html" class="btn btn-terracotta btn-sm">Explore All 23 Brands →</a>
+        </div>
+
+        <div class="marquee-wrap" aria-label="Included Indian and international paint brands">
+          <div class="marquee-track" id="brandMarquee"></div>
+        </div>
+        <p class="text-center mt-2 mb-0" style="font-size:0.78rem;color:rgba(255,255,255,0.68);">Approximate sRGB HEX previews only — always verify physical fan decks. HomePaint is independent and not affiliated with any listed brand.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PAINTING CALCULATORS -->
+    <section id="sec-calculators" class="section section-white">
+      <div class="container">
+        <div class="section-header text-center" style="align-items:center;">
+          <span class="section-divider-label">08 · Free Painting Calculators</span>
+          <h2>Plan Litres, Wall Area &amp; Budget With Confidence</h2>
+          <p class="lead mb-0">Support for feet, inches, metres, sq ft, and sq m with door &amp; window deductions.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="panel fade-up">
+            <div class="feature-icon mb-2">🪣</div>
+            <h3 class="font-serif">Paint Quantity Calculator</h3>
+            <p style="font-size:0.92rem;">Estimate emulsion litres, primer litres, and wall putty kg from room size, coats, and coverage.</p>
+            <a href="paint-calculator.html" class="btn btn-primary btn-sm">Calculate Paint →</a>
+          </div>
+          <div class="panel fade-up delay-1">
+            <div class="feature-icon terracotta mb-2">📐</div>
+            <h3 class="font-serif">Wall Area Calculator</h3>
+            <p style="font-size:0.92rem;">Add multiple rooms, include ceilings if needed, and deduct doors &amp; windows automatically.</p>
+            <a href="wall-area-calculator.html" class="btn btn-terracotta btn-sm">Measure Wall Area →</a>
+          </div>
+          <div class="panel fade-up delay-2">
+            <div class="feature-icon mb-2">💰</div>
+            <h3 class="font-serif">Painting Cost Calculator</h3>
+            <p style="font-size:0.92rem;">Estimate interior or exterior material + labour costs with custom rates and currency symbols.</p>
+            <a href="painting-cost-calculator.html" class="btn btn-primary btn-sm">Estimate Total Cost →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: PAINTING GUIDES -->
+    <section id="sec-guides" class="section section-cream">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-divider-label">09 · Painting Guides &amp; Tips</span>
+            <h2>Learn Like a Pro Before You Paint</h2>
+            <p class="mb-0">12 original guides on bedroom colours, Indian weather exteriors, primer vs putty, finishes &amp; wall prep.</p>
+          </div>
+          <a href="painting-guides.html" class="btn btn-outline btn-sm">Read All 12 Guides →</a>
+        </div>
+        <div id="homeGuidesGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Dormant AdSense In-Content Unit -->
+    <div class="container">
+      <div class="ad-slot-wrapper" data-ad-slot="inContent"></div>
+    </div>
+
+    <!-- SECTION 10: FAQ -->
+    <section id="sec-faq" class="section section-white">
+      <div class="container" style="max-width:880px;">
+        <div class="section-header text-center" style="align-items:center;">
+          <span class="section-divider-label">10 · Questions &amp; Answers</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div id="homeFaqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Preview Paint Colours on Your Own Walls?</h2>
+            <p>Open the free browser studio — pick your brush or roller, choose from 23 brands, and download your real JPG in minutes.</p>
+          </div>
+          <div class="flex-wrap">
+            <a href="photo-painting-studio.html?brush=roller&amp;sample=living" class="btn btn-terracotta">Launch Photo Painting Studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      const HP = window.HomePaint;
+      const D = window.HP_DATA;
+
+      function renderPreviewCard(item, isExt, idx) {
+        const link = HP.studioLink({
+          main: item.main.hex,
+          secondary: item.secondary.hex,
+          accent: item.accent.hex,
+          label: item.title,
+          sample: item.sample
+        });
+        return `
+          <article class="card fade-up delay-${idx}">
+            <div class="card-media">
+              <img src="${item.img}" alt="${HP.escapeHtml(item.alt)}" loading="lazy" />
+              <span class="card-badge">${HP.escapeHtml(isExt ? item.category : item.roomType)}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${HP.escapeHtml(item.title)}</h3>
+              <p class="card-text">${HP.escapeHtml(item.desc)}</p>
+              <div class="swatch-row">
+                <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${item.main.hex}')">
+                  <div class="swatch-color" style="background:${item.main.hex};"></div>
+                  <span class="swatch-role">Main</span>
+                  <span class="swatch-hex">${item.main.hex}</span>
+                </button>
+                <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${item.secondary.hex}')">
+                  <div class="swatch-color" style="background:${item.secondary.hex};"></div>
+                  <span class="swatch-role">Secondary</span>
+                  <span class="swatch-hex">${item.secondary.hex}</span>
+                </button>
+                <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${item.accent.hex}')">
+                  <div class="swatch-color" style="background:${item.accent.hex};"></div>
+                  <span class="swatch-role">Accent</span>
+                  <span class="swatch-hex">${item.accent.hex}</span>
+                </button>
+              </div>
+              <div class="card-footer">
+                <span style="font-size:0.78rem;color:var(--text-soft);">${HP.escapeHtml(item.finish)}</span>
+                <a href="${link}" class="btn btn-primary btn-sm">Apply To Photo</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      document.getElementById("homeInteriorGrid").innerHTML =
+        D.INTERIOR_IDEAS.slice(0, 3).map((x, i) => renderPreviewCard(x, false, i)).join("");
+      document.getElementById("homeExteriorGrid").innerHTML =
+        D.EXTERIOR_IDEAS.slice(0, 3).map((x, i) => renderPreviewCard(x, true, i)).join("");
+
+      document.getElementById("homeProjectsGrid").innerHTML = D.READY_MADE_PROJECTS.slice(0, 3).map((p, i) => `
+        <article class="card fade-up delay-${i}">
+          <div class="card-media">
+            <img src="${p.img}" alt="${HP.escapeHtml(p.alt)}" loading="lazy" />
+            <span class="card-badge">${HP.escapeHtml(p.style)}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${HP.escapeHtml(p.title)}</h3>
+            <p class="card-text">${HP.escapeHtml(p.summary)}</p>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;">
+              ${p.rooms.map((r) => `<div style="background:${r.hex};" title="${HP.escapeHtml(r.room)}: ${r.hex}"></div>`).join("")}
+            </div>
+            <div class="card-footer">
+              <span class="help-text">${p.rooms.length} coordinated areas</span>
+              <a href="${HP.studioLink({ main: p.main, secondary: p.secondary, accent: p.accent, label: p.title, sample: p.sample })}" class="btn btn-primary btn-sm">Apply Set</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Interactive mini palette showcase
+      let palIdx = 0;
+      const miniPal = document.getElementById("miniPalShowcase");
+      function renderMiniPal() {
+        const p = D.READY_PALETTES[palIdx % D.READY_PALETTES.length];
+        miniPal.innerHTML = [p.main, p.secondary, p.accent].map((hex) => `
+          <div style="background:${hex};color:${HP.contrastText(hex)};" onclick="HomePaint.copyText('${hex}')">${hex}</div>
+        `).join("");
+      }
+      renderMiniPal();
+      document.getElementById("btnShuffleMini").addEventListener("click", () => {
+        palIdx++;
+        renderMiniPal();
+      });
+
+      // Brand marquee (duplicated seamlessly for smooth infinite loop)
+      const pills = D.PAINT_BRANDS.map((b) => `
+        <a href="paint-brand-and-shade-explorer.html" class="brand-pill">
+          <span style="width:7px;height:7px;border-radius:50%;background:${b.region === 'India' ? '#E69F83' : '#9CC4AD'};"></span>
+          ${HP.escapeHtml(b.name)}
+        </a>
+      `).join("");
+      document.getElementById("brandMarquee").innerHTML = pills + pills;
+
+      // Featured Guides
+      document.getElementById("homeGuidesGrid").innerHTML = D.PAINTING_GUIDES.slice(0, 3).map((g, i) => `
+        <article class="card fade-up delay-${i}">
+          <div class="card-media">
+            <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" />
+            <span class="card-badge">${HP.escapeHtml(g.category)}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">${HP.escapeHtml(g.readTime)}</div>
+            <h3 class="card-title">${HP.escapeHtml(g.title)}</h3>
+            <p class="card-text">${HP.escapeHtml(g.excerpt)}</p>
+            <div class="card-footer">
+              <a href="painting-guides.html#${g.id}" class="btn btn-outline btn-sm">Read Guide →</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("homeFaqList").innerHTML = D.HOMEPAGE_FAQS.map((f) => `
+        <details class="faq-item">
+          <summary>${HP.escapeHtml(f.q)}</summary>
+          <div class="faq-answer">${HP.escapeHtml(f.a)}</div>
+        </details>
+      `).join("");
+
+      // Interactive homepage Before/After slider
+      const demo = document.getElementById("homeCompareDemo");
+      const after = document.getElementById("homeCompareAfter");
+      const handle = document.getElementById("homeCompareHandle");
+      if (demo && after && handle) {
+        let dragging = false;
+        function setPos(clientX) {
+          const r = demo.getBoundingClientRect();
+          const pct = Math.max(6, Math.min(94, ((clientX - r.left) / r.width) * 100));
+          after.style.width = pct + "%";
+          handle.style.left = pct + "%";
+        }
+        demo.addEventListener("pointerdown", (e) => { dragging = true; demo.setPointerCapture(e.pointerId); setPos(e.clientX); });
+        demo.addEventListener("pointermove", (e) => { if (dragging) setPos(e.clientX); });
+        demo.addEventListener("pointerup", () => { dragging = false; });
+        demo.addEventListener("pointercancel", () => { dragging = false; });
+      }
+    })();
+  </script>
+</body>
+</html>

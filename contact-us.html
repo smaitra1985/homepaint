@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Support, Feedback &amp; Corrections | HomePaint</title>
+  <meta name="description" content="Contact HomePaint with shade code corrections, calculator feedback, feature suggestions, advertising inquiries, or general questions." />
+  <link rel="canonical" href="https://homepaint.example/contact-us.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Contact Us</span></nav>
+        <h1>Contact HomePaint</h1>
+        <p class="lead mb-0">Questions, verified paint shade corrections, bug reports, or partnership inquiries — we would love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="calc-layout">
+          <form id="contactForm" class="panel" novalidate>
+            <h2 style="font-size:1.35rem;">Draft a Message</h2>
+            <div class="form-row cols-2">
+              <div class="form-group">
+                <label for="cName" class="form-label">Your Name</label>
+                <input id="cName" type="text" class="form-control" required placeholder="e.g., Priya Sharma" />
+              </div>
+              <div class="form-group">
+                <label for="cEmail" class="form-label">Email Address</label>
+                <input id="cEmail" type="email" class="form-control" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cTopic" class="form-label">Topic</label>
+              <select id="cTopic" class="form-control">
+                <option>Photo Painting Studio Feedback</option>
+                <option>Verified Paint Shade Correction</option>
+                <option>Calculator Question</option>
+                <option>Advertising / Sponsorship Inquiry</option>
+                <option>Privacy / Policy Question</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMsg" class="form-label">Message</label>
+              <textarea id="cMsg" class="form-control" required placeholder="Tell us how we can help..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Prepare Email Message</button>
+            <p class="help-text mt-2 mb-0">This static website does not store form submissions on a hidden backend. Clicking the button prepares a pre-filled email draft via your device's email app addressed to the site owner (update the recipient email in <code>contact-us.html</code> before publishing).</p>
+            <div id="contactFeedback" class="notice forest mt-2 hidden"></div>
+          </form>
+
+          <aside class="panel">
+            <h3>Before You Write</h3>
+            <ul style="padding-left:18px;color:var(--text-muted);font-size:0.92rem;">
+              <li class="mb-1"><strong>Photo upload trouble?</strong> Check that your file is JPG, JPEG, PNG, or WEBP and under 25 MB.</li>
+              <li class="mb-1"><strong>Colour accuracy:</strong> Digital HEX values are always approximate. Visit an authorized dealer fan deck for exact pigment mixes.</li>
+              <li class="mb-1"><strong>Owner setup note:</strong> Replace <code>contact@homepaint.example</code> with your live domain email address after deployment.</li>
+            </ul>
+            <p class="mt-3 mb-0" style="font-size:0.92rem;"><strong>Email:</strong> <span>contact@homepaint.example</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const topic = document.getElementById("cTopic").value;
+      const msg = document.getElementById("cMsg").value.trim();
+      const fb = document.getElementById("contactFeedback");
+      if (!name || !email || !email.includes("@") || !msg) {
+        fb.className = "notice terracotta mt-2";
+        fb.textContent = "Please fill in your name, a valid email address, and your message.";
+        fb.classList.remove("hidden");
+        return;
+      }
+      const subject = encodeURIComponent(`[HomePaint] ${topic}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      fb.className = "notice forest mt-2";
+      fb.innerHTML = `Your message is ready! <a href="mailto:contact@homepaint.example?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">Open in Email App</a>`;
+      fb.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

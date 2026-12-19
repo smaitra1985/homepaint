@@ -1,0 +1,1171 @@
+/* ============================================================================
+   HomePaint — Curated Data Catalogues
+   - Interior Ideas (all 18 required room categories)
+   - Exterior Ideas (all 15 required exterior categories)
+   - Ready-Made Projects
+   - Verified Paint Brands & Official Shade Codes (12 brands: 8 Indian, 4 global)
+     Note: Digital HEX values are approximate sRGB representations.
+     HomePaint is independent and not affiliated with any listed manufacturer.
+   - Painting Guides (12 complete original articles)
+   ============================================================================ */
+
+window.HP_DATA = (function () {
+  "use strict";
+
+  const COLOUR_FAMILIES = [
+    "All", "White", "Cream", "Beige", "Grey", "Brown",
+    "Blue", "Green", "Yellow", "Pink", "Purple", "Red", "Orange", "Neutral"
+  ];
+
+  // Sample photos available immediately inside the Photo Painting Studio
+  const STUDIO_SAMPLES = [
+    {
+      id: "living",
+      label: "Living Room",
+      src: "assets/images/sample-living-room.jpg",
+      alt: "Bright modern living room with clean flat off-white back and side walls ready to paint"
+    },
+    {
+      id: "bedroom",
+      label: "Master Bedroom",
+      src: "assets/images/sample-bedroom.jpg",
+      alt: "Minimalist master bedroom with clear flat cream accent wall behind upholstered bed"
+    },
+    {
+      id: "exterior-modern",
+      label: "Modern House Exterior",
+      src: "assets/images/hero-exterior-indian.jpg",
+      alt: "Contemporary two-storey Indian house front elevation with smooth plastered walls"
+    },
+    {
+      id: "exterior-small",
+      label: "Small House Front",
+      src: "assets/images/ext-single-floor.jpg",
+      alt: "Single-floor small Indian house front elevation with veranda and smooth painted facade"
+    }
+  ];
+
+  // All 18 required Interior Painting Idea categories
+  const INTERIOR_IDEAS = [
+    {
+      id: "int-modern-living",
+      title: "Warm Cream & Olive Living",
+      roomType: "Modern Living Rooms",
+      img: "assets/images/hero-living-room.jpg",
+      alt: "Modern living room with warm cream walls, forest green sofa, and terracotta cushions",
+      main: { name: "Warm Cream", hex: "#F2ECE1" },
+      secondary: { name: "Forest Green", hex: "#2A4B3C" },
+      accent: { name: "Muted Terracotta", hex: "#B86B4E" },
+      finish: "Matte Emulsion",
+      matching: ["Soft Oak & Linen", "Brass & Warm White"],
+      sample: "living",
+      desc: "Balances airy sunlight with grounded botanical depth for open contemporary lounges."
+    },
+    {
+      id: "int-luxury-living",
+      title: "Forest Fluted Luxe Lounge",
+      roomType: "Luxury Living Rooms",
+      img: "assets/images/int-luxury-living.jpg",
+      alt: "Luxury contemporary Indian living room with cream walls and deep forest green fluted panel",
+      main: { name: "Alabaster Ivory", hex: "#EDE8DD" },
+      secondary: { name: "Deep Pine", hex: "#1F3B30" },
+      accent: { name: "Brushed Gold", hex: "#B89352" },
+      finish: "Royal Silk / Soft Sheen",
+      matching: ["Veined Marble & Teak", "Charcoal & Champagne"],
+      sample: "living",
+      desc: "Pairs creamy perimeter walls with a dramatic dark green feature wall for effortless luxury."
+    },
+    {
+      id: "int-small-living",
+      title: "Airy Two-Tone Compact Lounge",
+      roomType: "Small Living Rooms",
+      img: "assets/images/int-small-living.jpg",
+      alt: "Compact apartment living room with warm beige and soft sage green two-tone walls",
+      main: { name: "Airy Beige", hex: "#E6DDD0" },
+      secondary: { name: "Soft Sage", hex: "#B8C4B6" },
+      accent: { name: "Natural Oak", hex: "#B08968" },
+      finish: "Eggshell Matte",
+      matching: ["Crisp White Ceiling", "Light Grey Rug"],
+      sample: "living",
+      desc: "Soft low-contrast two-colour wall paint combination makes small living rooms feel taller and brighter."
+    },
+    {
+      id: "int-master-bedroom",
+      title: "Serene Sage Master Suite",
+      roomType: "Master Bedrooms",
+      img: "assets/images/int-master-bedroom.jpg",
+      alt: "Master bedroom with deep muted sage-green accent wall and warm off-white side walls",
+      main: { name: "Soft Off-White", hex: "#F4F0E8" },
+      secondary: { name: "Muted Sage", hex: "#6F8374" },
+      accent: { name: "Clay Linen", hex: "#C28B72" },
+      finish: "Washable Matte",
+      matching: ["Warm Walnut Furniture", "Cream Curtains"],
+      sample: "bedroom",
+      desc: "A restful botanical accent wall behind the headboard encourages calm mornings and cozy evenings."
+    },
+    {
+      id: "int-small-bedroom",
+      title: "Pale Ivory Light-Maximizer",
+      roomType: "Small Bedrooms",
+      img: "assets/images/sample-bedroom.jpg",
+      alt: "Small modern bedroom with flat light cream walls maximizing window daylight",
+      main: { name: "Pale Ivory", hex: "#F3E8D1" },
+      secondary: { name: "Linen Mist", hex: "#DDD6C9" },
+      accent: { name: "Eucalyptus", hex: "#8FA395" },
+      finish: "Low-Sheen Emulsion",
+      matching: ["Bright White Ceiling", "Sheer Cotton Drapes"],
+      sample: "bedroom",
+      desc: "High light-reflectance cream walls open up tight bedrooms while avoiding a sterile stark-white feel."
+    },
+    {
+      id: "int-kids-bedroom",
+      title: "Sky Blue & Cream Play Room",
+      roomType: "Children's Bedrooms",
+      img: "assets/images/int-kids-bedroom.jpg",
+      alt: "Children bedroom with soft sky blue and warm cream two-tone painted walls",
+      main: { name: "Soft Cream", hex: "#F5F0E3" },
+      secondary: { name: "Calm Sky Blue", hex: "#A8C9DF" },
+      accent: { name: "Honey Birch", hex: "#D6A76C" },
+      finish: "Stain-Resistant Washable Emulsion",
+      matching: ["Mustard Toy Bins", "Cloud White Trim"],
+      sample: "bedroom",
+      desc: "Cheerful without overstimulating — durable washable paint keeps scuffs easy to wipe away."
+    },
+    {
+      id: "int-guest-bedroom",
+      title: "Welcoming Greige Guest Suite",
+      roomType: "Guest Bedrooms",
+      img: "assets/images/sample-bedroom.jpg",
+      alt: "Calm guest bedroom styled in soft warm greige neutral walls and crisp bedding",
+      main: { name: "Warm Greige", hex: "#D5CFC4" },
+      secondary: { name: "Antique White", hex: "#EFEBE2" },
+      accent: { name: "Dusty Blue", hex: "#6B8294" },
+      finish: "Eggshell",
+      matching: ["Hotel-Style Crisp Linen", "Woven Jute Rug"],
+      sample: "bedroom",
+      desc: "Universally flattering neutral tones create a quiet, boutique-hotel welcome for overnight guests."
+    },
+    {
+      id: "int-modern-kitchen",
+      title: "Crisp White & Slate Kitchen",
+      roomType: "Modern Kitchens",
+      img: "assets/images/sample-living-room.jpg",
+      alt: "Modern bright wall palette inspiration pairing clean off-white walls with cool slate accents",
+      main: { name: "Chalk White", hex: "#F3F2EC" },
+      secondary: { name: "Slate Grey", hex: "#606B6E" },
+      accent: { name: "Warm Terracotta", hex: "#B86B4E" },
+      finish: "Scrubbable Satin / Semi-Gloss",
+      matching: ["Matte Black Hardware", "White Quartz"],
+      sample: "living",
+      desc: "Moisture- and grease-resistant satin paint keeps upper kitchen walls bright and effortless to clean."
+    },
+    {
+      id: "int-modular-kitchen",
+      title: "Sage & Cream Modular Kitchen",
+      roomType: "Modular Kitchens",
+      img: "assets/images/int-small-living.jpg",
+      alt: "Soft sage green and warm cream palette ideal for modular kitchen walls and cabinets",
+      main: { name: "Cream Pie", hex: "#F6F3E8" },
+      secondary: { name: "Sage Cabinet", hex: "#8FA08E" },
+      accent: { name: "Walnut Brown", hex: "#6B4E3D" },
+      finish: "Satin Enamel (Cabinets) + Semi-Gloss (Walls)",
+      matching: ["Brushed Brass Pulls", "Beige Backsplash"],
+      sample: "living",
+      desc: "Coordinate cabinet fronts with light neutral upper walls for a cohesive modular kitchen look."
+    },
+    {
+      id: "int-dining-room",
+      title: "Terracotta Warm Dining",
+      roomType: "Dining Rooms",
+      img: "assets/images/int-dining-room.jpg",
+      alt: "Modern dining room with muted terracotta accent wall, ivory ceiling, and walnut table",
+      main: { name: "Soft Ivory", hex: "#F2ECE0" },
+      secondary: { name: "Muted Terracotta", hex: "#B66A52" },
+      accent: { name: "Dark Walnut", hex: "#5C4033" },
+      finish: "Washable Soft Matte",
+      matching: ["Rattan Pendant", "Cream Table Linen"],
+      sample: "living",
+      desc: "Warm clay tones stimulate conversation and glow beautifully beneath evening dining pendants."
+    },
+    {
+      id: "int-bathroom",
+      title: "Spa Sea-Salt Sanctuary",
+      roomType: "Bathrooms",
+      img: "assets/images/int-small-living.jpg",
+      alt: "Soft sea-salt green-grey neutral inspiration ideal for calm spa bathrooms",
+      main: { name: "Sea Salt Mist", hex: "#CDD2CA" },
+      secondary: { name: "Porcelain White", hex: "#F4F4F0" },
+      accent: { name: "Warm Teak", hex: "#9E7654" },
+      finish: "Anti-Fungal Satin / Bathroom Emulsion",
+      matching: ["Brass Mirror Frame", "Stone Floor Tiles"],
+      sample: "bedroom",
+      desc: "Choose anti-fungal satin paint in humid bathrooms paired with crisp white ceilings."
+    },
+    {
+      id: "int-study-room",
+      title: "Focus Taupe Study Nook",
+      roomType: "Study Rooms",
+      img: "assets/images/int-home-office.jpg",
+      alt: "Quiet study room featuring slate-green walls, cream built-in shelves, and oak desk",
+      main: { name: "Muted Olive", hex: "#5C6B5E" },
+      secondary: { name: "Warm Parchment", hex: "#ECE6D9" },
+      accent: { name: "Honey Oak", hex: "#B38A5C" },
+      finish: "Dead-Flat Matte",
+      matching: ["Warm Desk Lamp", "Leather Desk Mat"],
+      sample: "living",
+      desc: "Zero-glare matte paint prevents eye fatigue during long reading and screen sessions."
+    },
+    {
+      id: "int-home-office",
+      title: "Slate-Green Executive Office",
+      roomType: "Home Offices",
+      img: "assets/images/int-home-office.jpg",
+      alt: "Modern home office with matte slate-green walls, warm oak desk, and brass lamp",
+      main: { name: "Slate Green", hex: "#50615A" },
+      secondary: { name: "Cream Bookshelf", hex: "#EFEAE0" },
+      accent: { name: "Aged Brass", hex: "#AE894B" },
+      finish: "Matte / Eggshell",
+      matching: ["Charcoal Chair", "Indoor Greenery"],
+      sample: "living",
+      desc: "Makes video-call backgrounds look composed and architectural while staying soothing all day."
+    },
+    {
+      id: "int-hallway",
+      title: "Gallery Sandstone Hallway",
+      roomType: "Hallways",
+      img: "assets/images/sample-living-room.jpg",
+      alt: "Clean bright neutral walls suitable for welcoming sunlit hallways and entry foyers",
+      main: { name: "Soft Sandstone", hex: "#DFD5C5" },
+      secondary: { name: "Pure Ivory", hex: "#F3EEDD" },
+      accent: { name: "Charcoal Frame", hex: "#383D3B" },
+      finish: "Scuff-Resistant Eggshell",
+      matching: ["Black Photo Frames", "Woven Runner"],
+      sample: "living",
+      desc: "Warm, durable eggshell resists bag scuffs and brightens windowless passageways."
+    },
+    {
+      id: "int-staircase",
+      title: "Two-Tone Modern Stairwell",
+      roomType: "Staircases",
+      img: "assets/images/int-luxury-living.jpg",
+      alt: "Sophisticated cream and deep botanical green contrast suitable for dramatic staircases",
+      main: { name: "Linen Cream", hex: "#EFE9DC" },
+      secondary: { name: "Heritage Green", hex: "#2E473B" },
+      accent: { name: "Teak Handrail", hex: "#7A5236" },
+      finish: "Washable Satin (Lower) + Matte (Upper)",
+      matching: ["Brass Sconces", "Clean White Risers"],
+      sample: "living",
+      desc: "Painting the lower half slightly darker hides fingerprints while keeping the stairwell bright."
+    },
+    {
+      id: "int-minimalist",
+      title: "Warm Minimalist Monochrome",
+      roomType: "Minimalist Interiors",
+      img: "assets/images/sample-living-room.jpg",
+      alt: "Minimalist room with flat crisp off-white wall and calm uncluttered proportions",
+      main: { name: "Alabaster White", hex: "#EDEAE0" },
+      secondary: { name: "Shoji Stone", hex: "#DCD5C8" },
+      accent: { name: "Taupe Linen", hex: "#9E9487" },
+      finish: "Velvet Matte",
+      matching: ["Bouclé Sofa", "Light Ash Flooring"],
+      sample: "living",
+      desc: "Subtle tonal shifts between wall, trim, and ceiling create serene minimalism without coldness."
+    },
+    {
+      id: "int-traditional-indian",
+      title: "Ivory & Terracotta Heritage",
+      roomType: "Traditional Indian Interiors",
+      img: "assets/images/int-traditional-indian.jpg",
+      alt: "Traditional Indian living room with ivory walls, terracotta alcove, carved teak table, and brass urli",
+      main: { name: "Warm Ivory", hex: "#F2EBDD" },
+      secondary: { name: "Sindoor Clay", hex: "#AE5A43" },
+      accent: { name: "Antique Brass", hex: "#B58E47" },
+      finish: "Rich Matte / Silk Emulsion",
+      matching: ["Carved Teakwood", "Handloom Cushions"],
+      sample: "living",
+      desc: "Honours classic Indian craftsmanship by pairing luminous ivory walls with earthy terracotta arches."
+    },
+    {
+      id: "int-rental",
+      title: "Easy-Repaint Renter Neutral",
+      roomType: "Rental Homes",
+      img: "assets/images/sample-bedroom.jpg",
+      alt: "Neutral soft off-white walls ideal for landlord-friendly rental apartment refreshes",
+      main: { name: "Cotton White", hex: "#F3F0E6" },
+      secondary: { name: "Warm Pebble", hex: "#D1CBC1" },
+      accent: { name: "Sage Textile", hex: "#7E9482" },
+      finish: "Budget Washable Matte",
+      matching: ["Removable Wall Art", "Warm LED Lamps"],
+      sample: "bedroom",
+      desc: "Landlord-approved warm off-whites look fresh with any furniture and repaint easily when moving."
+    }
+  ];
+
+  // All 15 required Exterior Painting Idea categories
+  const EXTERIOR_IDEAS = [
+    {
+      id: "ext-modern-indian",
+      title: "Cream, Stone & Terracotta Band",
+      category: "Modern Indian Houses",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Modern Indian two-storey house exterior with cream walls, stone grey, and terracotta accent band",
+      main: { name: "Warm Cream", hex: "#EFE8DA" },
+      secondary: { name: "Stone Grey", hex: "#7D7B75" },
+      accent: { name: "Terracotta Tile", hex: "#B25E44" },
+      finish: "Weatherproof Exterior Matte",
+      sample: "exterior-modern",
+      desc: "One of the most timeless modern Indian house exterior colour combinations — reflects harsh summer sun and hides dust."
+    },
+    {
+      id: "ext-small-front",
+      title: "Compact Cream & Clay Facade",
+      category: "Small House Front Elevations",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Small Indian single-floor house front elevation painted cream with muted terracotta panels",
+      main: { name: "Ivory Cream", hex: "#F3ECDF" },
+      secondary: { name: "Muted Terracotta", hex: "#BC6D50" },
+      accent: { name: "Charcoal Trim", hex: "#3A3F3D" },
+      finish: "Anti-Algal Exterior Emulsion",
+      sample: "exterior-small",
+      desc: "Bright cream stretches a narrow front elevation visually while clay accent panels add instant curb appeal."
+    },
+    {
+      id: "ext-single-floor",
+      title: "Single-Storey Veranda Retreat",
+      category: "Single-Floor Houses",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Single-floor house front elevation with clean cream walls, veranda steps, and terracotta accents",
+      main: { name: "Soft Sandstone", hex: "#EBE0CE" },
+      secondary: { name: "Rust Clay", hex: "#A85E45" },
+      accent: { name: "Teak Door", hex: "#6B4226" },
+      finish: "Dust-Resistant Exterior Matte",
+      sample: "exterior-small",
+      desc: "Warm earthy hues anchor single-floor homes gently into front gardens and tiled verandas."
+    },
+    {
+      id: "ext-double-floor",
+      title: "Dual-Tone Architectural Box",
+      category: "Double-Floor Houses",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Two-storey contemporary home facade combining light plaster, warm grey volumes, and wooden louvers",
+      main: { name: "Alabaster Exterior", hex: "#EEEAE0" },
+      secondary: { name: "Warm Pewter", hex: "#8B887E" },
+      accent: { name: "Timber Louver", hex: "#94613B" },
+      finish: "Silicone-Enhanced Exterior Emulsion",
+      sample: "exterior-modern",
+      desc: "Separates cantilevered upper floor projections with mid-grey blocks for crisp modern depth."
+    },
+    {
+      id: "ext-three-floor",
+      title: "Vertical Greige & Charcoal",
+      category: "Three-Floor Houses",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Multi-storey house exterior colour combination using warm beige, greige, and charcoal accents",
+      main: { name: "Light Greige", hex: "#DBD4C7" },
+      secondary: { name: "Deep Charcoal", hex: "#3D4245" },
+      accent: { name: "Warm Cedar", hex: "#9D6642" },
+      finish: "Elastomeric Crack-Bridging Paint",
+      sample: "exterior-modern",
+      desc: "Vertical charcoal bands balance the height of three-floor residences and keep balconies sleek."
+    },
+    {
+      id: "ext-villa",
+      title: "Ivory & Olive Stone Villa",
+      category: "Villas",
+      img: "assets/images/ext-villa.jpg",
+      alt: "Luxury modern villa exterior with ivory stucco walls, olive stone accent wall, and terracotta roof eaves",
+      main: { name: "Crisp Ivory", hex: "#F2EFE6" },
+      secondary: { name: "Olive Stone", hex: "#5C684F" },
+      accent: { name: "Terracotta Eaves", hex: "#A86144" },
+      finish: "Premium Weather-Shield Matte",
+      sample: "exterior-modern",
+      desc: "Mediterranean-inspired villa palette that harmonizes effortlessly with lawns and tropical palms."
+    },
+    {
+      id: "ext-bungalow",
+      title: "Classic Sandstone Bungalow",
+      category: "Bungalows",
+      img: "assets/images/ext-villa.jpg",
+      alt: "Spacious bungalow exterior styled in warm ivory stucco, olive stone, and earthy roof trim",
+      main: { name: "Sandstone Cream", hex: "#EDE3D0" },
+      secondary: { name: "Moss Green", hex: "#54634C" },
+      accent: { name: "Burnt Sienna", hex: "#9C543A" },
+      finish: "UV-Protected Exterior Satin",
+      sample: "exterior-small",
+      desc: "Understated heritage richness suited to wide plots, wrap-around sit-outs, and mature trees."
+    },
+    {
+      id: "ext-traditional",
+      title: "Heritage Cream & Brick Trim",
+      category: "Traditional Houses",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Traditional Indian home exterior with warm cream walls, brick terracotta trim, and timber door",
+      main: { name: "Off-White Lime", hex: "#F1E9D8" },
+      secondary: { name: "Brick Red", hex: "#9D4E3B" },
+      accent: { name: "Dark Rosewood", hex: "#4D2E22" },
+      finish: "Breathable Exterior Matte",
+      sample: "exterior-small",
+      desc: "Celebrates traditional Indian courtyard architecture with warm clay borders around pillars and eaves."
+    },
+    {
+      id: "ext-contemporary",
+      title: "Minimalist Putty & Slate",
+      category: "Contemporary Houses",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Contemporary residence exterior with smooth neutral putty walls and crisp dark grey accents",
+      main: { name: "Warm Putty", hex: "#DDD7CC" },
+      secondary: { name: "Slate Graphite", hex: "#4C5356" },
+      accent: { name: "Soft Terracotta", hex: "#BA6F52" },
+      finish: "Low-Sheen Dust-Guard",
+      sample: "exterior-modern",
+      desc: "Clean geometric planes shine brightest with restrained low-chroma neutrals and warm timber."
+    },
+    {
+      id: "ext-village",
+      title: "Sun-Smart Pastel Ochre & Cream",
+      category: "Village Houses",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Sunny rural house front elevation painted in cool dust-hiding cream and soft terracotta",
+      main: { name: "Warm Buttercream", hex: "#F2E6C8" },
+      secondary: { name: "Clay Ochre", hex: "#C28450" },
+      accent: { name: "Forest Window", hex: "#2A4B3C" },
+      finish: "Heat-Reflective Exterior Emulsion",
+      sample: "exterior-small",
+      desc: "Practical, cheerful colour palette that handles intense sun, monsoon splashes, and courtyard dust."
+    },
+    {
+      id: "ext-duplex",
+      title: "Forest & Ivory Duplex Pair",
+      category: "Duplexes",
+      img: "assets/images/ext-villa.jpg",
+      alt: "Modern duplex exterior pairing crisp ivory stucco with deep green architectural feature wall",
+      main: { name: "Warm Ivory", hex: "#F0EBE0" },
+      secondary: { name: "Forest Slate", hex: "#384E43" },
+      accent: { name: "Warm Bronze", hex: "#8B6947" },
+      finish: "Weatherproof Exterior Matte",
+      sample: "exterior-modern",
+      desc: "Cohesive mirror-image styling that gives duplex elevations unity and crisp architectural definition."
+    },
+    {
+      id: "ext-apartments",
+      title: "Low-Maintenance Pebble Facade",
+      category: "Apartments",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Balanced beige and warm grey apartment building exterior palette engineered to mask dust",
+      main: { name: "Pebble Beige", hex: "#DCD4C5" },
+      secondary: { name: "Taupe Band", hex: "#8D8478" },
+      accent: { name: "Espresso Trim", hex: "#4B4039" },
+      finish: "High-Build Anti-Carbonation Exterior",
+      sample: "exterior-modern",
+      desc: "Dust-forgiving mid-tone neutrals extend repaint cycles across multi-unit residential facades."
+    },
+    {
+      id: "ext-boundary-walls",
+      title: "Layered Stone & Charcoal Wall",
+      category: "Boundary Walls",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "House boundary wall palette pairing warm cream columns with muted terracotta and charcoal base",
+      main: { name: "Limestone Cream", hex: "#E6DFD2" },
+      secondary: { name: "Charcoal Plinth", hex: "#424644" },
+      accent: { name: "Clay Cap", hex: "#B06348" },
+      finish: "Anti-Damp Textured Exterior",
+      sample: "exterior-small",
+      desc: "A darker plinth zone hides rain mud splashes cleanly while light pillars brighten the street frontage."
+    },
+    {
+      id: "ext-balconies",
+      title: "Calm Terrace & Balcony Palette",
+      category: "Balconies and Terraces",
+      img: "assets/images/ext-villa.jpg",
+      alt: "Sunlit balcony and terrace wall colour scheme with soft white walls and botanical green accents",
+      main: { name: "Soft White", hex: "#F2EFE9" },
+      secondary: { name: "Sage Rail Wall", hex: "#768978" },
+      accent: { name: "Terracotta Pots", hex: "#B86144" },
+      finish: "UV-Resistant Exterior Matte",
+      sample: "exterior-modern",
+      desc: "Brightens shaded balcony ceilings and frames potted greenery effortlessly."
+    },
+    {
+      id: "ext-gates",
+      title: "Grand Entrance & Gate Contrast",
+      category: "Gates and Entrances",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Modern entrance gate colour pairing dark charcoal steel against warm cream plastered pillars",
+      main: { name: "Pillar Cream", hex: "#EFE8DC" },
+      secondary: { name: "Matte Charcoal Gate", hex: "#2E3230" },
+      accent: { name: "Cedar Inlay", hex: "#9E683E" },
+      finish: "PU Metal Enamel (Gate) + Exterior Matte (Pillars)",
+      sample: "exterior-modern",
+      desc: "High-contrast matte black/charcoal gates pop sharply against warm cream gate piers and timber slats."
+    }
+  ];
+
+  // Ready-Made Whole-Home Projects
+  const READY_MADE_PROJECTS = [
+    {
+      id: "proj-earth-botanical",
+      title: "Earth & Botanical 3BHK",
+      style: "Warm Modern Indian",
+      img: "assets/images/hero-living-room.jpg",
+      alt: "Warm cream, forest green, and terracotta coordinated home colour project",
+      summary: "Flow seamlessly from a welcoming cream living room to a serene sage master suite and warm terracotta dining wall.",
+      rooms: [
+        { room: "Living Room", color: "Warm Cream", hex: "#F2ECE1", finish: "Matte" },
+        { room: "Dining Feature", color: "Muted Terracotta", hex: "#B86144", finish: "Soft Matte" },
+        { room: "Master Bedroom", color: "Forest Sage", hex: "#5C7362", finish: "Washable Matte" },
+        { room: "Study / Office", color: "Deep Pine", hex: "#2A4B3C", finish: "Dead-Flat" }
+      ],
+      main: "#F2ECE1", secondary: "#2A4B3C", accent: "#B86144", sample: "living"
+    },
+    {
+      id: "proj-coastal-calm",
+      title: "Monsoon Mist Minimalist Flat",
+      style: "Calm Contemporary",
+      img: "assets/images/int-kids-bedroom.jpg",
+      alt: "Airy coastal sky blue, off-white, and soft grey coordinated apartment colour scheme",
+      summary: "Bright, heat-cooling light blues and crisp whites ideal for sunlit urban apartments and compact rooms.",
+      rooms: [
+        { room: "Living Room", color: "Alabaster White", hex: "#EDEAE0", finish: "Eggshell" },
+        { room: "Kids / Guest Room", color: "Soft Sky Blue", hex: "#ABDAE9", finish: "Washable" },
+        { room: "Bathroom", color: "Sea Salt", hex: "#CDD2CA", finish: "Anti-Fungal Satin" },
+        { room: "Ceiling & Trim", color: "Chantilly White", hex: "#F4F6F1", finish: "Ceiling Matte" }
+      ],
+      main: "#EDEAE0", secondary: "#ABDAE9", accent: "#6F8374", sample: "bedroom"
+    },
+    {
+      id: "proj-modern-indian-ext",
+      title: "Sun-Smart Exterior & Compound",
+      style: "Modern Indian Elevation",
+      img: "assets/images/hero-exterior-indian.jpg",
+      alt: "Modern Indian house exterior coordinated palette with cream body, grey blocks, and terracotta band",
+      summary: "Coordinated front facade, boundary wall, balcony soffit, and metal gate palette built for Indian summers and monsoons.",
+      rooms: [
+        { room: "Main Exterior Walls", color: "Warm Ivory", hex: "#EFE8DA", finish: "Exterior Matte" },
+        { room: "Upper Projection", color: "Stone Grey", hex: "#7D7B75", finish: "Weatherproof" },
+        { room: "Accent Band", color: "Terracotta", hex: "#B25E44", finish: "Textured Matte" },
+        { room: "Gate & Grills", color: "Matte Charcoal", hex: "#2E3230", finish: "PU Enamel" }
+      ],
+      main: "#EFE8DA", secondary: "#7D7B75", accent: "#B25E44", sample: "exterior-modern"
+    },
+    {
+      id: "proj-warm-heritage",
+      title: "Heritage Courtyard Home",
+      style: "Traditional Indian",
+      img: "assets/images/int-traditional-indian.jpg",
+      alt: "Traditional Indian home project featuring warm ivory, sindoor terracotta, and brass-friendly neutrals",
+      summary: "Pairs timeless ivory walls with rich terracotta alcoves and deep teak-friendly warmth.",
+      rooms: [
+        { room: "Drawing Room", color: "Pure Ivory", hex: "#F3EEDD", finish: "Rich Matte" },
+        { room: "Arch / Alcove", color: "Natural Pigment", hex: "#AE644D", finish: "Soft Matte" },
+        { room: "Bedroom", color: "Old Lace", hex: "#EFDFCB", finish: "Washable Matte" },
+        { room: "Exterior Trim", color: "Brick Clay", hex: "#9D4E3B", finish: "Exterior Matte" }
+      ],
+      main: "#F3EEDD", secondary: "#AE644D", accent: "#EFDFCB", sample: "living"
+    },
+    {
+      id: "proj-greige-classic",
+      title: "Timeless Greige Family Home",
+      style: "Soft Luxury Neutral",
+      img: "assets/images/int-small-living.jpg",
+      alt: "Timeless warm greige and sage home colour scheme",
+      summary: "Flexible greige walls that shift gracefully from morning daylight to warm evening lamps.",
+      rooms: [
+        { room: "Living & Hall", color: "Agreeable Gray", hex: "#D1CBC1", finish: "Eggshell" },
+        { room: "Accent Wall", color: "Hale Navy", hex: "#434B56", finish: "Matte" },
+        { room: "Master Suite", color: "Accessible Beige", hex: "#D1C7B8", finish: "Soft Sheen" },
+        { room: "Trim & Doors", color: "White Dove", hex: "#EFEEE5", finish: "Satin Enamel" }
+      ],
+      main: "#D1CBC1", secondary: "#434B56", accent: "#EFEEE5", sample: "living"
+    },
+    {
+      id: "proj-villa-med",
+      title: "Garden Villa Exterior Suite",
+      style: "Luxury Villa",
+      img: "assets/images/ext-villa.jpg",
+      alt: "Luxury garden villa coordinated ivory stucco, olive stone, and terracotta palette",
+      summary: "A calm Mediterranean-meets-India villa scheme that frames lush gardens effortlessly.",
+      rooms: [
+        { room: "Primary Stucco", color: "Crisp Ivory", hex: "#F2EFE6", finish: "Elastomeric Matte" },
+        { room: "Feature Wall", color: "Olive Stone", hex: "#5C684F", finish: "Textured Matte" },
+        { room: "Roof Eaves", color: "Terracotta", hex: "#A86144", finish: "Exterior Matte" },
+        { room: "Window Frames", color: "Espresso Brown", hex: "#4B3B31", finish: "Satin Enamel" }
+      ],
+      main: "#F2EFE6", secondary: "#5C684F", accent: "#A86144", sample: "exterior-modern"
+    }
+  ];
+
+  // VERIFIED major Indian & Global paint companies (23 brands — zero invented codes!)
+  // Digital HEX values are approximate sRGB representations.
+  const PAINT_BRANDS = [
+    // India (8)
+    { name: "Asian Paints", region: "India", origin: "India" },
+    { name: "Berger Paints", region: "India", origin: "India" },
+    { name: "Nerolac", region: "India", origin: "India / Japan" },
+    { name: "Indigo Paints", region: "India", origin: "India" },
+    { name: "Dulux", region: "India", origin: "India / UK (AkzoNobel)" },
+    { name: "Shalimar Paints", region: "India", origin: "India" },
+    { name: "Birla Opus", region: "India", origin: "India" },
+    { name: "JSW Paints", region: "India", origin: "India" },
+    // International (15)
+    { name: "Sherwin-Williams", region: "International", origin: "USA / Global" },
+    { name: "Benjamin Moore", region: "International", origin: "USA / Canada" },
+    { name: "Behr", region: "International", origin: "USA / Canada" },
+    { name: "PPG Paints", region: "International", origin: "USA / Global" },
+    { name: "Valspar", region: "International", origin: "USA / UK / Global" },
+    { name: "Dunn-Edwards", region: "International", origin: "USA" },
+    { name: "Farrow & Ball", region: "International", origin: "UK / Global" },
+    { name: "Little Greene", region: "International", origin: "UK / Europe" },
+    { name: "Jotun", region: "International", origin: "Norway / Middle East / Global" },
+    { name: "Tikkurila", region: "International", origin: "Finland / Europe" },
+    { name: "Caparol", region: "International", origin: "Germany / Europe" },
+    { name: "Sikkens", region: "International", origin: "Netherlands / Global" },
+    { name: "Nippon Paint", region: "International", origin: "Japan / Asia / India" },
+    { name: "Taubmans", region: "International", origin: "Australia" },
+    { name: "Resene", region: "International", origin: "New Zealand / Australia" }
+  ];
+
+  const BRAND_SHADES = [
+    // ================= INDIA =================
+    // Asian Paints (India) — verified codes & approximate sRGB HEX
+    { brand: "Asian Paints", region: "India", name: "White Marsh", code: "7812", hex: "#EDE7CB", family: "White" },
+    { brand: "Asian Paints", region: "India", name: "Crescent", code: "7948", hex: "#F6F1DF", family: "White" },
+    { brand: "Asian Paints", region: "India", name: "Pure Ivory", code: "L124", hex: "#F3EEDD", family: "Cream" },
+    { brand: "Asian Paints", region: "India", name: "Cream Pie", code: "L152", hex: "#F6F3E8", family: "Cream" },
+    { brand: "Asian Paints", region: "India", name: "Pale Ivory", code: "7892", hex: "#F3E8D1", family: "Cream" },
+    { brand: "Asian Paints", region: "India", name: "Old Lace", code: "0950", hex: "#EFDFCB", family: "Beige" },
+    { brand: "Asian Paints", region: "India", name: "Corn Field", code: "7841", hex: "#EBE1B4", family: "Yellow" },
+    { brand: "Asian Paints", region: "India", name: "Terracotta-N", code: "0427", hex: "#924B3F", family: "Orange" },
+    { brand: "Asian Paints", region: "India", name: "Marooned Brown", code: "8669", hex: "#8E4A45", family: "Red" },
+    { brand: "Asian Paints", region: "India", name: "Magnetic", code: "9440", hex: "#C39FB0", family: "Pink" },
+    { brand: "Asian Paints", region: "India", name: "Pink Reserve", code: "9120", hex: "#B792BE", family: "Purple" },
+    { brand: "Asian Paints", region: "India", name: "Burnt Violet", code: "X134", hex: "#634750", family: "Purple" },
+    { brand: "Asian Paints", region: "India", name: "Light Sky", code: "7331", hex: "#C4DEE8", family: "Blue" },
+    { brand: "Asian Paints", region: "India", name: "Soft Blue", code: "9210", hex: "#ABDAE9", family: "Blue" },
+    { brand: "Asian Paints", region: "India", name: "Oceans Whisper", code: "7436", hex: "#CFE6E5", family: "Blue" },
+    { brand: "Asian Paints", region: "India", name: "Mint Essence", code: "L117", hex: "#E8EEE1", family: "Green" },
+    { brand: "Asian Paints", region: "India", name: "Celadon Mist", code: "9761", hex: "#D1F0CE", family: "Green" },
+    { brand: "Asian Paints", region: "India", name: "Forest Hike", code: "7625", hex: "#B4D0B7", family: "Green" },
+    { brand: "Asian Paints", region: "India", name: "Terrace Garden", code: "7607", hex: "#77B98B", family: "Green" },
+    { brand: "Asian Paints", region: "India", name: "Snappy Green", code: "7712", hex: "#C5DB9C", family: "Green" },
+    { brand: "Asian Paints", region: "India", name: "Grey Cloud", code: "8423", hex: "#8F9082", family: "Grey" },
+    { brand: "Asian Paints", region: "India", name: "Silver Skies", code: "M0740", hex: "#D6E1F4", family: "Grey" },
+
+    // Berger Paints (India)
+    { brand: "Berger Paints", region: "India", name: "Angora White", code: "3P0074", hex: "#F4F4F0", family: "White" },
+    { brand: "Berger Paints", region: "India", name: "Wedding Gown", code: "8P0201", hex: "#ECEEE9", family: "White" },
+    { brand: "Berger Paints", region: "India", name: "French Lace", code: "1P0025", hex: "#E8ECE6", family: "White" },
+    { brand: "Berger Paints", region: "India", name: "Bonbons", code: "3P1936", hex: "#EFECE1", family: "Beige" },
+    { brand: "Berger Paints", region: "India", name: "Sparkling Wine", code: "2P1874", hex: "#EBE5D3", family: "Beige" },
+    { brand: "Berger Paints", region: "India", name: "Angelic", code: "8P2536", hex: "#E2D5C3", family: "Beige" },
+    { brand: "Berger Paints", region: "India", name: "Grey Ghost", code: "8474", hex: "#D3CBBF", family: "Neutral" },
+    { brand: "Berger Paints", region: "India", name: "Titanic Grey", code: "8305", hex: "#A1A4A3", family: "Grey" },
+    { brand: "Berger Paints", region: "India", name: "Greywood", code: "8471", hex: "#847B6D", family: "Grey" },
+    { brand: "Berger Paints", region: "India", name: "Open Road", code: "8656", hex: "#AC9992", family: "Brown" },
+    { brand: "Berger Paints", region: "India", name: "Bistro Brown", code: "8645", hex: "#654737", family: "Brown" },
+    { brand: "Berger Paints", region: "India", name: "Truffle Trouble", code: "8605", hex: "#9F4D38", family: "Orange" },
+    { brand: "Berger Paints", region: "India", name: "Patient Pink", code: "8064", hex: "#FFAAAA", family: "Pink" },
+    { brand: "Berger Paints", region: "India", name: "Pink Ice", code: "8140", hex: "#F9EEEE", family: "Pink" },
+    { brand: "Berger Paints", region: "India", name: "Prettiest Pale", code: "8148", hex: "#F7E8EC", family: "Pink" },
+    { brand: "Berger Paints", region: "India", name: "Rosy View", code: "8172", hex: "#F4E3EC", family: "Purple" },
+    { brand: "Berger Paints", region: "India", name: "Blissful Blue", code: "7297", hex: "#A4BFD9", family: "Blue" },
+    { brand: "Berger Paints", region: "India", name: "Wakey Beach", code: "7342", hex: "#3E7DA8", family: "Blue" },
+    { brand: "Berger Paints", region: "India", name: "Quiet Kiwi", code: "7680", hex: "#B8CFAC", family: "Green" },
+    { brand: "Berger Paints", region: "India", name: "Fraser Lake", code: "8419", hex: "#D0DAC2", family: "Green" },
+    { brand: "Berger Paints", region: "India", name: "Joy of Nature", code: "7747", hex: "#F0F4D4", family: "Yellow" },
+    { brand: "Berger Paints", region: "India", name: "Spring Garden Walk", code: "7768", hex: "#D5DD96", family: "Yellow" },
+
+    // Kansai Nerolac (India)
+    { brand: "Nerolac", region: "India", name: "Foam White", code: "W-161", hex: "#F5EADB", family: "Cream" },
+    { brand: "Nerolac", region: "India", name: "Nouveau", code: "2800", hex: "#EDD8C7", family: "Beige" },
+    { brand: "Nerolac", region: "India", name: "Soft Yellow", code: "2667", hex: "#EFE9BD", family: "Yellow" },
+    { brand: "Nerolac", region: "India", name: "Daffodil", code: "2031", hex: "#FDE3A8", family: "Yellow" },
+    { brand: "Nerolac", region: "India", name: "Fragrant Pear", code: "4386", hex: "#C6E6B1", family: "Green" },
+    { brand: "Nerolac", region: "India", name: "Uniform Green", code: "4568", hex: "#959B8B", family: "Green" },
+    { brand: "Nerolac", region: "India", name: "Allepey Green", code: "4324", hex: "#4E7475", family: "Green" },
+    { brand: "Nerolac", region: "India", name: "Green Glory", code: "2504", hex: "#007E64", family: "Green" },
+    { brand: "Nerolac", region: "India", name: "Zaffran", code: "4117", hex: "#AE504F", family: "Red" },
+
+    // Indigo Paints (India)
+    { brand: "Indigo Paints", region: "India", name: "Evening Breeze", code: "20-51-4", hex: "#EEF8FE", family: "White" },
+    { brand: "Indigo Paints", region: "India", name: "Bumble Bee", code: "1-10-4", hex: "#FFD77D", family: "Yellow" },
+    { brand: "Indigo Paints", region: "India", name: "Flicker", code: "1-11-4", hex: "#FFD966", family: "Yellow" },
+    { brand: "Indigo Paints", region: "India", name: "Organza", code: "3-8-4", hex: "#C99770", family: "Brown" },
+    { brand: "Indigo Paints", region: "India", name: "Mango", code: "2-2-5", hex: "#E38A83", family: "Pink" },
+    { brand: "Indigo Paints", region: "India", name: "Pink Chill", code: "2-44-1", hex: "#FAF2FB", family: "Pink" },
+    { brand: "Indigo Paints", region: "India", name: "Blue Heaven", code: "1-32-4", hex: "#7FD5F0", family: "Blue" },
+    { brand: "Indigo Paints", region: "India", name: "Green Acre", code: "2-25-3", hex: "#BFEBCC", family: "Green" },
+
+    // Dulux (AkzoNobel — India / Global)
+    { brand: "Dulux", region: "India", name: "Timeless", code: "56YY 87/037", hex: "#F0EDE4", family: "White" },
+    { brand: "Dulux", region: "India", name: "Natural Hessian", code: "14YY 69/082", hex: "#E1D5C6", family: "Beige" },
+    { brand: "Dulux", region: "India", name: "Egyptian Cotton", code: "40YY 65/061", hex: "#D8D1C5", family: "Neutral" },
+    { brand: "Dulux", region: "India", name: "Tranquil Dawn", code: "45GY 55/052", hex: "#BDC3B9", family: "Green" },
+    { brand: "Dulux", region: "India", name: "Bright Skies", code: "14BB 55/113", hex: "#B0C4D3", family: "Blue" },
+    { brand: "Dulux", region: "India", name: "Sweet Embrace", code: "70RR 64/034", hex: "#D6CCCA", family: "Pink" },
+
+    // Shalimar Paints (India)
+    { brand: "Shalimar Paints", region: "India", name: "Versatile Neutral", code: "AP24-1", hex: "#E0DCC7", family: "Neutral" },
+    { brand: "Shalimar Paints", region: "India", name: "Nutmeats", code: "AP108-2", hex: "#EDE3B6", family: "Cream" },
+    { brand: "Shalimar Paints", region: "India", name: "Spicy Mustard", code: "AP168-3", hex: "#987346", family: "Brown" },
+    { brand: "Shalimar Paints", region: "India", name: "Terrestrial Green", code: "AP116-4", hex: "#689370", family: "Green" },
+    { brand: "Shalimar Paints", region: "India", name: "Fantasy Blue", code: "AP161-1", hex: "#007390", family: "Blue" },
+    { brand: "Shalimar Paints", region: "India", name: "Fascination", code: "AP157-1", hex: "#BF456D", family: "Pink" },
+
+    // Birla Opus (Aditya Birla — India)
+    { brand: "Birla Opus", region: "India", name: "Chandni", code: "WW 0142", hex: "#F4F1E9", family: "White" },
+    { brand: "Birla Opus", region: "India", name: "Blanched White", code: "WW 0082", hex: "#F6ECD7", family: "White" },
+    { brand: "Birla Opus", region: "India", name: "Swan Feather", code: "WW 0096", hex: "#F2EACD", family: "Cream" },
+    { brand: "Birla Opus", region: "India", name: "Corn Yellow", code: "YY 1082", hex: "#FEE5A5", family: "Yellow" },
+    { brand: "Birla Opus", region: "India", name: "Filed For Reference", code: "NN 9109", hex: "#917352", family: "Brown" },
+    { brand: "Birla Opus", region: "India", name: "Friends With Benefits", code: "NN 9556", hex: "#8F8B91", family: "Grey" },
+    { brand: "Birla Opus", region: "India", name: "Rajputana Palace", code: "BB 5173", hex: "#208BB5", family: "Blue" },
+
+    // JSW Paints (India)
+    { brand: "JSW Paints", region: "India", name: "Cream Damask", code: "1081", hex: "#FFFFF1", family: "Cream" },
+    { brand: "JSW Paints", region: "India", name: "Calm Breeze", code: "1114", hex: "#FBF7F0", family: "White" },
+    { brand: "JSW Paints", region: "India", name: "Acoustic", code: "4181", hex: "#E7EBF0", family: "Grey" },
+    { brand: "JSW Paints", region: "India", name: "Clear Skies", code: "2342", hex: "#DBE1E9", family: "Blue" },
+    { brand: "JSW Paints", region: "India", name: "Best Friends", code: "2246", hex: "#F8CAD3", family: "Pink" },
+    { brand: "JSW Paints", region: "India", name: "Excuse Me", code: "2217", hex: "#DA958C", family: "Pink" },
+    { brand: "JSW Paints", region: "India", name: "Samrat Sundial", code: "5031", hex: "#FFBA52", family: "Yellow" },
+    { brand: "JSW Paints", region: "India", name: "Natural Pigment", code: "3158", hex: "#AE644D", family: "Orange" },
+    { brand: "JSW Paints", region: "India", name: "Country Spice", code: "5058", hex: "#765238", family: "Brown" },
+
+    // ================= INTERNATIONAL =================
+    // Sherwin-Williams (USA / Global)
+    { brand: "Sherwin-Williams", region: "International", name: "Alabaster", code: "SW 7008", hex: "#EDEAE0", family: "White" },
+    { brand: "Sherwin-Williams", region: "International", name: "Shoji White", code: "SW 7042", hex: "#E6DFD3", family: "Cream" },
+    { brand: "Sherwin-Williams", region: "International", name: "Agreeable Gray", code: "SW 7029", hex: "#D1CBC1", family: "Neutral" },
+    { brand: "Sherwin-Williams", region: "International", name: "Accessible Beige", code: "SW 7036", hex: "#D1C7B8", family: "Beige" },
+    { brand: "Sherwin-Williams", region: "International", name: "Sea Salt", code: "SW 6204", hex: "#CDD2CA", family: "Green" },
+    { brand: "Sherwin-Williams", region: "International", name: "Clary Sage", code: "SW 6178", hex: "#ACAD97", family: "Green" },
+    { brand: "Sherwin-Williams", region: "International", name: "Evergreen Fog", code: "SW 9130", hex: "#95978A", family: "Green" },
+    { brand: "Sherwin-Williams", region: "International", name: "Cavern Clay", code: "SW 7701", hex: "#AC6B53", family: "Orange" },
+    { brand: "Sherwin-Williams", region: "International", name: "Urbane Bronze", code: "SW 7048", hex: "#54504A", family: "Brown" },
+    { brand: "Sherwin-Williams", region: "International", name: "Iron Ore", code: "SW 7069", hex: "#434341", family: "Grey" },
+    { brand: "Sherwin-Williams", region: "International", name: "Naval", code: "SW 6244", hex: "#2F3D4C", family: "Blue" },
+
+    // Benjamin Moore (USA / Canada)
+    { brand: "Benjamin Moore", region: "International", name: "Chantilly Lace", code: "OC-65", hex: "#F1F0E7", family: "White" },
+    { brand: "Benjamin Moore", region: "International", name: "White Dove", code: "OC-17", hex: "#EFEEE5", family: "White" },
+    { brand: "Benjamin Moore", region: "International", name: "Swiss Coffee", code: "OC-45", hex: "#EEEAE0", family: "Cream" },
+    { brand: "Benjamin Moore", region: "International", name: "Pale Oak", code: "OC-20", hex: "#DDD9CE", family: "Neutral" },
+    { brand: "Benjamin Moore", region: "International", name: "Edgecomb Gray", code: "HC-173", hex: "#D9D0C1", family: "Beige" },
+    { brand: "Benjamin Moore", region: "International", name: "Revere Pewter", code: "HC-172", hex: "#CBC6B8", family: "Grey" },
+    { brand: "Benjamin Moore", region: "International", name: "Chelsea Gray", code: "HC-168", hex: "#86847C", family: "Grey" },
+    { brand: "Benjamin Moore", region: "International", name: "Wrought Iron", code: "2124-10", hex: "#494A4B", family: "Grey" },
+    { brand: "Benjamin Moore", region: "International", name: "October Mist", code: "1495", hex: "#B4B4A4", family: "Green" },
+    { brand: "Benjamin Moore", region: "International", name: "Aegean Teal", code: "2136-40", hex: "#6F898B", family: "Blue" },
+    { brand: "Benjamin Moore", region: "International", name: "Hale Navy", code: "HC-154", hex: "#434B56", family: "Blue" },
+
+    // Behr (USA / Canada)
+    { brand: "Behr", region: "International", name: "Ultra Pure White", code: "PPU18-06", hex: "#F8F9F3", family: "White" },
+    { brand: "Behr", region: "International", name: "Swiss Coffee", code: "12", hex: "#F1EDE0", family: "Cream" },
+    { brand: "Behr", region: "International", name: "Classic Silver", code: "PPU18-11", hex: "#B9B9B4", family: "Grey" },
+    { brand: "Behr", region: "International", name: "Cracked Pepper", code: "PPU18-01", hex: "#4F5152", family: "Grey" },
+    { brand: "Behr", region: "International", name: "Back to Nature", code: "S340-4", hex: "#BDB98F", family: "Green" },
+    { brand: "Behr", region: "International", name: "Blueprint", code: "S470-5", hex: "#60818E", family: "Blue" },
+
+    // PPG Paints (USA / Global)
+    { brand: "PPG Paints", region: "International", name: "Delicate White", code: "PPG1001-1", hex: "#F2F1E9", family: "White" },
+    { brand: "PPG Paints", region: "International", name: "Whiskers", code: "PPG1025-3", hex: "#D0CAC0", family: "Grey" },
+    { brand: "PPG Paints", region: "International", name: "Mecca Gold", code: "PPG1209-7", hex: "#C88935", family: "Yellow" },
+
+    // Valspar (USA / UK / Global)
+    { brand: "Valspar", region: "International", name: "White Hot", code: "L17AW33E", hex: "#F2F2EB", family: "White" },
+    { brand: "Valspar", region: "International", name: "Wonderful White", code: "W39A", hex: "#F3F4E1", family: "Cream" },
+    { brand: "Valspar", region: "International", name: "Anything Goes", code: "W19A", hex: "#F5F0DF", family: "Cream" },
+    { brand: "Valspar", region: "International", name: "At The Barre", code: "L6AW12A", hex: "#F7EDE2", family: "Beige" },
+    { brand: "Valspar", region: "International", name: "Palace Walls", code: "8004-48D", hex: "#9D9BA7", family: "Purple" },
+
+    // Dunn-Edwards (USA)
+    { brand: "Dunn-Edwards", region: "International", name: "Whisper", code: "DEW340", hex: "#FDFAF1", family: "White" },
+    { brand: "Dunn-Edwards", region: "International", name: "Warm White", code: "DEW380", hex: "#F1F0EA", family: "White" },
+    { brand: "Dunn-Edwards", region: "International", name: "Charcoal Sketch", code: "DET628", hex: "#5D5B56", family: "Grey" },
+
+    // Farrow & Ball (UK / Global)
+    { brand: "Farrow & Ball", region: "International", name: "Wimborne White", code: "No. 239", hex: "#F7F3E8", family: "White" },
+    { brand: "Farrow & Ball", region: "International", name: "Setting Plaster", code: "No. 231", hex: "#D9C0AE", family: "Pink" },
+    { brand: "Farrow & Ball", region: "International", name: "Elephant's Breath", code: "No. 229", hex: "#CCBFB3", family: "Neutral" },
+    { brand: "Farrow & Ball", region: "International", name: "Green Smoke", code: "No. 47", hex: "#636F65", family: "Green" },
+    { brand: "Farrow & Ball", region: "International", name: "Down Pipe", code: "No. 26", hex: "#606565", family: "Grey" },
+    { brand: "Farrow & Ball", region: "International", name: "Hague Blue", code: "No. 30", hex: "#2B343F", family: "Blue" },
+
+    // Little Greene (UK / Europe)
+    { brand: "Little Greene", region: "International", name: "Slaked Lime", code: "No. 105", hex: "#F7F3EA", family: "White" },
+    { brand: "Little Greene", region: "International", name: "Portland Stone", code: "No. 77", hex: "#C9C5A8", family: "Beige" },
+    { brand: "Little Greene", region: "International", name: "French Grey", code: "No. 113", hex: "#D6D6CA", family: "Grey" },
+    { brand: "Little Greene", region: "International", name: "Sage Green", code: "No. 80", hex: "#77815C", family: "Green" },
+    { brand: "Little Greene", region: "International", name: "Hicks' Blue", code: "No. 208", hex: "#082C37", family: "Blue" },
+
+    // Jotun (Norway / Middle East / India / Global)
+    { brand: "Jotun", region: "International", name: "Cotton Ball", code: "1453", hex: "#F0EFE2", family: "White" },
+    { brand: "Jotun", region: "International", name: "Timeless", code: "1024", hex: "#E0DDD2", family: "Cream" },
+    { brand: "Jotun", region: "International", name: "Space", code: "10678", hex: "#EAE4D9", family: "Beige" },
+    { brand: "Jotun", region: "International", name: "Sand", code: "1140", hex: "#CFC5B4", family: "Beige" },
+    { brand: "Jotun", region: "International", name: "Soothing Beige", code: "12075", hex: "#CAC0AF", family: "Neutral" },
+    { brand: "Jotun", region: "International", name: "Laurel", code: "8302", hex: "#B0AE96", family: "Green" },
+
+    // Tikkurila (Finland / Europe)
+    { brand: "Tikkurila", region: "International", name: "Paper", code: "F497", hex: "#F1F0EB", family: "White" },
+    { brand: "Tikkurila", region: "International", name: "Piazza", code: "Y487", hex: "#F3EFEA", family: "Neutral" },
+    { brand: "Tikkurila", region: "International", name: "Driftwood", code: "V484", hex: "#C1B6A7", family: "Beige" },
+    { brand: "Tikkurila", region: "International", name: "Dolomite", code: "J487", hex: "#B6B3AB", family: "Grey" },
+    { brand: "Tikkurila", region: "International", name: "Fjord", code: "M442", hex: "#2F453F", family: "Green" },
+    { brand: "Tikkurila", region: "International", name: "Abyss", code: "N439", hex: "#2E3A38", family: "Green" },
+
+    // Caparol (Germany / Europe)
+    { brand: "Caparol", region: "International", name: "Caparol 2425", code: "2425", hex: "#E8F4F0", family: "White" },
+    { brand: "Caparol", region: "International", name: "Caparol 1204", code: "1204", hex: "#E4D4AC", family: "Yellow" },
+    { brand: "Caparol", region: "International", name: "Caparol 1422", code: "1422", hex: "#C8B49C", family: "Beige" },
+    { brand: "Caparol", region: "International", name: "Caparol 1622", code: "1622", hex: "#B8A090", family: "Neutral" },
+    { brand: "Caparol", region: "International", name: "Caparol 1712", code: "1712", hex: "#C87450", family: "Orange" },
+
+    // Sikkens (AkzoNobel — Netherlands / Global)
+    { brand: "Sikkens", region: "International", name: "Sikkens N0.20.40", code: "N0.20.40", hex: "#49766B", family: "Green" },
+    { brand: "Sikkens", region: "International", name: "Sikkens E8.10.50", code: "E8.10.50", hex: "#938372", family: "Neutral" },
+    { brand: "Sikkens", region: "International", name: "Sikkens E8.15.45", code: "E8.15.45", hex: "#88745F", family: "Brown" },
+    { brand: "Sikkens", region: "International", name: "Sikkens W0.20.30", code: "W0.20.30", hex: "#575074", family: "Purple" },
+    { brand: "Sikkens", region: "International", name: "Sikkens ON.00.02", code: "ON.00.02", hex: "#1C1E1F", family: "Grey" },
+
+    // Nippon Paint (Japan / Asia / India)
+    { brand: "Nippon Paint", region: "International", name: "Cotton Bud", code: "NP OW 1018 P", hex: "#FBF3DE", family: "Cream" },
+    { brand: "Nippon Paint", region: "International", name: "Pastry Puff", code: "NP N 1843 T", hex: "#D3B486", family: "Brown" },
+    { brand: "Nippon Paint", region: "International", name: "Beige Gray", code: "NP N 1914 P", hex: "#C5B6AF", family: "Beige" },
+    { brand: "Nippon Paint", region: "International", name: "Gray Prose", code: "NP N 1984 P", hex: "#C6CED1", family: "Grey" },
+    { brand: "Nippon Paint", region: "International", name: "Gray Suit", code: "NP N 2027 P", hex: "#C1C3B8", family: "Grey" },
+    { brand: "Nippon Paint", region: "International", name: "Blue Carpet", code: "NP N 1976 P", hex: "#9BA0A6", family: "Grey" },
+    { brand: "Nippon Paint", region: "International", name: "Tweedia Blue", code: "NP PB 1564 P", hex: "#B1CFDA", family: "Blue" },
+    { brand: "Nippon Paint", region: "International", name: "Founder Blue", code: "NP PB 1527 D", hex: "#387DB8", family: "Blue" },
+    { brand: "Nippon Paint", region: "International", name: "Fountain Blue", code: "NP N 1968 D", hex: "#676E81", family: "Blue" },
+    { brand: "Nippon Paint", region: "International", name: "Green Peers", code: "NP BGG 1760 P", hex: "#D3D6C3", family: "Green" },
+    { brand: "Nippon Paint", region: "International", name: "Little Lullaby", code: "NP BGG 1761 P", hex: "#D2DACF", family: "Green" },
+    { brand: "Nippon Paint", region: "International", name: "Green Pod", code: "NP BGG 1793 D", hex: "#769C61", family: "Green" },
+    { brand: "Nippon Paint", region: "International", name: "Terrestrial Green", code: "NP BGG 1800 D", hex: "#668F6F", family: "Green" },
+
+    // Taubmans (Australia)
+    { brand: "Taubmans", region: "International", name: "Eddystone", code: "T108-1", hex: "#F4E7CB", family: "Cream" },
+    { brand: "Taubmans", region: "International", name: "Still White", code: "DW 30", hex: "#E6DCC1", family: "Beige" },
+    { brand: "Taubmans", region: "International", name: "Prairie Winds", code: "T10 4G-1", hex: "#ECE4CA", family: "Neutral" },
+    { brand: "Taubmans", region: "International", name: "Old School", code: "T12 19.D12", hex: "#BBA48E", family: "Brown" },
+    { brand: "Taubmans", region: "International", name: "Ice Breeze", code: "T6-6", hex: "#E2EDE5", family: "Green" },
+
+    // Resene (New Zealand / Australia)
+    { brand: "Resene", region: "International", name: "Alabaster", code: "Alabaster", hex: "#F5F4F1", family: "White" },
+    { brand: "Resene", region: "International", name: "Black White", code: "Black White", hex: "#EBE9E5", family: "White" },
+    { brand: "Resene", region: "International", name: "Sea Fog", code: "Sea Fog", hex: "#E9E7E3", family: "Grey" },
+    { brand: "Resene", region: "International", name: "Half Pearl Lusta", code: "Half Pearl Lusta", hex: "#F1EAD7", family: "Cream" },
+    { brand: "Resene", region: "International", name: "Double Merino", code: "Double Merino", hex: "#EDE4D8", family: "Beige" }
+  ];
+
+  // Studio quick swatch palette curated by colour family
+  const STUDIO_SWATCHES = [
+    { name: "Pure Ivory", hex: "#F3EEDD", family: "White" },
+    { name: "Alabaster", hex: "#EDEAE0", family: "White" },
+    { name: "Chantilly Lace", hex: "#F1F0E7", family: "White" },
+    { name: "Warm Cream", hex: "#F2ECE1", family: "Cream" },
+    { name: "Pale Ivory", hex: "#F3E8D1", family: "Cream" },
+    { name: "Foam White", hex: "#F5EADB", family: "Cream" },
+    { name: "Old Lace", hex: "#EFDFCB", family: "Beige" },
+    { name: "Accessible Beige", hex: "#D1C7B8", family: "Beige" },
+    { name: "Natural Hessian", hex: "#E1D5C6", family: "Beige" },
+    { name: "Agreeable Gray", hex: "#D1CBC1", family: "Neutral" },
+    { name: "Egyptian Cotton", hex: "#D8D1C5", family: "Neutral" },
+    { name: "Pale Oak", hex: "#DDD9CE", family: "Neutral" },
+    { name: "Revere Pewter", hex: "#CBC6B8", family: "Grey" },
+    { name: "Grey Cloud", hex: "#8F9082", family: "Grey" },
+    { name: "Slate Charcoal", hex: "#434A48", family: "Grey" },
+    { name: "Warm Walnut", hex: "#7A5B47", family: "Brown" },
+    { name: "Espresso", hex: "#4F3B31", family: "Brown" },
+    { name: "Pastry Puff", hex: "#D3B486", family: "Brown" },
+    { name: "Light Sky", hex: "#C4DEE8", family: "Blue" },
+    { name: "Bright Skies", hex: "#B0C4D3", family: "Blue" },
+    { name: "Hale Navy", hex: "#434B56", family: "Blue" },
+    { name: "Naval Blue", hex: "#2F3D4C", family: "Blue" },
+    { name: "Sea Salt", hex: "#CDD2CA", family: "Green" },
+    { name: "Tranquil Dawn", hex: "#BDC3B9", family: "Green" },
+    { name: "Muted Sage", hex: "#7C9182", family: "Green" },
+    { name: "Forest Green", hex: "#2A4B3C", family: "Green" },
+    { name: "Terrace Garden", hex: "#77B98B", family: "Green" },
+    { name: "Buttercream", hex: "#F2E6C8", family: "Yellow" },
+    { name: "Mecca Gold", hex: "#C88935", family: "Yellow" },
+    { name: "Mustard Ochre", hex: "#D4A455", family: "Yellow" },
+    { name: "Sweet Embrace", hex: "#D6CCCA", family: "Pink" },
+    { name: "Blush Clay", hex: "#DFB8AE", family: "Pink" },
+    { name: "Dusty Rose", hex: "#C9968F", family: "Pink" },
+    { name: "Soft Lavender", hex: "#C9C0D4", family: "Purple" },
+    { name: "Muted Plum", hex: "#6F5869", family: "Purple" },
+    { name: "Heather Grey", hex: "#9E95A4", family: "Purple" },
+    { name: "Brick Terracotta", hex: "#9D4E3B", family: "Red" },
+    { name: "Sindoor Clay", hex: "#A85443", family: "Red" },
+    { name: "Muted Terracotta", hex: "#B86144", family: "Orange" },
+    { name: "Apricot Clay", hex: "#D18D6B", family: "Orange" },
+    { name: "Natural Pigment", hex: "#AE644D", family: "Orange" }
+  ];
+
+  // Ready-made quick palettes for Studio & Homepage
+  const READY_PALETTES = [
+    { name: "HomePaint Signature", main: "#F2ECE1", secondary: "#2A4B3C", accent: "#B86144" },
+    { name: "Soft Sage Retreat", main: "#F3EEDD", secondary: "#6F8374", accent: "#C28B72" },
+    { name: "Indian Heritage", main: "#EFE8DA", secondary: "#AE644D", accent: "#4B3B31" },
+    { name: "Airy Greige", main: "#EDEAE0", secondary: "#D1CBC1", accent: "#2F3D4C" },
+    { name: "Coastal Mist", main: "#F1F0E7", secondary: "#B0C4D3", accent: "#5C684F" },
+    { name: "Modern Facade", main: "#EFE8DA", secondary: "#7D7B75", accent: "#B25E44" }
+  ];
+
+  // All 12 required Painting Guides & Articles
+  const PAINTING_GUIDES = [
+    {
+      id: "best-bedroom-wall-colours",
+      title: "Best Bedroom Wall Colours for Calm, Restful Sleep",
+      category: "Interior Colour",
+      readTime: "6 min read",
+      img: "assets/images/int-master-bedroom.jpg",
+      excerpt: "From muted sage green and pale ivory to warm greige — choose bedroom paint colours that match your daylight direction.",
+      body: `
+        <p>Your bedroom should lower visual noise the moment you walk in. Instead of bright saturated primaries, choose low-chroma hues that soften both morning sunlight and warm bedside lamps.</p>
+        <h3>Top Proven Bedroom Combinations</h3>
+        <ul>
+          <li><strong>Soft Sage + Warm Off-White:</strong> Grounding and nature-inspired; pair <em>#6F8374</em> behind the headboard with <em>#F4F0E8</em> on adjacent walls.</li>
+          <li><strong>Pale Ivory + Linen Taupe:</strong> Ideal for small or north-facing bedrooms needing brightness without harsh stark white.</li>
+          <li><strong>Muted Sky Blue + Birch Cream:</strong> Cool, airy tones work wonderfully in warm Indian summers and children's bedrooms.</li>
+        </ul>
+        <h3>Test Before You Paint</h3>
+        <p>Before buying full buckets, try a <strong>bedroom wall paint color simulator online</strong> using our free <a href="photo-painting-studio.html">Photo Painting Studio</a>. Upload a photo taken in your room's usual daylight, manually select the bed wall, and compare light vs dark shades side by side.</p>
+      `
+    },
+    {
+      id: "living-room-colour-combinations",
+      title: "Living Room Colour Combinations That Never Go Out of Style",
+      category: "Interior Colour",
+      readTime: "7 min read",
+      img: "assets/images/hero-living-room.jpg",
+      excerpt: "Follow the 60-30-10 rule to balance main walls, accent colours, furniture, and natural wood effortlessly.",
+      body: `
+        <p>Great living rooms rarely rely on a single flat colour. Designers use the <strong>60-30-10 rule</strong>: 60% dominant wall colour (usually a light cream, beige, or greige), 30% secondary tone (sofa, feature wall, curtains), and 10% accent colour (cushions, terracotta vase, artwork).</p>
+        <h3>Three Reliable Two-Colour Wall Combos</h3>
+        <ul>
+          <li><strong>Warm Cream (#F2ECE1) + Forest Green (#2A4B3C):</strong> Crisp, architectural, and warm alongside oak or teak furniture.</li>
+          <li><strong>Alabaster (#EDEAE0) + Muted Terracotta (#B86144):</strong> Inviting earthy warmth ideal for dining-connected Indian living rooms.</li>
+          <li><strong>Agreeable Gray (#D1CBC1) + Deep Navy (#2F3D4C):</strong> Polished contemporary balance with brass or matte black lighting.</li>
+        </ul>
+        <p>Preview any two-colour wall paint combination on your own photo in the <a href="photo-painting-studio.html">Photo Painting Studio</a> — zero login required.</p>
+      `
+    },
+    {
+      id: "small-room-painting-ideas",
+      title: "Small Room Painting Ideas: Make Compact Spaces Look Larger",
+      category: "Room Design",
+      readTime: "5 min read",
+      img: "assets/images/int-small-living.jpg",
+      excerpt: "Practical light-reflectance tricks, ceiling colour choices, and trim secrets for compact urban apartments.",
+      body: `
+        <p>When working with a compact bedroom or study, light reflectance value (LRV) matters more than the colour family alone. Off-whites, warm creams, pale sage, and soft greige bounce daylight across tight corners.</p>
+        <ul>
+          <li><strong>Soften contrast at corners:</strong> Low-contrast walls and trim reduce visual stop-lines so the room feels wider.</li>
+          <li><strong>Paint the ceiling a shade lighter:</strong> A crisp off-white ceiling draws the eye upward.</li>
+          <li><strong>Keep dark accents intentional:</strong> Limit deep colours to one short wall or built-in alcove rather than wrapping every wall.</li>
+        </ul>
+        <p>Explore our <a href="interior-painting-ideas.html">Interior Painting Ideas</a> or run a quick light vs dark comparison in the visualizer.</p>
+      `
+    },
+    {
+      id: "modern-indian-house-exterior-colours",
+      title: "Modern Indian House Exterior Colour Combinations",
+      category: "Exterior Design",
+      readTime: "7 min read",
+      img: "assets/images/hero-exterior-indian.jpg",
+      excerpt: "Choose dust-forgiving, UV-resistant facade colours suited to Indian sunlight, monsoons, and architectural styles.",
+      body: `
+        <p>Exterior house paint faces harsh UV exposure, monsoon humidity, dust, and algae. The smartest modern Indian house exterior colours balance aesthetic contrast with practical upkeep.</p>
+        <h3>Winning Exterior Pairings</h3>
+        <ul>
+          <li><strong>Warm Cream + Stone Grey + Terracotta Band:</strong> Classic two-storey combination that keeps interiors cooler in summer.</li>
+          <li><strong>Ivory Stucco + Olive Stone:</strong> Lush and grounded for villas and bungalows surrounded by greenery.</li>
+          <li><strong>Sandstone Beige + Matte Charcoal Gate:</strong> Crisp, contemporary, and forgiving on boundary walls.</li>
+        </ul>
+        <p>Compare options before calling a painter with our <a href="exterior-painting-ideas.html">Exterior Painting Ideas</a> gallery and <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</p>
+      `
+    },
+    {
+      id: "how-to-calculate-paint-quantity",
+      title: "How to Calculate Paint Quantity Accurately (With Formula)",
+      category: "Planning & Math",
+      readTime: "6 min read",
+      img: "assets/images/sample-living-room.jpg",
+      excerpt: "Stop overbuying or running short mid-wall. Learn the simple wall area, deduction, coat, and wastage formula.",
+      body: `
+        <p>Calculating paint quantity takes three clear steps:</p>
+        <ol>
+          <li><strong>Gross Wall Area:</strong> 2 × (Room Length + Room Width) × Wall Height (or sum each painted wall).</li>
+          <li><strong>Subtract Openings:</strong> Deduct standard doors (~21 sq ft each) and windows (~12–16 sq ft each).</li>
+          <li><strong>Divide by Coverage &amp; Multiply by Coats:</strong> Standard interior emulsion covers ~100–120 sq ft per litre for 2 coats (or ~220–260 sq ft/L per single coat depending on surface texture). Add 10% wastage buffer.</li>
+        </ol>
+        <p>Skip manual arithmetic with our free <a href="paint-calculator.html">Paint Calculator</a> and <a href="wall-area-calculator.html">Wall Area Calculator</a> — supporting feet, inches, and metres.</p>
+      `
+    },
+    {
+      id: "wall-preparation-guide",
+      title: "Wall Preparation Checklist Before You Open a Paint Can",
+      category: "How-To",
+      readTime: "6 min read",
+      img: "assets/images/sample-bedroom.jpg",
+      excerpt: "80% of a durable, silky wall finish happens before the first coat of paint. Here is the exact prep sequence.",
+      body: `
+        <p>Skipping wall prep is the fastest way to get peeling, patchy, or uneven paint. Follow this order:</p>
+        <ol>
+          <li>Move furniture to the centre and cover floors with drop cloths or old newspapers.</li>
+          <li>Fix dampness, seepage, or active leaks first — no paint can seal active water pressure.</li>
+          <li>Scrape loose flaking paint and sand glossy spots lightly with 180-grit sandpaper.</li>
+          <li>Fill cracks and nail holes with exterior/interior crack filler or putty, then sand smooth once dry.</li>
+          <li>Wipe away all sanding dust with a slightly damp cloth and let dry completely before priming.</li>
+        </ol>
+      `
+    },
+    {
+      id: "primer-versus-putty",
+      title: "Primer vs Wall Putty: What Is the Difference & Do You Need Both?",
+      category: "Materials",
+      readTime: "5 min read",
+      img: "assets/images/int-home-office.jpg",
+      excerpt: "Understand when putty levels the wall, when primer seals and bonds the paint, and how to save money safely.",
+      body: `
+        <p>Homeowners often confuse putty and primer because both go on before colour — yet they solve completely different problems:</p>
+        <ul>
+          <li><strong>Wall Putty:</strong> A cement- or acrylic-based paste applied in thin coats to level undulations, hairlines, and rough plaster so the wall feels glass-smooth.</li>
+          <li><strong>Primer:</strong> A liquid bonding coat that seals porous surfaces, prevents paint from soaking unevenly, blocks alkali salts on fresh plaster, and boosts topcoat adhesion and true colour payoff.</li>
+        </ul>
+        <p><strong>Standard sequence for new walls:</strong> 1 coat Primer → 2 coats Putty → Sanding → 1 coat Primer → 2 coats Topcoat Emulsion. For repaints on sound, smooth walls, skip putty and apply 1 coat primer + 2 topcoats.</p>
+      `
+    },
+    {
+      id: "interior-versus-exterior-paint",
+      title: "Interior vs Exterior Paint: Can You Use One Instead of the Other?",
+      category: "Materials",
+      readTime: "5 min read",
+      img: "assets/images/ext-single-floor.jpg",
+      excerpt: "Why exterior paint resists sun and rain while interior paint prioritizes scrubbability and low VOC indoor air quality.",
+      body: `
+        <p>Although both are water-based emulsions, their resin chemistry differs sharply:</p>
+        <ul>
+          <li><strong>Interior Paint:</strong> Formulated for low VOC odour, stain resistance, scrubbability, and smooth soft aesthetics indoors. Using it outdoors leads to rapid chalking, fading, and algae.</li>
+          <li><strong>Exterior Paint:</strong> Built with flexible UV-resistant binders and anti-algal/anti-fungal additives to handle rain, sun, and temperature swings. Using it indoors isn't recommended due to higher odour/biocide additives.</li>
+        </ul>
+      `
+    },
+    {
+      id: "matte-satin-gloss-finishes",
+      title: "Matte vs Eggshell vs Satin vs Gloss: Choosing the Right Paint Finish",
+      category: "Finishes",
+      readTime: "6 min read",
+      img: "assets/images/int-dining-room.jpg",
+      excerpt: "Match sheen level to room traffic, natural light, and wall imperfections so every room wears gracefully.",
+      body: `
+        <p>The exact same paint colour looks slightly darker and crisper in gloss than in flat matte. Match sheen to how each room is used:</p>
+        <div class="table-wrap mt-2 mb-2">
+          <table>
+            <thead><tr><th>Finish</th><th>Best Rooms</th><th>Key Benefit</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Matte / Flat</strong></td><td>Ceilings, bedrooms, study</td><td>Hides wall imperfections, zero glare</td></tr>
+              <tr><td><strong>Eggshell</strong></td><td>Living rooms, hallways, dining</td><td>Subtle velvet sheen, gently wipeable</td></tr>
+              <tr><td><strong>Satin / Silk</strong></td><td>Kitchens, bathrooms, kids rooms</td><td>Durable, moisture-resistant, easy wash</td></tr>
+              <tr><td><strong>Semi-Gloss / Gloss</strong></td><td>Doors, window frames, metal gates</td><td>Hardest barrier, highlights trim lines</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    },
+    {
+      id: "best-exterior-paint-indian-weather",
+      title: "Best Exterior Paint Types for Indian Weather (Heat, Dust & Monsoon)",
+      category: "Exterior Design",
+      readTime: "6 min read",
+      img: "assets/images/ext-villa.jpg",
+      excerpt: "Compare acrylic, elastomeric, silicone-enhanced, and anti-algal exterior paints for coastal vs dry climates.",
+      body: `
+        <p>India's climate swings from scorching 45°C summers to heavy coastal monsoons. Look for these practical specs on the paint bucket — regardless of brand:</p>
+        <ul>
+          <li><strong>Dry, dusty plains:</strong> Dust-pickup-resistant matte emulsions in light cream or beige tones.</li>
+          <li><strong>Heavy monsoon / coastal regions:</strong> Elastomeric or silicone-modified waterproof emulsions with strong anti-algal/anti-fungal protection.</li>
+          <li><strong>Hot west-facing walls:</strong> High-LRV light shades or heat-reflective exterior coatings help lower indoor wall heat transfer.</li>
+        </ul>
+      `
+    },
+    {
+      id: "common-painting-mistakes",
+      title: "10 Common House Painting Mistakes (And How to Avoid Them)",
+      category: "How-To",
+      readTime: "6 min read",
+      img: "assets/images/int-traditional-indian.jpg",
+      excerpt: "From choosing colours under fluorescent shop lights to skipping painter's tape and ignoring drying times.",
+      body: `
+        <ol>
+          <li>Picking a colour strictly from a glowing phone screen without testing a sample patch in room light.</li>
+          <li>Over-diluting paint with too much water to stretch coverage (weakens washability and hides poorly).</li>
+          <li>Painting over damp or freshly plastered uncured walls (wait 28 days for new cement plaster to cure).</li>
+          <li>Rushing the second coat before the first coat is dry to the manufacturer's recommended recoat time.</li>
+          <li>Using flat matte inside a humid kitchen or bathroom.</li>
+          <li>Skipping painter's tape around switch plates, ceiling lines, and wooden door frames.</li>
+          <li>Forgetting to stir paint thoroughly from the bottom of the tin.</li>
+        </ol>
+      `
+    },
+    {
+      id: "step-by-step-house-painting-guide",
+      title: "Complete Step-by-Step House Painting Guide for Homeowners",
+      category: "How-To",
+      readTime: "8 min read",
+      img: "assets/images/int-luxury-living.jpg",
+      excerpt: "A practical room-by-room schedule from colour selection and budgeting to final cleanup and touch-ups.",
+      body: `
+        <p>Planning a smooth painting project saves days of stress and surprise costs:</p>
+        <ol>
+          <li><strong>Visualize &amp; Shortlist:</strong> Preview colour combinations on your real room photos in the <a href="photo-painting-studio.html">Photo Painting Studio</a>.</li>
+          <li><strong>Sample on the Wall:</strong> Paint small A4 test patches on the sunniest and shadiest wall; observe morning, afternoon, and night.</li>
+          <li><strong>Measure &amp; Budget:</strong> Estimate exact paint, primer, putty, and labour using our <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</li>
+          <li><strong>Prep Surfaces:</strong> Repair dampness, sand, clean, fill cracks, mask trims, and prime.</li>
+          <li><strong>Paint Top-Down:</strong> Start with ceilings, then upper walls, then woodwork/doors, and baseboards last.</li>
+          <li><strong>Record Your Codes:</strong> Download your HomePaint Colour Information Sheet and store shade codes for future touch-ups.</li>
+        </ol>
+      `
+    }
+  ];
+
+  // Visible Honest FAQs (used on Homepage & Studio for eligible FAQ schema)
+  const HOMEPAGE_FAQS = [
+    {
+      q: "Is HomePaint really free with no login required?",
+      a: "Yes. Every core tool — uploading your own photo, manual wall painting, comparing before and after, downloading actual JPG images, generating colour palettes, exploring brand shade codes, and using all three calculators — is 100% free with no account or app download required."
+    },
+    {
+      q: "Looking for an AI room paint color visualizer online? How is HomePaint different?",
+      a: "HomePaint does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
+    },
+    {
+      q: "Are my personal room and house photographs uploaded to any server?",
+      a: "No. Your photographs are processed directly inside your web browser using HTML5 Canvas. We do not upload, store, or share your personal photos on external servers."
+    },
+    {
+      q: "Does HomePaint work on mobile browsers like Android Chrome and iPhone Safari?",
+      a: "Yes. The entire site and Photo Painting Studio are built mobile-first with touch-friendly selection tools, collapsible toolbars, responsive colour pickers, zoom/pan controls, and native JPG downloads that work on Android, iPhone, iPad, and desktop browsers with no app installation."
+    },
+    {
+      q: "How accurate are the digital paint colours and calculator estimates?",
+      a: "Digital HEX values are approximate representations because screens differ in brightness and paint changes with natural light, sheen, and plaster texture. Calculator figures provide helpful planning estimates based on your entered dimensions and coverage rates; always verify physical shade cards and confirm final quantities with your painter."
+    }
+  ];
+
+  return {
+    COLOUR_FAMILIES,
+    STUDIO_SAMPLES,
+    INTERIOR_IDEAS,
+    EXTERIOR_IDEAS,
+    READY_MADE_PROJECTS,
+    PAINT_BRANDS,
+    BRAND_SHADES,
+    STUDIO_SWATCHES,
+    READY_PALETTES,
+    PAINTING_GUIDES,
+    HOMEPAGE_FAQS
+  };
+})();

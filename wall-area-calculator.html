@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall Area Calculator — Multi-Room sq ft &amp; sq m Measure Tool | HomePaint</title>
+  <meta name="description" content="Calculate net paintable wall area for one or multiple rooms in feet, inches, or metres. Automatically deduct door and window areas and view totals in square feet and square metres." />
+  <link rel="canonical" href="https://homepaint.example/wall-area-calculator.html" />
+  <meta property="og:title" content="Free Wall Area Calculator — HomePaint" />
+  <meta property="og:description" content="Add rooms, deduct doors and windows, and calculate accurate net wall area in sq ft and sq m." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Wall Area Calculator</span>
+        </nav>
+        <span class="eyebrow forest">Feet · Inches · Metres · sq ft / sq m</span>
+        <h1>Multi-Room Wall Area Calculator</h1>
+        <p class="lead mb-0">Add every room in your home, adjust wall counts and ceiling options, deduct doors and windows, and get instant gross and net paintable surface area.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="calc-layout">
+          <div class="panel">
+            <div class="flex-wrap mb-2" style="justify-content:space-between;">
+              <h2 style="font-size:1.3rem;margin:0;">Rooms List</h2>
+              <button type="button" id="btnAddRoom" class="btn btn-primary btn-sm">+ Add Another Room</button>
+            </div>
+            <div id="roomsWrap" style="display:grid;gap:14px;"></div>
+          </div>
+
+          <aside>
+            <div class="result-box" aria-live="polite">
+              <h3>Total Paintable Wall Area</h3>
+              <p style="font-size:0.86rem;">Combined sum of all rooms after door &amp; window deductions.</p>
+              <div class="result-grid">
+                <div class="result-stat">
+                  <span class="result-stat-label">Net Area (sq ft)</span>
+                  <span id="totNetFt" class="result-stat-value">—</span>
+                </div>
+                <div class="result-stat">
+                  <span class="result-stat-label">Net Area (sq m)</span>
+                  <span id="totNetM" class="result-stat-value">—</span>
+                </div>
+              </div>
+              <ul class="breakdown-list">
+                <li><span>Gross Wall + Ceiling Area</span><span id="totGross">—</span></li>
+                <li><span>Total Deductions</span><span id="totDeduct">—</span></li>
+                <li><span>Total Rooms</span><span id="totRooms">—</span></li>
+              </ul>
+              <div class="flex-wrap mt-3">
+                <a href="paint-calculator.html" class="btn btn-terracotta btn-sm btn-block">Calculate Paint Litres →</a>
+                <a href="painting-cost-calculator.html" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Estimate Painting Cost</a>
+              </div>
+            </div>
+            <div class="notice mt-2">
+              <span style="font-size:0.82rem;">Standard deductions use 21 sq ft per door (7×3 ft) and 15 sq ft per window (5×3 ft). Estimates may vary for oversized sliding doors or French windows.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const SQFT_PER_SQM = 10.7639;
+      let rooms = [
+        { name: "Living Room", unit: "ft", L: 16, W: 12, H: 10, walls: 4, ceiling: false, doors: 2, windows: 2 },
+        { name: "Master Bedroom", unit: "ft", L: 13, W: 11, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
+      ];
+
+      function toFt(v, u) {
+        const n = Math.max(0, parseFloat(v) || 0);
+        if (u === "in") return n / 12;
+        if (u === "m") return n * 3.28084;
+        return n;
+      }
+
+      function computeTotals() {
+        let gross = 0, ded = 0;
+        rooms.forEach((r, idx) => {
+          const L = toFt(r.L, r.unit), W = toFt(r.W, r.unit), H = toFt(r.H, r.unit);
+          let g = r.walls === 4 ? 2 * (L + W) * H : r.walls === 3 ? (2 * L + W) * H : r.walls === 2 ? (L + W) * H : L * H;
+          if (r.ceiling) g += L * W;
+          const d = r.doors * 21 + r.windows * 15;
+          gross += g;
+          ded += d;
+          const sub = document.getElementById(`room-net-${idx}`);
+          if (sub) sub.textContent = `${Math.max(0, Math.round(g - d)).toLocaleString()} sq ft (${(Math.max(0, g - d) / SQFT_PER_SQM).toFixed(1)} sq m)`;
+        });
+        const net = Math.max(0, gross - ded);
+        document.getElementById("totNetFt").textContent = `${Math.round(net).toLocaleString()} sq ft`;
+        document.getElementById("totNetM").textContent = `${(net / SQFT_PER_SQM).toFixed(1)} sq m`;
+        document.getElementById("totGross").textContent = `${Math.round(gross).toLocaleString()} sq ft`;
+        document.getElementById("totDeduct").textContent = `−${Math.round(ded).toLocaleString()} sq ft`;
+        document.getElementById("totRooms").textContent = String(rooms.length);
+      }
+
+      function renderRooms() {
+        const wrap = document.getElementById("roomsWrap");
+        wrap.innerHTML = rooms.map((r, i) => `
+          <div style="border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--bg-page);">
+            <div class="flex-wrap mb-2" style="justify-content:space-between;">
+              <input type="text" class="form-control" data-i="${i}" data-f="name" value="${window.HomePaint.escapeHtml(r.name)}" style="max-width:220px;font-weight:700;" aria-label="Room name" />
+              <div class="flex-wrap">
+                <span class="mono" style="font-size:0.82rem;color:var(--forest-dark);font-weight:700;" id="room-net-${i}"></span>
+                ${rooms.length > 1 ? `<button type="button" class="mini-btn danger" data-del="${i}" style="flex:0;">Remove</button>` : ""}
+              </div>
+            </div>
+            <div class="form-row cols-3">
+              <div class="form-group mb-1"><label class="form-label" style="font-size:0.78rem;">Unit</label>
+                <select class="form-control" data-i="${i}" data-f="unit">
+                  <option value="ft"${r.unit === "ft" ? " selected" : ""}>Feet (ft)</option>
+                  <option value="in"${r.unit === "in" ? " selected" : ""}>Inches (in)</option>
+                  <option value="m"${r.unit === "m" ? " selected" : ""}>Metres (m)</option>
+                </select>
+              </div>
+              <div class="form-group mb-1"><label class="form-label" style="font-size:0.78rem;">Length</label><input type="number" step="0.1" min="0" class="form-control" data-i="${i}" data-f="L" value="${r.L}" /></div>
+              <div class="form-group mb-1"><label class="form-label" style="font-size:0.78rem;">Width</label><input type="number" step="0.1" min="0" class="form-control" data-i="${i}" data-f="W" value="${r.W}" /></div>
+            </div>
+            <div class="form-row cols-3">
+              <div class="form-group mb-0"><label class="form-label" style="font-size:0.78rem;">Height</label><input type="number" step="0.1" min="0" class="form-control" data-i="${i}" data-f="H" value="${r.H}" /></div>
+              <div class="form-group mb-0"><label class="form-label" style="font-size:0.78rem;">Doors</label><input type="number" step="1" min="0" class="form-control" data-i="${i}" data-f="doors" value="${r.doors}" /></div>
+              <div class="form-group mb-0"><label class="form-label" style="font-size:0.78rem;">Windows</label><input type="number" step="1" min="0" class="form-control" data-i="${i}" data-f="windows" value="${r.windows}" /></div>
+            </div>
+            <div class="flex-wrap mt-2" style="gap:16px;font-size:0.84rem;">
+              <label>Walls:
+                <select data-i="${i}" data-f="walls" style="margin-left:4px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
+                  <option value="4"${r.walls === 4 ? " selected" : ""}>4</option>
+                  <option value="3"${r.walls === 3 ? " selected" : ""}>3</option>
+                  <option value="2"${r.walls === 2 ? " selected" : ""}>2</option>
+                  <option value="1"${r.walls === 1 ? " selected" : ""}>1</option>
+                </select>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" data-i="${i}" data-f="ceiling"${r.ceiling ? " checked" : ""} /> Include ceiling
+              </label>
+            </div>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll("[data-i]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const idx = parseInt(el.getAttribute("data-i"), 10);
+            const f = el.getAttribute("data-f");
+            if (f === "ceiling") rooms[idx][f] = el.checked;
+            else if (f === "walls" || f === "doors" || f === "windows") rooms[idx][f] = Math.max(0, parseInt(el.value, 10) || 0);
+            else if (f === "L" || f === "W" || f === "H") rooms[idx][f] = Math.max(0, parseFloat(el.value) || 0);
+            else rooms[idx][f] = el.value;
+            computeTotals();
+          });
+        });
+        wrap.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            rooms.splice(parseInt(btn.getAttribute("data-del"), 10), 1);
+            renderRooms();
+          });
+        });
+        computeTotals();
+      }
+
+      document.getElementById("btnAddRoom").addEventListener("click", () => {
+        rooms.push({ name: `Room ${rooms.length + 1}`, unit: "ft", L: 12, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 });
+        renderRooms();
+      });
+
+      renderRooms();
+    })();
+  </script>
+</body>
+</html>
