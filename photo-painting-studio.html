@@ -176,6 +176,13 @@
             </div>
           </div>
 
+          <!-- Prominent Multi-Wall Colour Bar: colour each wall independently in 1 tap -->
+          <div class="wall-tabs-bar" id="wallTabsBar" role="region" aria-label="Select and colour different walls separately">
+            <span class="wall-tabs-label">Walls:</span>
+            <div id="wallTabsList" style="display:flex;align-items:center;gap:6px;"></div>
+            <button type="button" id="btnQuickAddWall" class="wall-tab-add">+ Add Wall</button>
+          </div>
+
           <div class="stage-viewport" id="studioViewport">
             <button type="button" id="fsExitBtn" class="btn btn-outline btn-sm fs-exit-btn">✕ Exit Fullscreen</button>
             <canvas id="studioCanvas"></canvas>

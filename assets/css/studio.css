@@ -350,6 +350,108 @@
   flex-direction: column;
 }
 
+/* Prominent Multi-Wall Colour Bar */
+.wall-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: #F4EFE6;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.wall-tabs-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 2px;
+}
+
+.wall-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.wall-tab-pill:hover {
+  border-color: var(--forest);
+  transform: translateY(-1px);
+}
+
+.wall-tab-pill.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(30, 68, 52, 0.24);
+}
+
+.wall-tab-color-input {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.wall-tab-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border-radius: 50%;
+}
+
+.wall-tab-color-input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.wall-tab-painted {
+  font-size: 0.65rem;
+  opacity: 0.85;
+}
+
+.wall-tab-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--terracotta);
+  background: var(--terracotta-tint);
+  color: var(--terracotta-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.wall-tab-add:hover {
+  background: var(--terracotta);
+  border-style: solid;
+  color: #fff;
+}
+
 .stage-topbar {
   display: flex;
   flex-wrap: wrap;

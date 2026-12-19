@@ -111,6 +111,7 @@
       "btnUndo", "btnRedo", "btnRotateLeft", "btnRotateRight",
       "btnClearLayer", "btnClearAll", "btnResetPhoto",
       "layersList", "btnAddLayer", "chkShowOverlay",
+      "wallTabsList", "btnQuickAddWall",
       "brushSizeRange", "brushSizeVal", "opacityRange", "opacityVal",
       "featherRange", "featherVal", "finishSelect", "brushDescText",
       "svCanvas", "svDot", "hueCanvas", "hueDot", "svWrap", "hueWrap",
@@ -203,15 +204,102 @@
   function resetDefaultLayers() {
     state.layers = [];
     state.nextLayerSeq = 1;
-    const l1 = createLayer("Main Wall", state.roles.secondary || "#2A4B3C");
-    const l2 = createLayer("Accent Wall", state.roles.accent || "#B86144");
+    const l1 = createLayer("Back Wall", state.roles.secondary || "#2A4B3C");
+    const l2 = createLayer("Left Wall", state.roles.accent || "#B86144");
+    const l3 = createLayer("Right Wall", "#6B8294");
+    const l4 = createLayer("Ceiling", state.roles.main || "#F2ECE1");
     l2.opacity = 0.9;
+    l3.opacity = 0.9;
+    l4.opacity = 0.88;
     state.activeLayerId = l1.id;
     renderLayers();
     setPickerFromHex(l1.hex, false);
   }
 
+  function selectWallLayer(id) {
+    const layer = state.layers.find((x) => x.id === id);
+    if (!layer) return;
+    state.activeLayerId = id;
+    setPickerFromHex(layer.hex, false);
+    if (el.opacityRange) {
+      el.opacityRange.value = Math.round(layer.opacity * 100);
+      el.opacityVal.textContent = Math.round(layer.opacity * 100) + "%";
+    }
+    if (el.finishSelect) el.finishSelect.value = layer.finish;
+    renderLayers();
+    if (state.imgLoaded) {
+      setStatus(`Painting: ${layer.name} (${layer.hex}) — Pick a different wall tab above to use another colour.`);
+    }
+  }
+
+  function renderWallTabs() {
+    if (!el.wallTabsList) return;
+    el.wallTabsList.innerHTML = state.layers.map((l) => `
+      <div class="wall-tab-pill${l.id === state.activeLayerId ? " active" : ""}" data-wtab-id="${l.id}" role="button" tabindex="0" title="Click to paint ${HP.escapeHtml(l.name)} with ${l.hex}">
+        <input type="color" class="wall-tab-color-input" data-wtab-color="${l.id}" value="${l.hex}" aria-label="Change colour for ${HP.escapeHtml(l.name)}" title="Pick colour for ${HP.escapeHtml(l.name)}" />
+        <span>${HP.escapeHtml(l.name)}</span>
+        ${l.hasPaint ? `<span class="wall-tab-painted" title="Painted">●</span>` : ""}
+      </div>
+    `).join("");
+
+    el.wallTabsList.querySelectorAll(".wall-tab-pill").forEach((pill) => {
+      const id = pill.getAttribute("data-wtab-id");
+      pill.addEventListener("click", (e) => {
+        if (e.target.matches('input[type="color"]')) return;
+        selectWallLayer(id);
+      });
+      pill.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectWallLayer(id);
+        }
+      });
+    });
+
+    el.wallTabsList.querySelectorAll("[data-wtab-color]").forEach((inp) => {
+      const id = inp.getAttribute("data-wtab-color");
+      inp.addEventListener("click", (e) => e.stopPropagation());
+      inp.addEventListener("input", () => {
+        const layer = state.layers.find((x) => x.id === id);
+        if (!layer) return;
+        const hex = inp.value.toUpperCase();
+        layer.hex = hex;
+        state.activeLayerId = id;
+        setPickerFromHex(hex, false, false);
+        // Update matching sidebar swatch without destroying the active color input
+        const sideRow = el.layersList && el.layersList.querySelector(`.layer-item[data-layer-id="${id}"]`);
+        if (sideRow) {
+          const sw = sideRow.querySelector(".layer-swatch");
+          const meta = sideRow.querySelector(".layer-meta");
+          if (sw) sw.style.background = hex;
+          if (meta) meta.textContent = `${hex} · ${Math.round(layer.opacity * 100)}% · ${layer.finish}`;
+        }
+        state.compDirty = true;
+        scheduleRender();
+        setStatus(`Updated ${layer.name} colour to ${hex}.`);
+      });
+      inp.addEventListener("change", () => {
+        addRecentColour(inp.value);
+        renderLayers();
+      });
+    });
+  }
+
+  function addNewWallLayer() {
+    const next = state.layers.length + 1;
+    const defaultCols = ["#2A4B3C", "#B86144", "#434B56", "#8FA395", "#C88935", "#6F5869", "#3E7DA8", "#9D4E3B"];
+    const layer = createLayer(`Wall ${next}`, defaultCols[(next - 1) % defaultCols.length]);
+    state.activeLayerId = layer.id;
+    setPickerFromHex(layer.hex, false);
+    renderLayers();
+    if (state.imgLoaded) {
+      setStatus(`Added ${layer.name} (${layer.hex}) — paint this wall separately from your other walls.`);
+    }
+    HP.showToast(`Added ${layer.name} (${layer.hex})`);
+  }
+
   function renderLayers() {
+    renderWallTabs();
     if (!el.layersList) return;
     el.layersList.innerHTML = state.layers.map((l) => `
       <div class="layer-item${l.id === state.activeLayerId ? " active" : ""}" data-layer-id="${l.id}">
@@ -263,12 +351,7 @@
           scheduleRender();
           return;
         }
-        state.activeLayerId = id;
-        setPickerFromHex(layer.hex, false);
-        el.opacityRange.value = Math.round(layer.opacity * 100);
-        el.opacityVal.textContent = Math.round(layer.opacity * 100) + "%";
-        el.finishSelect.value = layer.finish;
-        renderLayers();
+        selectWallLayer(id);
       });
     });
   }
@@ -883,6 +966,7 @@
     state.polyPts = [];
     el.polygonBar.classList.add("hidden");
     state.compDirty = true;
+    renderLayers();
     scheduleRender();
     HP.showToast(`Painted polygon on ${al.name}`);
   }
@@ -1054,12 +1138,16 @@
             mctx.restore();
             al.hasPaint = true;
             state.compDirty = true;
+            renderLayers();
             HP.showToast(`Painted rectangle on ${al.name}`);
           }
         }
         state.rectStart = null;
         state.rectCurrent = null;
         scheduleRender();
+      }
+      if (state.isDrawing && state.tool === "brush") {
+        renderLayers();
       }
       state.isDrawing = false;
       state.lastPt = null;
@@ -1832,16 +1920,9 @@
       scheduleRender();
     });
 
-    // Layers add
-    el.btnAddLayer.addEventListener("click", () => {
-      const next = state.layers.length + 1;
-      const defaultCols = ["#2A4B3C", "#B86144", "#434B56", "#8FA395", "#D1C7B8"];
-      const layer = createLayer(`Wall ${next}`, defaultCols[(next - 1) % defaultCols.length]);
-      state.activeLayerId = layer.id;
-      setPickerFromHex(layer.hex, false);
-      renderLayers();
-      HP.showToast(`Added ${layer.name}`);
-    });
+    // Layers add (sidebar + prominent top wall bar)
+    el.btnAddLayer.addEventListener("click", addNewWallLayer);
+    if (el.btnQuickAddWall) el.btnQuickAddWall.addEventListener("click", addNewWallLayer);
 
     // Clear / Reset / Rotate / Undo / Redo
     el.btnUndo.addEventListener("click", undo);
