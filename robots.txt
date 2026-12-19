@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://homepaint.example/sitemap.xml
+Sitemap: https://smaitra1985.github.io/homepaint/sitemap.xml

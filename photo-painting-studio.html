@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Photo Painting Studio — Upload Photo Wall Paint Visualizer Free | HomePaint</title>
   <meta name="description" content="Upload your room or house photo and manually paint walls free in your browser with brush, polygon, rectangle, and eraser tools. Zero login, no AI APIs, works on mobile, and downloads real JPG files." />
-  <link rel="canonical" href="https://homepaint.example/photo-painting-studio.html" />
+  <link rel="canonical" href="https://smaitra1985.github.io/homepaint/photo-painting-studio.html" />
   <meta property="og:title" content="HomePaint Photo Painting Studio — Free Manual Wall Paint Visualizer" />
   <meta property="og:description" content="Test paint colours on your own wall photo free — brush, polygon, rectangle, multi-wall colours, before/after slider, and working JPG export." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/sample-living-room.jpg" />
+  <meta property="og:image" content="https://smaitra1985.github.io/homepaint/assets/images/sample-living-room.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,6 +24,26 @@
     "operatingSystem": "Any modern web browser",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "Free manual browser-based wall paint visualizer using HTML5 Canvas. Upload a room or exterior photo, select walls manually, test colours, compare before and after, and export JPG images locally."
+  }
+  </script>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="HomePaint" />
+  <meta name="theme-color" content="#1E4434" />
+  <meta name="keywords" content="upload photo wall paint visualizer free, house paint color visualizer from photo, test paint colors on my wall photo free, two color wall paint combination visualizer, mobile browser wall paint visualizer no app, before and after wall paint color simulator" />
+  <meta property="og:site_name" content="HomePaint" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://smaitra1985.github.io/homepaint/photo-painting-studio.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Photo Painting Studio — Upload Photo Wall Paint Visualizer Free | HomePaint" />
+  <meta name="twitter:description" content="Upload your room or house photo and manually paint walls free in your browser with brush, polygon, rectangle, and eraser tools. Zero login, no AI APIs, works on mobile, and downloads real JPG files." />
+  <meta name="twitter:image" content="https://smaitra1985.github.io/homepaint/assets/images/sample-living-room.jpg" />  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smaitra1985.github.io/homepaint/" },
+      { "@type": "ListItem", "position": 2, "name": "Photo Painting Studio", "item": "https://smaitra1985.github.io/homepaint/photo-painting-studio.html" }
+    ]
   }
   </script>
 </head>
@@ -225,29 +245,6 @@
               </div>
             </div>
 
-            <!-- Polygon Active Side Pop-up (stays out of the way of top walls & ceiling) -->
-            <div id="polygonBar" class="polygon-bar hidden" role="dialog" aria-label="Polygon selection controls">
-              <div class="polygon-bar-header">
-                <span>Polygon</span>
-                <span id="polyCount">0 pts</span>
-              </div>
-              <div id="polyWallName" class="polygon-bar-wall">Wall: Back Wall</div>
-              <label style="font-size:0.7rem;color:rgba(255,255,255,0.8);display:block;">
-                Brush Design
-                <select id="polyDesignSelect" style="margin-top:3px;">
-                  <option value="solid">Smooth Solid</option>
-                  <option value="roller">Roller Texture</option>
-                  <option value="sponge">Sponge / Cloud</option>
-                  <option value="brushed">Cross-Brushed</option>
-                  <option value="stripes">Vertical Stripes</option>
-                  <option value="stucco">Sand / Stucco</option>
-                </select>
-              </label>
-              <button type="button" id="polyCloseBtn">✓ Close Polygon</button>
-              <button type="button" id="polyUndoBtn" class="cancel">↶ Undo Point</button>
-              <button type="button" id="polyCancelBtn" class="cancel">✕ Cancel</button>
-            </div>
-
             <!-- Upload Empty State -->
             <div id="stageEmpty" class="stage-empty">
               <div class="upload-box">
@@ -263,6 +260,28 @@
                 <p class="help-text mt-2 mb-1">Or try a ready sample photo right now:</p>
                 <div id="sampleStrip" class="sample-strip"></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Polygon Control Dock (COMPLETELY OUTSIDE photo working area so zero corners are blocked) -->
+          <div id="polygonBar" class="polygon-bar hidden" role="region" aria-label="Polygon selection controls">
+            <div class="polygon-dock-info">
+              <span class="polygon-dock-badge">Polygon Tool</span>
+              <span id="polyCount">0 pts</span>
+              <span id="polyWallName" class="polygon-bar-wall">Wall: Back Wall</span>
+            </div>
+            <div class="polygon-dock-actions">
+              <select id="polyDesignSelect" aria-label="Brush design for polygon fill">
+                <option value="solid">Smooth Solid</option>
+                <option value="roller">Roller Texture</option>
+                <option value="sponge">Sponge / Cloud</option>
+                <option value="brushed">Cross-Brushed</option>
+                <option value="stripes">Vertical Stripes</option>
+                <option value="stucco">Sand / Stucco</option>
+              </select>
+              <button type="button" id="polyCloseBtn">✓ Close Polygon</button>
+              <button type="button" id="polyUndoBtn" class="cancel">↶ Undo Point</button>
+              <button type="button" id="polyCancelBtn" class="cancel">✕ Cancel</button>
             </div>
           </div>
 

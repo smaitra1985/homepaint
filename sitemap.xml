@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://homepaint.example/</loc><priority>1.0</priority></url>
-  <url><loc>https://homepaint.example/photo-painting-studio.html</loc><priority>1.0</priority></url>
-  <url><loc>https://homepaint.example/interior-painting-ideas.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/exterior-painting-ideas.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/ready-made-projects.html</loc><priority>0.8</priority></url>
-  <url><loc>https://homepaint.example/painting-brushes-and-tools.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/colour-combination-generator.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/paint-brand-and-shade-explorer.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/paint-calculator.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/wall-area-calculator.html</loc><priority>0.8</priority></url>
-  <url><loc>https://homepaint.example/painting-cost-calculator.html</loc><priority>0.9</priority></url>
-  <url><loc>https://homepaint.example/painting-guides.html</loc><priority>0.8</priority></url>
-  <url><loc>https://homepaint.example/about-us.html</loc><priority>0.5</priority></url>
-  <url><loc>https://homepaint.example/contact-us.html</loc><priority>0.5</priority></url>
-  <url><loc>https://homepaint.example/privacy-policy.html</loc><priority>0.4</priority></url>
-  <url><loc>https://homepaint.example/terms-and-conditions.html</loc><priority>0.4</priority></url>
-  <url><loc>https://homepaint.example/disclaimer.html</loc><priority>0.4</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/photo-painting-studio.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/painting-brushes-and-tools.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/interior-painting-ideas.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/exterior-painting-ideas.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/ready-made-projects.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/colour-combination-generator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/paint-brand-and-shade-explorer.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/paint-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/wall-area-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/painting-cost-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/painting-guides.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/about-us.html</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/contact-us.html</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/privacy-policy.html</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/terms-and-conditions.html</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://smaitra1985.github.io/homepaint/disclaimer.html</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

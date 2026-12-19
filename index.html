@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HomePaint — Free Manual Wall Paint Visualizer, Home Painting Ideas &amp; Calculators</title>
   <meta name="description" content="Transform your home with the perfect paint colours. Use our free manual upload photo wall paint visualizer with roller, trim, flat, sponge &amp; fan brushes, 23 major Indian &amp; world paint brands, interior and exterior ideas, and calculators." />
-  <link rel="canonical" href="https://homepaint.example/" />
+  <link rel="canonical" href="https://smaitra1985.github.io/homepaint/" />
   <meta property="og:title" content="HomePaint — Imagine It. Paint It. Make It Home." />
   <meta property="og:description" content="Free browser-based manual wall paint visualizer with 6 brush types, 23 Indian &amp; world paint brands, interior/exterior ideas, and painting calculators." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/hero-living-room.jpg" />
+  <meta property="og:image" content="https://smaitra1985.github.io/homepaint/assets/images/hero-living-room.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,6 +42,31 @@
     ]
   }
   </script>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="HomePaint" />
+  <meta name="theme-color" content="#1E4434" />
+  <meta name="keywords" content="home paint colour visualizer, room colour visualizer, interior painting ideas, exterior house painting ideas, free wall color changer online no login, paint calculator, indian house colour combination" />
+  <meta property="og:site_name" content="HomePaint" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://smaitra1985.github.io/homepaint/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HomePaint — Free Manual Wall Paint Visualizer, Home Painting Ideas &amp; Calculators" />
+  <meta name="twitter:description" content="Transform your home with the perfect paint colours. Use our free manual upload photo wall paint visualizer with roller, trim, flat, sponge &amp; fan brushes, 23 major Indian &amp; world paint brands, interior and exterior ideas, and calculators." />
+  <meta name="twitter:image" content="https://smaitra1985.github.io/homepaint/assets/images/hero-living-room.jpg" />  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "HomePaint",
+    "alternateName": "HomePaint — Imagine It. Paint It. Make It Home.",
+    "url": "https://smaitra1985.github.io/homepaint/",
+    "description": "Free manual browser-based wall paint visualizer with 6 brush types, 23 Indian and world paint brands, interior and exterior ideas, colour combination generator, and painting calculators.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://smaitra1985.github.io/homepaint/paint-brand-and-shade-explorer.html",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -70,20 +95,56 @@
         </div>
 
         <div class="hero-visual scale-in visible">
-          <div class="hero-img-main">
-            <img src="assets/images/hero-living-room.jpg" alt="Sunlit modern living room with warm cream walls, forest green sofa, and muted terracotta accents" />
+          <div class="hero-slideshow" id="heroSlideshow" aria-label="Animated showcase of painted homes and interiors">
+            <div class="hero-slide active" data-title="Warm Cream Living Room" data-palette="Warm Cream · Forest Green · Terracotta" data-c1="#F2ECE1" data-c2="#2A4B3C" data-c3="#B86144" data-tag="Interior Living">
+              <img src="assets/images/hero-living-room.jpg" alt="Sunlit modern living room with warm cream walls, forest green sofa, and muted terracotta accents" />
+            </div>
+            <div class="hero-slide" data-title="Modern Indian House Exterior" data-palette="Ivory Cream · Stone Grey · Terracotta Band" data-c1="#EFE8DA" data-c2="#7D7B75" data-c3="#B25E44" data-tag="House Exterior">
+              <img src="assets/images/hero-exterior-indian.jpg" alt="Modern Indian contemporary two-storey house exterior with cream, stone grey, and terracotta walls" />
+            </div>
+            <div class="hero-slide" data-title="Forest Fluted Luxe Lounge" data-palette="Alabaster · Deep Pine · Brushed Gold" data-c1="#EDE8DD" data-c2="#1F3B30" data-c3="#B89352" data-tag="Luxury Interior">
+              <img src="assets/images/int-luxury-living.jpg" alt="Luxury contemporary living room with warm cream walls and deep forest green fluted panel" />
+            </div>
+            <div class="hero-slide" data-title="Ivory & Olive Garden Villa" data-palette="Crisp Ivory · Olive Stone · Terracotta Eaves" data-c1="#F2EFE6" data-c2="#5C684F" data-c3="#A86144" data-tag="Villa Exterior">
+              <img src="assets/images/ext-villa.jpg" alt="Luxury modern villa exterior with ivory stucco, olive stone accent wall, and terracotta roof eaves" />
+            </div>
+            <span class="hero-paint-chip" id="heroPaintTag">🏠 Interior Living</span>
+            <div class="hero-slide-dots" id="heroSlideDots" role="tablist" aria-label="Choose home showcase slide"></div>
           </div>
+
           <div class="hero-float-card">
-            <div class="hero-float-swatches" aria-hidden="true">
+            <div class="hero-float-swatches" id="heroFloatSwatches" aria-hidden="true">
               <i style="background:#F2ECE1;"></i>
               <i style="background:#2A4B3C;"></i>
               <i style="background:#B86144;"></i>
             </div>
             <div>
-              <strong style="font-size:0.86rem;display:block;color:var(--forest-dark);">HomePaint Signature Trio</strong>
-              <span style="font-size:0.76rem;color:var(--text-soft);">Warm Cream · Forest Green · Terracotta</span>
+              <strong id="heroFloatTitle" style="font-size:0.86rem;display:block;color:var(--forest-dark);">Warm Cream Living Room</strong>
+              <span id="heroFloatSub" style="font-size:0.74rem;color:var(--text-soft);">Warm Cream · Forest Green · Terracotta</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Animated Home & Paint Preview Strip -->
+      <div class="container">
+        <div class="home-paint-strip">
+          <a href="photo-painting-studio.html?sample=living&amp;brush=roller" class="home-mini-card fade-up">
+            <img src="assets/images/sample-living-room.jpg" alt="Living room wall ready to paint" loading="lazy" />
+            <span class="home-mini-label">Living Room <span class="home-mini-dots"><i style="background:#F2ECE1;"></i><i style="background:#2A4B3C;"></i></span></span>
+          </a>
+          <a href="photo-painting-studio.html?sample=bedroom&amp;brush=sponge" class="home-mini-card fade-up delay-1">
+            <img src="assets/images/int-master-bedroom.jpg" alt="Sage green master bedroom paint preview" loading="lazy" />
+            <span class="home-mini-label">Master Bedroom <span class="home-mini-dots"><i style="background:#F4F0E8;"></i><i style="background:#6F8374;"></i></span></span>
+          </a>
+          <a href="photo-painting-studio.html?sample=exterior-small&amp;brush=trim" class="home-mini-card fade-up delay-2">
+            <img src="assets/images/ext-single-floor.jpg" alt="Small Indian single-floor house exterior paint preview" loading="lazy" />
+            <span class="home-mini-label">Small House Front <span class="home-mini-dots"><i style="background:#F3ECDF;"></i><i style="background:#BC6D50;"></i></span></span>
+          </a>
+          <a href="interior-painting-ideas.html" class="home-mini-card fade-up delay-3">
+            <img src="assets/images/int-traditional-indian.jpg" alt="Traditional Indian terracotta and ivory living room" loading="lazy" />
+            <span class="home-mini-label">Indian Heritage <span class="home-mini-dots"><i style="background:#F2EBDD;"></i><i style="background:#AE5A43;"></i></span></span>
+          </a>
         </div>
       </div>
 
@@ -103,6 +164,8 @@
         </nav>
       </div>
     </section>
+
+    <div class="paint-ribbon" aria-hidden="true"></div>
 
     <!-- Dormant Google AdSense Responsive Unit -->
     <div class="container">
@@ -536,6 +599,38 @@
           <div class="faq-answer">${HP.escapeHtml(f.a)}</div>
         </details>
       `).join("");
+
+      // Animated Hero Home Photo Slideshow (Ken Burns crossfade)
+      const slides = Array.from(document.querySelectorAll("#heroSlideshow .hero-slide"));
+      const dotsWrap = document.getElementById("heroSlideDots");
+      const heroTag = document.getElementById("heroPaintTag");
+      const heroTitle = document.getElementById("heroFloatTitle");
+      const heroSub = document.getElementById("heroFloatSub");
+      const heroSw = document.getElementById("heroFloatSwatches");
+      if (slides.length && dotsWrap) {
+        let cur = 0;
+        let timer = null;
+        dotsWrap.innerHTML = slides.map((_, i) => `<button type="button" class="hero-slide-dot${i === 0 ? " active" : ""}" aria-label="Show home slide ${i + 1}" data-sidx="${i}"></button>`).join("");
+        const dots = Array.from(dotsWrap.querySelectorAll(".hero-slide-dot"));
+        function showSlide(i) {
+          cur = (i + slides.length) % slides.length;
+          slides.forEach((s, idx) => s.classList.toggle("active", idx === cur));
+          dots.forEach((d, idx) => d.classList.toggle("active", idx === cur));
+          const active = slides[cur];
+          if (heroTag) heroTag.textContent = "🏠 " + active.getAttribute("data-tag");
+          if (heroTitle) heroTitle.textContent = active.getAttribute("data-title");
+          if (heroSub) heroSub.textContent = active.getAttribute("data-palette");
+          if (heroSw) {
+            heroSw.innerHTML = ["data-c1", "data-c2", "data-c3"].map((a) => `<i style="background:${active.getAttribute(a)};"></i>`).join("");
+          }
+        }
+        dots.forEach((d) => d.addEventListener("click", () => {
+          showSlide(parseInt(d.getAttribute("data-sidx"), 10));
+          clearInterval(timer);
+          timer = setInterval(() => showSlide(cur + 1), 4600);
+        }));
+        timer = setInterval(() => showSlide(cur + 1), 4600);
+      }
 
       // Interactive homepage Before/After slider
       const demo = document.getElementById("homeCompareDemo");
