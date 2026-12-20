@@ -1,0 +1,65 @@
+# ============================================================================
+# homepaintingtool.com — Hostinger Apache / LiteSpeed Configuration
+# Enables HTTPS, non-www canonical redirect, compression, caching, security
+# headers, and custom 404 page for Core Web Vitals & Search Engine readiness.
+# ============================================================================
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# 1. Enforce HTTPS and canonical non-www domain (homepaintingtool.com)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Redirect www to canonical non-www
+  RewriteCond %{HTTP_HOST} ^www\.homepaintingtool\.com$ [NC]
+  RewriteRule ^ https://homepaintingtool.com%{REQUEST_URI} [L,R=301]
+
+  # Redirect /index.html to /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://homepaintingtool.com/ [L,R=301]
+</IfModule>
+
+# 2. Gzip / Deflate Text Compression (faster PageSpeed & LCP)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# 3. Browser Caching Headers (Core Web Vitals)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/manifest+json "access plus 1 week"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# 4. Security & Privacy Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# 5. Correct MIME Types
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+</IfModule>
+
+# 6. Block accidental access to dotfiles (.git, .env, etc.)
+<FilesMatch "^\.(git|env|htaccess)">
+  Require all denied
+</FilesMatch>

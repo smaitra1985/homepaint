@@ -1,0 +1,16 @@
+{
+  "name": "homepaintingtool.com — Free Wall Paint Visualizer",
+  "short_name": "homepaintingtool",
+  "description": "Free manual wall paint visualizer, Indian & world paint brands, colour combination generator, and painting calculators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#17382A",
+  "icons": [
+    {
+      "src": "assets/images/logo-homepaintingtool.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
