@@ -396,6 +396,7 @@
               <ul class="footer-links">
                 <li><a href="about-us.html">About Us</a></li>
                 <li><a href="contact-us.html">Contact Us</a></li>
+                <li><a href="mailto:homepaintingtool.com@gmail.com">homepaintingtool.com@gmail.com</a></li>
                 <li><a href="privacy-policy.html">Privacy Policy</a></li>
                 <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
                 <li><a href="disclaimer.html">Disclaimer</a></li>

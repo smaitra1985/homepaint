@@ -31,7 +31,7 @@ This is a zero-build static website. You can deploy directly to **GitHub Pages**
 1. Open repository **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to *Deploy from a branch*.
 3. Select branch `main` and folder `/ (root)`, then click **Save**.
-4. Before going live for SEO, replace `https://homepaint.example` in canonical tags, `sitemap.xml`, and `robots.txt`, and replace `contact@homepaint.example` in `contact-us.html`.
+4. Before going live on a custom domain, connect `homepaintingtool.com` DNS in GitHub Pages Settings and verify `contact-us.html` enquiries (`homepaintingtool.com@gmail.com`).
 
 ## License & Disclaimer
 

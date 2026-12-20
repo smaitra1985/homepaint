@@ -73,8 +73,11 @@
               <label for="cMsg" class="form-label">Message</label>
               <textarea id="cMsg" class="form-control" required placeholder="Tell us how we can help..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Prepare Email Message</button>
-            <p class="help-text mt-2 mb-0">This static website does not store form submissions on a hidden backend. Clicking the button prepares a pre-filled email draft via your device's email app addressed to the site owner (update the recipient email in <code>contact-us.html</code> before publishing).</p>
+            <div class="flex-wrap">
+              <button type="submit" class="btn btn-primary">Send Enquiry via Email</button>
+              <a href="mailto:homepaintingtool.com@gmail.com?subject=%5Bhomepaintingtool.com%5D%20Enquiry" class="btn btn-outline">Email Directly</a>
+            </div>
+            <p class="help-text mt-2 mb-0">All enquiries go directly to <a href="mailto:homepaintingtool.com@gmail.com" style="font-weight:600;">homepaintingtool.com@gmail.com</a>. Because this website runs without a backend database, submitting opens a pre-filled email draft in your email app (or Gmail in your browser).</p>
             <div id="contactFeedback" class="notice forest mt-2 hidden"></div>
           </form>
 
@@ -83,9 +86,16 @@
             <ul style="padding-left:18px;color:var(--text-muted);font-size:0.92rem;">
               <li class="mb-1"><strong>Photo upload trouble?</strong> Check that your file is JPG, JPEG, PNG, or WEBP and under 25 MB.</li>
               <li class="mb-1"><strong>Colour accuracy:</strong> Digital HEX values are always approximate. Visit an authorized dealer fan deck for exact pigment mixes.</li>
-              <li class="mb-1"><strong>Owner setup note:</strong> Replace <code>contact@homepaintingtool.com</code> with your live domain email address after deployment.</li>
+              <li class="mb-1"><strong>Brand &amp; advertising enquiries:</strong> Include your company name, website, and shade or campaign details.</li>
             </ul>
-            <p class="mt-3 mb-0" style="font-size:0.92rem;"><strong>Email:</strong> <span>contact@homepaintingtool.com</span></p>
+            <div style="margin-top:18px;padding:14px;border-radius:12px;background:var(--bg-cream);border:1px solid var(--border);">
+              <span class="help-text" style="display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Direct Enquiry Email</span>
+              <a href="mailto:homepaintingtool.com@gmail.com" style="font-weight:700;font-size:0.95rem;color:var(--forest-dark);word-break:break-all;">homepaintingtool.com@gmail.com</a>
+              <div class="flex-wrap mt-2" style="gap:8px;">
+                <button type="button" class="mini-btn" onclick="HomePaint.copyText('homepaintingtool.com@gmail.com', 'Copied email address')">Copy Email</button>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=homepaintingtool.com@gmail.com&amp;su=%5Bhomepaintingtool.com%5D%20Enquiry" target="_blank" rel="noopener noreferrer" class="mini-btn primary">Open in Gmail</a>
+              </div>
+            </div>
           </aside>
         </div>
       </div>
@@ -95,6 +105,7 @@
   <script src="assets/js/ads-config.js"></script>
   <script src="assets/js/site.js"></script>
   <script>
+    const TARGET_EMAIL = "homepaintingtool.com@gmail.com";
     document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("cName").value.trim();
@@ -110,9 +121,13 @@
       }
       const subject = encodeURIComponent(`[homepaintingtool.com] ${topic}`);
       const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+      const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${subject}&body=${body}`;
       fb.className = "notice forest mt-2";
-      fb.innerHTML = `Your message is ready! <a href="mailto:contact@homepaintingtool.com?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">Open in Email App</a>`;
+      fb.innerHTML = `<div><strong>Your enquiry is ready for ${TARGET_EMAIL}!</strong><div class="flex-wrap mt-1" style="gap:10px;"><a href="${mailtoUrl}" style="text-decoration:underline;font-weight:700;">Open in Email App</a> · <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Compose in Gmail</a></div></div>`;
       fb.classList.remove("hidden");
+      // Automatically open default mail client with pre-filled enquiry
+      window.location.href = mailtoUrl;
     });
   </script>
 </body>
