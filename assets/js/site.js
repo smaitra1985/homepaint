@@ -25,7 +25,7 @@
       <header class="site-header" role="banner">
         <div class="container header-inner">
           <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
-            <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="brand-logo-img" />
+            <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="brand-logo-img" width="380" height="131" decoding="async" fetchpriority="high" />
           </a>
 
           <nav class="main-nav" aria-label="Primary navigation">
@@ -192,7 +192,7 @@
       <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-header">
           <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
-            <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="brand-logo-img" style="height:36px;max-width:190px;" />
+            <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="brand-logo-img" width="380" height="131" loading="lazy" decoding="async" style="height:36px;max-width:190px;" />
           </a>
           <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
@@ -360,7 +360,7 @@
           <div class="footer-grid">
             <div>
               <a href="index.html" class="footer-logo-wrap" aria-label="homepaintingtool.com Home">
-                <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="footer-logo-img" loading="lazy" />
+                <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="footer-logo-img" width="380" height="131" loading="lazy" decoding="async" />
               </a>
               <p class="footer-tagline">Imagine It. Paint It. Make It Home.</p>
               <p style="font-size:0.9rem;max-width:34ch;color:rgba(255,255,255,0.75);">

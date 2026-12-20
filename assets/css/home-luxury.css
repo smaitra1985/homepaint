@@ -49,6 +49,8 @@
 .lux-section {
   padding: 88px 0;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
 }
 
 @media (max-width: 767px) {

@@ -20,9 +20,14 @@
   <meta name="twitter:title" content="Free Wall Paint Visualizer &amp; Ideas | homepaintingtool.com" />
   <meta name="twitter:description" content="Upload your room or house photo to preview wall colours free with no login. 6 brushes, 23 Indian &amp; world paint brands, ideas, and calculators." />
   <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-living-room.jpg" />
+  <link rel="preload" as="image" href="assets/images/hero-living-room.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/logo-homepaintingtool.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/css/home-luxury.css" />
   <script type="application/ld+json">
@@ -84,7 +89,7 @@
     <!-- ==================== BRAND BANNER ==================== -->
     <div class="brand-banner-strip" aria-label="homepaintingtool.com brand banner">
       <div class="container">
-        <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com — Free Wall Paint Visualizer &amp; Colour Planning Platform" class="brand-banner-img" />
+        <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com — Free Wall Paint Visualizer &amp; Colour Planning Platform" class="brand-banner-img" width="720" height="249" fetchpriority="high" decoding="sync" />
       </div>
     </div>
 
@@ -113,16 +118,16 @@
         <div class="lux-stage lux-stagger-5">
           <div class="lux-stage-frame" id="luxHeroSlideshow">
             <div class="lux-hero-slide active" data-title="Warm Cream Living" data-sub="Warm Cream · Forest Green · Terracotta" data-c1="#F2ECE1" data-c2="#2A4B3C" data-c3="#B86144" data-tag="Interior Living" data-sample="living">
-              <img src="assets/images/hero-living-room.jpg" alt="Sunlit minimalist luxury living room with warm cream painted walls, forest green velvet sofa, and terracotta accents" />
+              <img src="assets/images/hero-living-room.jpg" alt="Sunlit minimalist luxury living room with warm cream painted walls, forest green velvet sofa, and terracotta accents" fetchpriority="high" decoding="sync" />
             </div>
             <div class="lux-hero-slide" data-title="Contemporary Indian Elevation" data-sub="Ivory · Stone Grey · Terracotta Band" data-c1="#EFE8DA" data-c2="#7D7B75" data-c3="#B25E44" data-tag="Exterior Facade" data-sample="exterior-modern">
-              <img src="assets/images/hero-exterior-indian.jpg" alt="Modern two-storey Indian house exterior painted in warm cream, stone grey, and muted terracotta" />
+              <img src="assets/images/hero-exterior-indian.jpg" alt="Modern two-storey Indian house exterior painted in warm cream, stone grey, and muted terracotta" loading="lazy" decoding="async" />
             </div>
             <div class="lux-hero-slide" data-title="Deep Pine Feature Lounge" data-sub="Alabaster · Deep Pine · Brass" data-c1="#EDE8DD" data-c2="#1F3B30" data-c3="#B89352" data-tag="Accent Wall" data-sample="luxury-living">
-              <img src="assets/images/int-luxury-living.jpg" alt="Luxury contemporary living room with warm alabaster walls and deep forest green fluted accent wall" />
+              <img src="assets/images/int-luxury-living.jpg" alt="Luxury contemporary living room with warm alabaster walls and deep forest green fluted accent wall" loading="lazy" decoding="async" />
             </div>
             <div class="lux-hero-slide" data-title="Ivory &amp; Olive Garden Villa" data-sub="Crisp Ivory · Olive Stone · Clay Eaves" data-c1="#F2EFE6" data-c2="#5C684F" data-c3="#A86144" data-tag="Garden Villa" data-sample="exterior-villa">
-              <img src="assets/images/ext-villa.jpg" alt="Luxury modern villa exterior with ivory stucco walls, olive stone accent wall, and terracotta roof eaves" />
+              <img src="assets/images/ext-villa.jpg" alt="Luxury modern villa exterior with ivory stucco walls, olive stone accent wall, and terracotta roof eaves" loading="lazy" decoding="async" />
             </div>
             <div class="lux-slide-dots" id="luxSlideDots" role="tablist" aria-label="Featured home slides"></div>
           </div>
@@ -172,9 +177,9 @@
         <div class="lux-studio-grid">
           <div class="scale-in">
             <div class="lux-compare-card" id="luxCompareCard" role="region" aria-label="Interactive before and after wall paint comparison slider">
-              <img src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" loading="lazy" />
+              <img src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" loading="lazy" decoding="async" />
               <div class="lux-compare-after" id="luxCompareAfter">
-                <img src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic paint tint" loading="lazy" />
+                <img src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic paint tint" loading="lazy" decoding="async" />
                 <div class="lux-compare-tint" id="luxCompareTint"></div>
               </div>
               <div class="lux-compare-handle" id="luxCompareHandle"></div>
@@ -432,7 +437,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="assets/js/ads-config.js"></script>
+  <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/data.js"></script>
   <script>
@@ -537,7 +542,7 @@
         return `
           <article class="lux-card fade-up delay-${idx}">
             <div class="lux-card-media">
-              <img src="${item.img}" alt="${HP.escapeHtml(item.alt)}" loading="lazy" />
+              <img src="${item.img}" alt="${HP.escapeHtml(item.alt)}" loading="lazy" decoding="async" />
               <span class="lux-card-tag">${HP.escapeHtml(isExt ? item.category : item.roomType)}</span>
             </div>
             <div class="lux-card-body">
@@ -581,7 +586,7 @@
       document.getElementById("luxGuidesGrid").innerHTML = D.PAINTING_GUIDES.slice(0, 3).map((g, i) => `
         <article class="lux-card fade-up delay-${i}">
           <div class="lux-card-media">
-            <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" />
+            <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" decoding="async" />
             <span class="lux-card-tag">${HP.escapeHtml(g.category)}</span>
           </div>
           <div class="lux-card-body">

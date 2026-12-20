@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    HomePaint — Manual Photo Wall Paint Visualizer Engine (100% Browser Canvas)
    - No AI APIs, no paid services, no server uploads
    - Supports JPG/JPEG/PNG/WEBP upload, drag-drop, rotate, zoom, pinch/pan
@@ -1587,7 +1587,7 @@
       : DATA.STUDIO_SAMPLES.filter((s) => s.group === group);
     targetEl.innerHTML = list.map((s) => `
       <button type="button" class="sample-card" data-sample-id="${s.id}" title="${HP.escapeHtml(s.label)} (${s.group})">
-        <img src="${s.src}" alt="${HP.escapeHtml(s.alt)}" loading="lazy" />
+        <img src="${s.src}" alt="${HP.escapeHtml(s.alt)}" loading="lazy" decoding="async" />
         <span>${HP.escapeHtml(s.label)}</span>
       </button>
     `).join("");

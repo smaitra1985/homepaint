@@ -1610,6 +1610,8 @@ tr:last-child td {
   color: rgba(255, 255, 255, 0.82);
   padding: 58px 0 28px;
   margin-top: 64px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 360px;
 }
 
 .footer-grid {
