@@ -1,4 +1,4 @@
-# HomePaint
+﻿# homepaintingtool.com
 
 *Imagine It. Paint It. Make It Home.*
 

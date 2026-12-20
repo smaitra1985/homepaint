@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    HomePaint — Shared Site Shell, Navigation, Helpers & AdSense Loader
    ============================================================================ */
 
@@ -24,12 +24,8 @@
       <a class="skip-link" href="#main-content">Skip to main content</a>
       <header class="site-header" role="banner">
         <div class="container header-inner">
-          <a href="index.html" class="brand" aria-label="HomePaint Home">
-            <span class="brand-mark">${BRAND_SVG}</span>
-            <span class="brand-text">
-              <span>HomePaint</span>
-              <span class="brand-tagline">Imagine It. Paint It. Make It Home.</span>
-            </span>
+          <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
+            <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="brand-logo-img" />
           </a>
 
           <nav class="main-nav" aria-label="Primary navigation">
@@ -83,10 +79,9 @@
       <div class="mobile-drawer-backdrop" id="mobileBackdrop"></div>
       <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-header">
-          <span class="brand" style="font-size:1.2rem;">
-            <span class="brand-mark" style="width:32px;height:32px;border-radius:10px;">${BRAND_SVG}</span>
-            <span>HomePaint</span>
-          </span>
+          <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
+            <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="brand-logo-img" style="height:36px;max-width:190px;" />
+          </a>
           <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
         <div class="mobile-drawer-body">
@@ -171,9 +166,8 @@
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="index.html" class="footer-brand">
-                <span class="brand-mark" style="background:#2E5F49;">${BRAND_SVG}</span>
-                <span>HomePaint</span>
+              <a href="index.html" class="footer-logo-wrap" aria-label="homepaintingtool.com Home">
+                <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com logo" class="footer-logo-img" loading="lazy" />
               </a>
               <p class="footer-tagline">Imagine It. Paint It. Make It Home.</p>
               <p style="font-size:0.9rem;max-width:34ch;color:rgba(255,255,255,0.75);">
@@ -217,7 +211,7 @@
           </div>
 
           <div class="footer-bottom">
-            <span>&copy; ${year} HomePaint. All rights reserved. Free core tools — processed locally in your browser.</span>
+            <span>&copy; ${year} homepaintingtool.com. All rights reserved. Free core tools — processed locally in your browser.</span>
             <span>Digital HEX swatches are approximate; test physical paint samples before painting. Not affiliated with any paint brand.</span>
           </div>
         </div>
@@ -366,7 +360,7 @@
 
   // AdSense initialization — strictly dormant until owner sets enabled: true and valid publisherId
   function initAdSense() {
-    const cfg = window.HOMEPAINT_ADS_CONFIG;
+    const cfg = window.HomePaint_ADS_CONFIG;
     if (!cfg || !cfg.enabled || !/^ca-pub-\d{10,20}$/.test(cfg.publisherId || "")) {
       return;
     }

@@ -1675,7 +1675,7 @@
     if (addWatermark) {
       const fontSize = Math.max(13, Math.round(w * 0.017));
       ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-      const text = "HomePaint · Imagine It. Paint It. Make It Home.";
+      const text = "homepaintingtool.com · Imagine It. Paint It. Make It Home.";
       const tw = ctx.measureText(text).width;
       const padX = Math.round(fontSize * 0.85);
       const padY = Math.round(fontSize * 0.55);
@@ -1690,7 +1690,7 @@
     }
 
     const quality = compact ? 0.76 : 0.94;
-    const fname = compact ? `HomePaint-${rawName}-Small.jpg` : `HomePaint-${rawName}.jpg`;
+    const fname = compact ? `homepaintingtool-${rawName}-Small.jpg` : `homepaintingtool-${rawName}.jpg`;
 
     if (out.toBlob) {
       out.toBlob((blob) => {
@@ -1739,8 +1739,8 @@
     ctx.fillStyle = "#1E4434";
     ctx.fillRect(0, 0, w, 150);
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = '700 42px Georgia, serif';
-    ctx.fillText("HomePaint Colour Sheet", 56, 70);
+    ctx.font = '700 40px Georgia, serif';
+    ctx.fillText("homepaintingtool.com Colour Sheet", 56, 70);
     ctx.fillStyle = "#E6B49F";
     ctx.font = '600 20px -apple-system, sans-serif';
     ctx.fillText("Imagine It. Paint It. Make It Home.", 56, 108);
@@ -1802,7 +1802,7 @@
     ctx.font = '500 15px -apple-system, sans-serif';
     ctx.fillText("Note: Digital HEX values are approximate. Always verify with a physical paint shade card & test patch in real room lighting.", 56, h - 42);
 
-    const fname = `HomePaint-Colour-Sheet-${rawName.replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "Design"}.jpg`;
+    const fname = `homepaintingtool-Colour-Sheet-${rawName.replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "Design"}.jpg`;
     c.toBlob((blob) => {
       if (blob) {
         triggerBlobDownload(blob, fname);
