@@ -47,21 +47,26 @@
     <section class="section-tight">
       <div class="container">
         <div class="calc-layout">
-          <form id="contactForm" class="panel" novalidate>
-            <h2 style="font-size:1.35rem;">Draft a Message</h2>
+          <form id="contactForm" class="panel" action="https://formsubmit.co/homepaintingtool.com@gmail.com" method="POST" novalidate>
+            <h2 style="font-size:1.35rem;">Send Us a Message</h2>
+            <!-- FormSubmit settings (honeypot spam protection + clean email formatting) -->
+            <input type="text" name="_honey" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_subject" id="hiddenSubject" value="[homepaintingtool.com] New Enquiry" />
             <div class="form-row cols-2">
               <div class="form-group">
                 <label for="cName" class="form-label">Your Name</label>
-                <input id="cName" type="text" class="form-control" required placeholder="e.g., Priya Sharma" />
+                <input id="cName" name="name" type="text" class="form-control" required placeholder="e.g., Priya Sharma" />
               </div>
               <div class="form-group">
                 <label for="cEmail" class="form-label">Email Address</label>
-                <input id="cEmail" type="email" class="form-control" required placeholder="you@example.com" />
+                <input id="cEmail" name="email" type="email" class="form-control" required placeholder="you@example.com" />
               </div>
             </div>
             <div class="form-group">
               <label for="cTopic" class="form-label">Topic</label>
-              <select id="cTopic" class="form-control">
+              <select id="cTopic" name="topic" class="form-control">
                 <option>Photo Painting Studio Feedback</option>
                 <option>Verified Paint Shade Correction</option>
                 <option>Calculator Question</option>
@@ -71,14 +76,11 @@
             </div>
             <div class="form-group">
               <label for="cMsg" class="form-label">Message</label>
-              <textarea id="cMsg" class="form-control" required placeholder="Tell us how we can help..."></textarea>
+              <textarea id="cMsg" name="message" class="form-control" required placeholder="Tell us how we can help..."></textarea>
             </div>
-            <div class="flex-wrap">
-              <button type="submit" class="btn btn-primary">Send Enquiry via Email</button>
-              <a href="mailto:homepaintingtool.com@gmail.com?subject=%5Bhomepaintingtool.com%5D%20Enquiry" class="btn btn-outline">Email Directly</a>
-            </div>
-            <p class="help-text mt-2 mb-0">All enquiries go directly to <a href="mailto:homepaintingtool.com@gmail.com" style="font-weight:600;">homepaintingtool.com@gmail.com</a>. Because this website runs without a backend database, submitting opens a pre-filled email draft in your email app (or Gmail in your browser).</p>
-            <div id="contactFeedback" class="notice forest mt-2 hidden"></div>
+            <button type="submit" id="btnSendMsg" class="btn btn-primary">Send Message</button>
+            <p class="help-text mt-2 mb-0">Messages are sent straight to our team email — no email app or Outlook needed.</p>
+            <div id="contactFeedback" class="notice forest mt-2 hidden" role="status" aria-live="polite"></div>
           </form>
 
           <aside class="panel">
@@ -90,10 +92,9 @@
             </ul>
             <div style="margin-top:18px;padding:14px;border-radius:12px;background:var(--bg-cream);border:1px solid var(--border);">
               <span class="help-text" style="display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Direct Enquiry Email</span>
-              <a href="mailto:homepaintingtool.com@gmail.com" style="font-weight:700;font-size:0.95rem;color:var(--forest-dark);word-break:break-all;">homepaintingtool.com@gmail.com</a>
+              <span style="font-weight:700;font-size:0.95rem;color:var(--forest-dark);word-break:break-all;">homepaintingtool.com@gmail.com</span>
               <div class="flex-wrap mt-2" style="gap:8px;">
                 <button type="button" class="mini-btn" onclick="HomePaint.copyText('homepaintingtool.com@gmail.com', 'Copied email address')">Copy Email</button>
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=homepaintingtool.com@gmail.com&amp;su=%5Bhomepaintingtool.com%5D%20Enquiry" target="_blank" rel="noopener noreferrer" class="mini-btn primary">Open in Gmail</a>
               </div>
             </div>
           </aside>
@@ -105,29 +106,65 @@
   <script src="assets/js/ads-config.js"></script>
   <script src="assets/js/site.js"></script>
   <script>
-    const TARGET_EMAIL = "homepaintingtool.com@gmail.com";
-    document.getElementById("contactForm").addEventListener("submit", function (e) {
+    const ENDPOINT = "https://formsubmit.co/ajax/homepaintingtool.com@gmail.com";
+    const form = document.getElementById("contactForm");
+    const btn = document.getElementById("btnSendMsg");
+    const fb = document.getElementById("contactFeedback");
+
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       const name = document.getElementById("cName").value.trim();
       const email = document.getElementById("cEmail").value.trim();
       const topic = document.getElementById("cTopic").value;
       const msg = document.getElementById("cMsg").value.trim();
-      const fb = document.getElementById("contactFeedback");
-      if (!name || !email || !email.includes("@") || !msg) {
+      const honey = form.querySelector('input[name="_honey"]').value;
+
+      if (honey) return; // ignore bot submissions
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
         fb.className = "notice terracotta mt-2";
         fb.textContent = "Please fill in your name, a valid email address, and your message.";
         fb.classList.remove("hidden");
         return;
       }
-      const subject = encodeURIComponent(`[homepaintingtool.com] ${topic}`);
-      const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
-      const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${subject}&body=${body}`;
-      fb.className = "notice forest mt-2";
-      fb.innerHTML = `<div><strong>Your enquiry is ready for ${TARGET_EMAIL}!</strong><div class="flex-wrap mt-1" style="gap:10px;"><a href="${mailtoUrl}" style="text-decoration:underline;font-weight:700;">Open in Email App</a> · <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Compose in Gmail</a></div></div>`;
-      fb.classList.remove("hidden");
-      // Automatically open default mail client with pre-filled enquiry
-      window.location.href = mailtoUrl;
+
+      document.getElementById("hiddenSubject").value = `[homepaintingtool.com] ${topic}`;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      fb.classList.add("hidden");
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            topic: topic,
+            message: msg,
+            _replyto: email,
+            _subject: `[homepaintingtool.com] ${topic}`,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && String(data.success).toLowerCase() !== "false") {
+          fb.className = "notice forest mt-2";
+          fb.innerHTML = "<strong>✓ Message sent!</strong> Thank you — your enquiry has been sent directly to our team and we will reply to <strong>" + window.HomePaint.escapeHtml(email) + "</strong>.";
+          fb.classList.remove("hidden");
+          form.reset();
+        } else {
+          throw new Error(data.message || "Submission could not be completed.");
+        }
+      } catch (err) {
+        fb.className = "notice terracotta mt-2";
+        fb.innerHTML = "Could not send automatically right now (" + window.HomePaint.escapeHtml(err.message || "network error") + "). Please try again in a moment or write to <strong>homepaintingtool.com@gmail.com</strong>.";
+        fb.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+      }
     });
   </script>
 </body>
