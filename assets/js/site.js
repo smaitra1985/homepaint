@@ -47,7 +47,7 @@
                 </div>
                 <div class="nav-mega-col">
                   <div class="nav-mega-heading">Studio Capabilities</div>
-                  <a href="photo-painting-studio.html?sample=dining-room" role="menuitem">13 Ready-Made Photos<span>10 interiors &amp; 3 exteriors built in</span></a>
+                  <a href="photo-painting-studio.html?sample=indian-flat-hall" role="menuitem">21 Ready-Made Photos<span>14 interiors &amp; 7 Indian/modern exteriors</span></a>
                   <a href="photo-painting-studio.html#wallTabsBar" role="menuitem">Multi-Wall Colouring<span>Paint each wall a different colour</span></a>
                   <a href="photo-painting-studio.html" role="menuitem">Polygon, Rect &amp; Eraser<span>Keep doors &amp; windows untouched</span></a>
                   <a href="photo-painting-studio.html" role="menuitem">Before/After &amp; JPG Export<span>Download full-res JPG + Colour Sheet</span></a>
@@ -97,7 +97,7 @@
                   <a href="exterior-painting-ideas.html?cat=Villas" role="menuitem">Villas, Bungalows &amp; Duplexes</a>
                   <a href="exterior-painting-ideas.html?cat=Boundary+Walls" role="menuitem">Boundary Walls, Balconies &amp; Gates</a>
                   <div class="nav-mega-heading" style="margin-top:8px;">Predefined Designs</div>
-                  <a href="ready-made-projects.html" role="menuitem">10 Ready-Made Projects<span>Complete whole-home colour sets</span></a>
+                  <a href="ready-made-projects.html" role="menuitem">14 Ready-Made Projects<span>Flats, duplexes, bungalows &amp; whole homes</span></a>
                 </div>
               </div>
             </div>
@@ -240,7 +240,7 @@
               <a href="exterior-painting-ideas.html?cat=Small+House+Front+Elevations">Small House Fronts</a>
               <a href="exterior-painting-ideas.html?cat=Villas">Villas &amp; Bungalows</a>
               <div class="mobile-acc-sublabel">Predefined Designs</div>
-              <a href="ready-made-projects.html">10 Ready-Made Whole-Home Sets</a>
+              <a href="ready-made-projects.html">14 Ready-Made Whole-Home Sets</a>
             </div>
           </div>
 

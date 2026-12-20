@@ -91,7 +91,35 @@ window.HP_DATA = (function () {
       src: "assets/images/int-home-office.jpg",
       alt: "Calm modern home office with matte slate-green walls, oak desk, and cream bookshelves"
     },
-    // ---- Exterior Ready-Made Photos (3) ----
+    {
+      id: "indian-flat-hall",
+      label: "Indian 2BHK Flat Hall",
+      group: "Interior",
+      src: "assets/images/ind-middleclass-hall.jpg",
+      alt: "Typical Indian middle-class 2BHK flat living room with cream and sage-blue walls, teak sofa, TV unit, and ceiling fan"
+    },
+    {
+      id: "indian-bedroom",
+      label: "Indian Middle-Class Bedroom",
+      group: "Interior",
+      src: "assets/images/ind-middleclass-bedroom.jpg",
+      alt: "Everyday Indian middle-class bedroom with pale ivory and muted terracotta walls, wood bed, wardrobe loft, and grilled window"
+    },
+    {
+      id: "indian-kitchen",
+      label: "Indian Modular Kitchen",
+      group: "Interior",
+      src: "assets/images/ind-modular-kitchen.jpg",
+      alt: "Practical Indian middle-class modular kitchen with matte off-white walls, sage green cabinets, black granite counter, and chimney"
+    },
+    {
+      id: "indian-balcony",
+      label: "Indian Flat Balcony",
+      group: "Interior",
+      src: "assets/images/ind-flat-balcony.jpg",
+      alt: "Cozy Indian apartment balcony with warm cream and terracotta accent walls, metal railing, cane chairs, and tulsi pots"
+    },
+    // ---- Exterior Ready-Made Photos (7) ----
     {
       id: "exterior-modern",
       label: "2-Floor Modern Exterior",
@@ -100,11 +128,39 @@ window.HP_DATA = (function () {
       alt: "Contemporary two-storey Indian house front elevation with smooth plastered walls"
     },
     {
+      id: "exterior-duplex",
+      label: "Middle-Class Duplex House",
+      group: "Exterior",
+      src: "assets/images/ind-ext-middleclass-duplex.jpg",
+      alt: "Typical Indian middle-class two-storey duplex house exterior with cream, stone grey, and terracotta paint, car porch, and gate"
+    },
+    {
+      id: "exterior-bungalow",
+      label: "Classic Indian Bungalow",
+      group: "Exterior",
+      src: "assets/images/ind-ext-bungalow.jpg",
+      alt: "Classic Indian independent bungalow (kothi) with sandstone cream walls, olive shutters, terracotta tiled roof porch, and pillars"
+    },
+    {
       id: "exterior-small",
       label: "Single-Floor House Front",
       group: "Exterior",
       src: "assets/images/ext-single-floor.jpg",
       alt: "Single-floor small Indian house front elevation with veranda and smooth painted facade"
+    },
+    {
+      id: "exterior-town",
+      label: "Small-Town Indian House",
+      group: "Exterior",
+      src: "assets/images/ind-ext-single-town.jpg",
+      alt: "Typical Indian small-town single-floor house painted in buttercream and brick terracotta with veranda sit-out and window grills"
+    },
+    {
+      id: "exterior-apartment",
+      label: "Apartment Flat Building",
+      group: "Exterior",
+      src: "assets/images/ind-ext-apartment-flat.jpg",
+      alt: "Modern Indian 5-floor mid-rise apartment flat building painted in pebble beige, taupe, and terracotta balcony bands"
     },
     {
       id: "exterior-villa",
@@ -203,44 +259,44 @@ window.HP_DATA = (function () {
     },
     {
       id: "int-guest-bedroom",
-      title: "Welcoming Greige Guest Suite",
+      title: "Welcoming Indian Middle-Class Bedroom",
       roomType: "Guest Bedrooms",
-      img: "assets/images/sample-bedroom.jpg",
-      alt: "Calm guest bedroom styled in soft warm greige neutral walls and crisp bedding",
-      main: { name: "Warm Greige", hex: "#D5CFC4" },
-      secondary: { name: "Antique White", hex: "#EFEBE2" },
-      accent: { name: "Dusty Blue", hex: "#6B8294" },
-      finish: "Eggshell",
-      matching: ["Hotel-Style Crisp Linen", "Woven Jute Rug"],
-      sample: "bedroom",
-      desc: "Universally flattering neutral tones create a quiet, boutique-hotel welcome for overnight guests."
+      img: "assets/images/ind-middleclass-bedroom.jpg",
+      alt: "Everyday Indian middle-class bedroom with pale ivory and muted terracotta walls, wood bed, and built-in wardrobe",
+      main: { name: "Pale Ivory", hex: "#EFEBE2" },
+      secondary: { name: "Warm Terracotta", hex: "#B66A52" },
+      accent: { name: "Light Wood", hex: "#9E7654" },
+      finish: "Washable Matte",
+      matching: ["Cotton Bedsheet", "Laminate Wardrobe"],
+      sample: "indian-bedroom",
+      desc: "Warm ivory walls paired with a gentle clay accent behind the wooden bed suit everyday Indian bedrooms beautifully."
     },
     {
       id: "int-modern-kitchen",
       title: "Crisp White & Slate Kitchen",
       roomType: "Modern Kitchens",
-      img: "assets/images/sample-living-room.jpg",
-      alt: "Modern bright wall palette inspiration pairing clean off-white walls with cool slate accents",
+      img: "assets/images/ind-modular-kitchen.jpg",
+      alt: "Indian modular kitchen with matte off-white walls, sage cabinets, black granite counter, and steel chimney",
       main: { name: "Chalk White", hex: "#F3F2EC" },
       secondary: { name: "Slate Grey", hex: "#606B6E" },
       accent: { name: "Warm Terracotta", hex: "#B86B4E" },
       finish: "Scrubbable Satin / Semi-Gloss",
-      matching: ["Matte Black Hardware", "White Quartz"],
-      sample: "living",
+      matching: ["Matte Black Hardware", "Black Granite"],
+      sample: "indian-kitchen",
       desc: "Moisture- and grease-resistant satin paint keeps upper kitchen walls bright and effortless to clean."
     },
     {
       id: "int-modular-kitchen",
       title: "Sage & Cream Modular Kitchen",
       roomType: "Modular Kitchens",
-      img: "assets/images/int-small-living.jpg",
-      alt: "Soft sage green and warm cream palette ideal for modular kitchen walls and cabinets",
+      img: "assets/images/ind-modular-kitchen.jpg",
+      alt: "Indian middle-class modular kitchen pairing matte off-white walls with sage green and wood laminate cabinets",
       main: { name: "Cream Pie", hex: "#F6F3E8" },
       secondary: { name: "Sage Cabinet", hex: "#8FA08E" },
       accent: { name: "Walnut Brown", hex: "#6B4E3D" },
       finish: "Satin Enamel (Cabinets) + Semi-Gloss (Walls)",
-      matching: ["Brushed Brass Pulls", "Beige Backsplash"],
-      sample: "living",
+      matching: ["Brushed Steel Chimney", "Neutral Backsplash"],
+      sample: "indian-kitchen",
       desc: "Coordinate cabinet fronts with light neutral upper walls for a cohesive modular kitchen look."
     },
     {
@@ -357,17 +413,17 @@ window.HP_DATA = (function () {
     },
     {
       id: "int-rental",
-      title: "Easy-Repaint Renter Neutral",
+      title: "Classic Indian 2BHK Flat Hall",
       roomType: "Rental Homes",
-      img: "assets/images/sample-bedroom.jpg",
-      alt: "Neutral soft off-white walls ideal for landlord-friendly rental apartment refreshes",
-      main: { name: "Cotton White", hex: "#F3F0E6" },
-      secondary: { name: "Warm Pebble", hex: "#D1CBC1" },
-      accent: { name: "Sage Textile", hex: "#7E9482" },
+      img: "assets/images/ind-middleclass-hall.jpg",
+      alt: "Typical Indian 2BHK middle-class flat hall with warm cream and sage-blue painted walls, teak sofa, and ceiling fan",
+      main: { name: "Warm Cream", hex: "#F3F0E6" },
+      secondary: { name: "Muted Sage Blue", hex: "#8FA8AD" },
+      accent: { name: "Teak Wood", hex: "#8D5E3C" },
       finish: "Budget Washable Matte",
-      matching: ["Removable Wall Art", "Warm LED Lamps"],
-      sample: "bedroom",
-      desc: "Landlord-approved warm off-whites look fresh with any furniture and repaint easily when moving."
+      matching: ["Vitrified Beige Tiles", "Sheer Curtains"],
+      sample: "indian-flat-hall",
+      desc: "Bright, timeless cream and soft sage-blue tones made for everyday Indian 2BHK/3BHK flats and rental apartments."
     }
   ];
 
@@ -414,16 +470,16 @@ window.HP_DATA = (function () {
     },
     {
       id: "ext-double-floor",
-      title: "Dual-Tone Architectural Box",
+      title: "Middle-Class 2-Floor Duplex Facade",
       category: "Double-Floor Houses",
-      img: "assets/images/hero-exterior-indian.jpg",
-      alt: "Two-storey contemporary home facade combining light plaster, warm grey volumes, and wooden louvers",
-      main: { name: "Alabaster Exterior", hex: "#EEEAE0" },
-      secondary: { name: "Warm Pewter", hex: "#8B887E" },
-      accent: { name: "Timber Louver", hex: "#94613B" },
-      finish: "Silicone-Enhanced Exterior Emulsion",
-      sample: "exterior-modern",
-      desc: "Separates cantilevered upper floor projections with mid-grey blocks for crisp modern depth."
+      img: "assets/images/ind-ext-middleclass-duplex.jpg",
+      alt: "Typical Indian middle-class two-storey duplex house exterior in cream, stone grey, and terracotta with car porch and gate",
+      main: { name: "Warm Cream", hex: "#EEE8DC" },
+      secondary: { name: "Stone Grey", hex: "#84827C" },
+      accent: { name: "Terracotta Band", hex: "#B06046" },
+      finish: "Weatherproof Exterior Matte",
+      sample: "exterior-duplex",
+      desc: "Practical, dust-forgiving two-storey Indian duplex colour combination with covered car porch and matching boundary wall."
     },
     {
       id: "ext-three-floor",
@@ -453,16 +509,16 @@ window.HP_DATA = (function () {
     },
     {
       id: "ext-bungalow",
-      title: "Classic Sandstone Bungalow",
+      title: "Classic Indian Bungalow (Kothi)",
       category: "Bungalows",
-      img: "assets/images/ext-villa.jpg",
-      alt: "Spacious bungalow exterior styled in warm ivory stucco, olive stone, and earthy roof trim",
+      img: "assets/images/ind-ext-bungalow.jpg",
+      alt: "Classic Indian independent bungalow (kothi) with sandstone cream walls, olive shutters, and terracotta tiled roof porch",
       main: { name: "Sandstone Cream", hex: "#EDE3D0" },
-      secondary: { name: "Moss Green", hex: "#54634C" },
-      accent: { name: "Burnt Sienna", hex: "#9C543A" },
+      secondary: { name: "Olive Shutters", hex: "#54634C" },
+      accent: { name: "Terracotta Trim", hex: "#9C543A" },
       finish: "UV-Protected Exterior Satin",
-      sample: "exterior-small",
-      desc: "Understated heritage richness suited to wide plots, wrap-around sit-outs, and mature trees."
+      sample: "exterior-bungalow",
+      desc: "Graceful heritage warmth suited to independent Indian bungalows, sloped tiled verandas, and front lawns."
     },
     {
       id: "ext-traditional",
@@ -492,42 +548,42 @@ window.HP_DATA = (function () {
     },
     {
       id: "ext-village",
-      title: "Sun-Smart Pastel Ochre & Cream",
+      title: "Small-Town Single-Floor Indian House",
       category: "Village Houses",
-      img: "assets/images/ext-single-floor.jpg",
-      alt: "Sunny rural house front elevation painted in cool dust-hiding cream and soft terracotta",
+      img: "assets/images/ind-ext-single-town.jpg",
+      alt: "Typical Indian small-town single-floor house painted in buttercream and brick terracotta with veranda sit-out",
       main: { name: "Warm Buttercream", hex: "#F2E6C8" },
-      secondary: { name: "Clay Ochre", hex: "#C28450" },
-      accent: { name: "Forest Window", hex: "#2A4B3C" },
+      secondary: { name: "Brick Terracotta", hex: "#A85940" },
+      accent: { name: "Dark Grill", hex: "#383D3B" },
       finish: "Heat-Reflective Exterior Emulsion",
-      sample: "exterior-small",
-      desc: "Practical, cheerful colour palette that handles intense sun, monsoon splashes, and courtyard dust."
+      sample: "exterior-town",
+      desc: "Practical, cheerful colour palette made for Indian small-town houses handling intense sun, monsoon splashes, and dust."
     },
     {
       id: "ext-duplex",
-      title: "Forest & Ivory Duplex Pair",
+      title: "Family Duplex & Porch Contrast",
       category: "Duplexes",
-      img: "assets/images/ext-villa.jpg",
-      alt: "Modern duplex exterior pairing crisp ivory stucco with deep green architectural feature wall",
+      img: "assets/images/ind-ext-middleclass-duplex.jpg",
+      alt: "Indian family duplex exterior combining warm cream walls, stone grey porch columns, and terracotta trim",
       main: { name: "Warm Ivory", hex: "#F0EBE0" },
-      secondary: { name: "Forest Slate", hex: "#384E43" },
-      accent: { name: "Warm Bronze", hex: "#8B6947" },
+      secondary: { name: "Slate Grey", hex: "#5A5E5B" },
+      accent: { name: "Warm Terracotta", hex: "#B06046" },
       finish: "Weatherproof Exterior Matte",
-      sample: "exterior-modern",
-      desc: "Cohesive mirror-image styling that gives duplex elevations unity and crisp architectural definition."
+      sample: "exterior-duplex",
+      desc: "Cohesive duplex facade styling with balanced contrast across balcony parapets and entrance pillars."
     },
     {
       id: "ext-apartments",
-      title: "Low-Maintenance Pebble Facade",
+      title: "Mid-Rise Indian Flat Building",
       category: "Apartments",
-      img: "assets/images/hero-exterior-indian.jpg",
-      alt: "Balanced beige and warm grey apartment building exterior palette engineered to mask dust",
+      img: "assets/images/ind-ext-apartment-flat.jpg",
+      alt: "Modern Indian 5-floor mid-rise residential apartment flat building in pebble beige, taupe, and terracotta",
       main: { name: "Pebble Beige", hex: "#DCD4C5" },
       secondary: { name: "Taupe Band", hex: "#8D8478" },
-      accent: { name: "Espresso Trim", hex: "#4B4039" },
+      accent: { name: "Terracotta Strip", hex: "#B06348" },
       finish: "High-Build Anti-Carbonation Exterior",
-      sample: "exterior-modern",
-      desc: "Dust-forgiving mid-tone neutrals extend repaint cycles across multi-unit residential facades."
+      sample: "exterior-apartment",
+      desc: "Low-maintenance society-friendly neutrals engineered to mask urban dust and extend repaint cycles."
     },
     {
       id: "ext-boundary-walls",
@@ -544,16 +600,16 @@ window.HP_DATA = (function () {
     },
     {
       id: "ext-balconies",
-      title: "Calm Terrace & Balcony Palette",
+      title: "Cozy Indian Flat Balcony Sit-Out",
       category: "Balconies and Terraces",
-      img: "assets/images/ext-villa.jpg",
-      alt: "Sunlit balcony and terrace wall colour scheme with soft white walls and botanical green accents",
-      main: { name: "Soft White", hex: "#F2EFE9" },
-      secondary: { name: "Sage Rail Wall", hex: "#768978" },
-      accent: { name: "Terracotta Pots", hex: "#B86144" },
+      img: "assets/images/ind-flat-balcony.jpg",
+      alt: "Indian apartment flat balcony with cream and terracotta walls, metal railing, cane chairs, and tulsi pots",
+      main: { name: "Warm Cream", hex: "#F2EFE9" },
+      secondary: { name: "Muted Terracotta", hex: "#B86144" },
+      accent: { name: "Charcoal Railing", hex: "#3B3F3D" },
       finish: "UV-Resistant Exterior Matte",
-      sample: "exterior-modern",
-      desc: "Brightens shaded balcony ceilings and frames potted greenery effortlessly."
+      sample: "indian-balcony",
+      desc: "Turns compact apartment balconies into warm afternoon tea corners beside tulsi and bougainvillea pots."
     },
     {
       id: "ext-gates",
@@ -721,6 +777,66 @@ window.HP_DATA = (function () {
         { room: "Plinth Base", color: "Stone Grey", hex: "#7D7B75", finish: "Anti-Damp Matte" }
       ],
       main: "#F3ECDF", secondary: "#BC6D50", accent: "#3A3F3D", sample: "exterior-small"
+    },
+    {
+      id: "proj-indian-2bhk",
+      title: "Typical Indian Middle-Class 2BHK Flat",
+      style: "Practical Indian Flat",
+      img: "assets/images/ind-middleclass-hall.jpg",
+      alt: "Typical Indian middle-class 2BHK flat hall in warm cream and sage-blue with teak sofa and vitrified floor",
+      summary: "Budget-friendly washable shades built around real Indian 2BHK/3BHK flat lighting, teak furniture, ceiling fans, and laminate wardrobes.",
+      rooms: [
+        { room: "Hall / Living Room", color: "Warm Cream", hex: "#F3F0E6", finish: "Washable Matte" },
+        { room: "Hall Accent Wall", color: "Muted Sage Blue", hex: "#8FA8AD", finish: "Eggshell" },
+        { room: "Bedroom Wall", color: "Warm Terracotta", hex: "#B66A52", finish: "Washable Matte" },
+        { room: "Balcony Wall", color: "Cream Exterior", hex: "#F2EFE9", finish: "Weatherproof Matte" }
+      ],
+      main: "#F3F0E6", secondary: "#8FA8AD", accent: "#B66A52", sample: "indian-flat-hall"
+    },
+    {
+      id: "proj-indian-duplex",
+      title: "Middle-Class 2-Floor Duplex Exterior",
+      style: "Independent Indian House",
+      img: "assets/images/ind-ext-middleclass-duplex.jpg",
+      alt: "Indian middle-class two-storey duplex house painted in cream, stone grey, and terracotta with covered car porch",
+      summary: "Sun-reflective, dust-hiding facade scheme for typical two-storey independent homes with porch, balcony rail, and compound wall.",
+      rooms: [
+        { room: "Main Facade", color: "Warm Cream", hex: "#EEE8DC", finish: "Exterior Matte" },
+        { room: "Balcony / Upper Band", color: "Stone Grey", hex: "#84827C", finish: "Weatherproof" },
+        { room: "Highlight Strip", color: "Terracotta", hex: "#B06046", finish: "Anti-Algal Matte" },
+        { room: "Compound Gate", color: "Charcoal Steel", hex: "#303433", finish: "Metal Enamel" }
+      ],
+      main: "#EEE8DC", secondary: "#84827C", accent: "#B06046", sample: "exterior-duplex"
+    },
+    {
+      id: "proj-indian-bungalow",
+      title: "Classic Indian Bungalow (Kothi)",
+      style: "Heritage Independent Bungalow",
+      img: "assets/images/ind-ext-bungalow.jpg",
+      alt: "Classic Indian independent bungalow (kothi) with sandstone cream walls, olive shutters, and terracotta tiled veranda roof",
+      summary: "Timeless sandstone cream paired with olive-green window shutters and earthy clay trims that age gracefully through Indian summers and monsoons.",
+      rooms: [
+        { room: "Exterior Stucco", color: "Sandstone Cream", hex: "#EDE3D0", finish: "Elastomeric Matte" },
+        { room: "Window Shutters", color: "Olive Green", hex: "#54634C", finish: "Satin Enamel" },
+        { room: "Pillar & Roof Trim", color: "Terracotta Clay", hex: "#9C543A", finish: "Exterior Matte" },
+        { room: "Veranda Ceiling", color: "Soft Ivory", hex: "#F4EFE4", finish: "Breathable Matte" }
+      ],
+      main: "#EDE3D0", secondary: "#54634C", accent: "#9C543A", sample: "exterior-bungalow"
+    },
+    {
+      id: "proj-indian-kitchen-balcony",
+      title: "Indian Modular Kitchen & Balcony Refresh",
+      style: "Apartment Upgrade",
+      img: "assets/images/ind-modular-kitchen.jpg",
+      alt: "Practical Indian modular kitchen painted matte off-white with sage green cabinets and black granite countertop",
+      summary: "High-washability kitchen walls matched to sage laminate cabinets, flowing out to a warm terracotta-and-cream apartment balcony.",
+      rooms: [
+        { room: "Kitchen Upper Walls", color: "Off-White Satin", hex: "#F6F3E8", finish: "Semi-Gloss Washable" },
+        { room: "Cabinet Accent", color: "Soft Sage", hex: "#8FA08E", finish: "Satin Enamel" },
+        { room: "Balcony Feature", color: "Muted Terracotta", hex: "#B86144", finish: "UV Exterior Matte" },
+        { room: "Balcony Ceiling", color: "Warm Cream", hex: "#F2EFE9", finish: "Exterior Matte" }
+      ],
+      main: "#F6F3E8", secondary: "#8FA08E", accent: "#B86144", sample: "indian-kitchen"
     }
   ];
 
