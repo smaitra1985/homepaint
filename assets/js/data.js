@@ -1035,7 +1035,7 @@ window.HP_DATA = (function () {
 
   // Ready-made quick palettes for Studio & Homepage
   const READY_PALETTES = [
-    { name: "HomePaint Signature", main: "#F2ECE1", secondary: "#2A4B3C", accent: "#B86144" },
+    { name: "homepaintingtool.com Signature", main: "#F2ECE1", secondary: "#2A4B3C", accent: "#B86144" },
     { name: "Soft Sage Retreat", main: "#F3EEDD", secondary: "#6F8374", accent: "#C28B72" },
     { name: "Indian Heritage", main: "#EFE8DA", secondary: "#AE644D", accent: "#4B3B31" },
     { name: "Airy Greige", main: "#EDEAE0", secondary: "#D1CBC1", accent: "#2F3D4C" },
@@ -1255,7 +1255,7 @@ window.HP_DATA = (function () {
           <li><strong>Measure &amp; Budget:</strong> Estimate exact paint, primer, putty, and labour using our <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</li>
           <li><strong>Prep Surfaces:</strong> Repair dampness, sand, clean, fill cracks, mask trims, and prime.</li>
           <li><strong>Paint Top-Down:</strong> Start with ceilings, then upper walls, then woodwork/doors, and baseboards last.</li>
-          <li><strong>Record Your Codes:</strong> Download your HomePaint Colour Information Sheet and store shade codes for future touch-ups.</li>
+          <li><strong>Record Your Codes:</strong> Download your homepaintingtool.com Colour Information Sheet and store shade codes for future touch-ups.</li>
         </ol>
       `
     }
@@ -1264,19 +1264,19 @@ window.HP_DATA = (function () {
   // Visible Honest FAQs (used on Homepage & Studio for eligible FAQ schema)
   const HOMEPAGE_FAQS = [
     {
-      q: "Is HomePaint really free with no login required?",
+      q: "Is homepaintingtool.com really free with no login required?",
       a: "Yes. Every core tool — uploading your own photo, manual wall painting, comparing before and after, downloading actual JPG images, generating colour palettes, exploring brand shade codes, and using all three calculators — is 100% free with no account or app download required."
     },
     {
-      q: "Looking for an AI room paint color visualizer online? How is HomePaint different?",
-      a: "HomePaint does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
+      q: "Looking for an AI room paint color visualizer online? How is homepaintingtool.com different?",
+      a: "homepaintingtool.com does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
     },
     {
       q: "Are my personal room and house photographs uploaded to any server?",
       a: "No. Your photographs are processed directly inside your web browser using HTML5 Canvas. We do not upload, store, or share your personal photos on external servers."
     },
     {
-      q: "Does HomePaint work on mobile browsers like Android Chrome and iPhone Safari?",
+      q: "Does homepaintingtool.com work on mobile browsers like Android Chrome and iPhone Safari?",
       a: "Yes. The entire site and Photo Painting Studio are built mobile-first with touch-friendly selection tools, collapsible toolbars, responsive colour pickers, zoom/pan controls, and native JPG downloads that work on Android, iPhone, iPad, and desktop browsers with no app installation."
     },
     {
