@@ -181,6 +181,12 @@
         renderChips();
         render();
       });
+      const qsInt = new URLSearchParams(window.location.search);
+      const qRoom = qsInt.get("room");
+      if (qRoom && rooms.includes(qRoom)) {
+        activeRoom = qRoom;
+        select.value = qRoom;
+      }
       renderChips();
       render();
     })();

@@ -30,45 +30,157 @@
 
           <nav class="main-nav" aria-label="Primary navigation">
             <a href="index.html" class="nav-link${isActive("index.html")}">Home</a>
-            <a href="photo-painting-studio.html" class="nav-link${isActive("photo-painting-studio.html")}">Photo Studio</a>
 
+            <!-- 1. Photo Studio (all painting activities) -->
             <div class="nav-dropdown">
               <button type="button" class="nav-dropdown-btn" aria-expanded="false">
-                Ideas <span aria-hidden="true" style="font-size:0.7em">▾</span>
+                Photo Studio <span aria-hidden="true" style="font-size:0.7em">▾</span>
               </button>
-              <div class="nav-dropdown-menu" role="menu">
-                <a href="interior-painting-ideas.html" role="menuitem">Interior Painting Ideas<span>18 room styles &amp; HEX palettes</span></a>
-                <a href="exterior-painting-ideas.html" role="menuitem">Exterior Painting Ideas<span>15 house elevations &amp; facades</span></a>
-                <a href="ready-made-projects.html" role="menuitem">Ready-Made Projects<span>Complete whole-home colour sets</span></a>
-                <a href="painting-brushes-and-tools.html" role="menuitem">Brushes &amp; Rollers Guide<span>Roller, trim, flat, sponge &amp; fan tools</span></a>
+              <div class="nav-dropdown-menu mega-2" role="menu">
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Start Painting</div>
+                  <a href="photo-painting-studio.html" role="menuitem">Upload Your Own Photo<span>Free manual visualizer · no login</span></a>
+                  <a href="photo-painting-studio.html?sample=living&amp;brush=roller" role="menuitem">Design Living Room<span>Try warm &amp; accent wall shades</span></a>
+                  <a href="photo-painting-studio.html?sample=bedroom&amp;brush=sponge" role="menuitem">Bedroom Paint Simulator<span>Calm sage, cream &amp; soft blues</span></a>
+                  <a href="photo-painting-studio.html?sample=exterior-modern&amp;brush=trim" role="menuitem">Paint House Exterior<span>2-floor modern elevation sample</span></a>
+                  <a href="photo-painting-studio.html?sample=exterior-small&amp;brush=trim" role="menuitem">Small House Front Elevation<span>Single-floor facade colour check</span></a>
+                </div>
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Studio Capabilities</div>
+                  <a href="photo-painting-studio.html?sample=dining-room" role="menuitem">13 Ready-Made Photos<span>10 interiors &amp; 3 exteriors built in</span></a>
+                  <a href="photo-painting-studio.html#wallTabsBar" role="menuitem">Multi-Wall Colouring<span>Paint each wall a different colour</span></a>
+                  <a href="photo-painting-studio.html" role="menuitem">Polygon, Rect &amp; Eraser<span>Keep doors &amp; windows untouched</span></a>
+                  <a href="photo-painting-studio.html" role="menuitem">Before/After &amp; JPG Export<span>Download full-res JPG + Colour Sheet</span></a>
+                </div>
               </div>
             </div>
 
+            <!-- 2. Brushes & Tools -->
             <div class="nav-dropdown">
               <button type="button" class="nav-dropdown-btn" aria-expanded="false">
-                Colours <span aria-hidden="true" style="font-size:0.7em">▾</span>
+                Brushes <span aria-hidden="true" style="font-size:0.7em">▾</span>
               </button>
               <div class="nav-dropdown-menu" role="menu">
-                <a href="colour-combination-generator.html" role="menuitem">Colour Combination Generator<span>11 harmony &amp; Indian palette modes</span></a>
-                <a href="paint-brand-and-shade-explorer.html" role="menuitem">Brand &amp; Shade Explorer<span>23 Indian &amp; world paint brands</span></a>
+                <div class="nav-mega-heading">6 Interactive Brush Types</div>
+                <a href="photo-painting-studio.html?brush=roller&amp;sample=living" role="menuitem">Paint Roller<span>Wide nap-textured wall coverage</span></a>
+                <a href="photo-painting-studio.html?brush=flat&amp;sample=living" role="menuitem">Flat Wall Brush<span>Smooth square-edged solid paint</span></a>
+                <a href="photo-painting-studio.html?brush=trim&amp;sample=living" role="menuitem">Angled Trim Brush<span>Crisp 45° corners &amp; ceiling lines</span></a>
+                <a href="photo-painting-studio.html?brush=round&amp;sample=bedroom" role="menuitem">Round Detail Brush<span>Curves, arches &amp; tight spots</span></a>
+                <a href="photo-painting-studio.html?brush=sponge&amp;sample=master-bedroom" role="menuitem">Textured Sponge<span>Limewash &amp; cloud accent finish</span></a>
+                <a href="photo-painting-studio.html?brush=fan&amp;sample=living" role="menuitem">Fan Blending Brush<span>Feathered decorative highlights</span></a>
+                <a href="painting-brushes-and-tools.html" role="menuitem" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px;">All Brushes &amp; Painting Tools →<span>Prep checklist, tape, putty knife &amp; tray</span></a>
               </div>
             </div>
 
+            <!-- 3. Ideas & Predefined Designs -->
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+                Ideas &amp; Designs <span aria-hidden="true" style="font-size:0.7em">▾</span>
+              </button>
+              <div class="nav-dropdown-menu mega-2" role="menu">
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Interior Paint (18 Rooms)</div>
+                  <a href="interior-painting-ideas.html" role="menuitem">All Interior Painting Ideas<span>Browse all 18 room categories</span></a>
+                  <a href="interior-painting-ideas.html?room=Modern+Living+Rooms" role="menuitem">Living Rooms</a>
+                  <a href="interior-painting-ideas.html?room=Master+Bedrooms" role="menuitem">Master Bedrooms</a>
+                  <a href="interior-painting-ideas.html?room=Children%27s+Bedrooms" role="menuitem">Children's Bedrooms</a>
+                  <a href="interior-painting-ideas.html?room=Modular+Kitchens" role="menuitem">Modular Kitchens</a>
+                  <a href="interior-painting-ideas.html?room=Dining+Rooms" role="menuitem">Dining Rooms &amp; Home Offices</a>
+                  <a href="interior-painting-ideas.html?room=Traditional+Indian+Interiors" role="menuitem">Traditional Indian Interiors</a>
+                </div>
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Exterior Paint (15 Styles)</div>
+                  <a href="exterior-painting-ideas.html" role="menuitem">All Exterior Painting Ideas<span>Browse all 15 facade styles</span></a>
+                  <a href="exterior-painting-ideas.html?cat=Modern+Indian+Houses" role="menuitem">Modern Indian Houses</a>
+                  <a href="exterior-painting-ideas.html?cat=Small+House+Front+Elevations" role="menuitem">Small House Front Elevations</a>
+                  <a href="exterior-painting-ideas.html?cat=Double-Floor+Houses" role="menuitem">Single, Double &amp; Three-Floor</a>
+                  <a href="exterior-painting-ideas.html?cat=Villas" role="menuitem">Villas, Bungalows &amp; Duplexes</a>
+                  <a href="exterior-painting-ideas.html?cat=Boundary+Walls" role="menuitem">Boundary Walls, Balconies &amp; Gates</a>
+                  <div class="nav-mega-heading" style="margin-top:8px;">Predefined Designs</div>
+                  <a href="ready-made-projects.html" role="menuitem">10 Ready-Made Projects<span>Complete whole-home colour sets</span></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Brands, Shades & Colour Generator -->
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+                Brands &amp; Colours <span aria-hidden="true" style="font-size:0.7em">▾</span>
+              </button>
+              <div class="nav-dropdown-menu mega-2 align-right" role="menu">
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Colour Planning Tools</div>
+                  <a href="colour-combination-generator.html" role="menuitem">Colour Combination Generator<span>11 harmony &amp; Indian style modes</span></a>
+                  <a href="paint-brand-and-shade-explorer.html" role="menuitem">Explore All 23 Brands (184 Shades)<span>Verified codes + approx HEX</span></a>
+                  <div class="nav-mega-heading" style="margin-top:8px;">India (8 Major Brands)</div>
+                  <div class="nav-brand-chips">
+                    <a href="paint-brand-and-shade-explorer.html?brand=Asian+Paints">Asian Paints</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Berger+Paints">Berger</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Nerolac">Nerolac</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Dulux">Dulux</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Indigo+Paints">Indigo</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Birla+Opus">Birla Opus</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=JSW+Paints">JSW</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Shalimar+Paints">Shalimar</a>
+                  </div>
+                </div>
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">World / International (15 Brands)</div>
+                  <div class="nav-brand-chips">
+                    <a href="paint-brand-and-shade-explorer.html?brand=Sherwin-Williams">Sherwin-Williams</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Benjamin+Moore">Benjamin Moore</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Behr">Behr</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Farrow+%26+Ball">Farrow &amp; Ball</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Little+Greene">Little Greene</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Jotun">Jotun</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Tikkurila">Tikkurila</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Nippon+Paint">Nippon Paint</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=PPG+Paints">PPG</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Valspar">Valspar</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Caparol">Caparol</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Sikkens">Sikkens</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Dunn-Edwards">Dunn-Edwards</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Taubmans">Taubmans</a>
+                    <a href="paint-brand-and-shade-explorer.html?brand=Resene">Resene</a>
+                  </div>
+                  <p style="font-size:0.68rem;color:var(--text-soft);padding:8px 8px 0;margin:0;">Independent reference · approx. HEX only.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Calculators -->
             <div class="nav-dropdown">
               <button type="button" class="nav-dropdown-btn" aria-expanded="false">
                 Calculators <span aria-hidden="true" style="font-size:0.7em">▾</span>
               </button>
-              <div class="nav-dropdown-menu" role="menu">
-                <a href="paint-calculator.html" role="menuitem">Paint Calculator<span>Paint, primer, putty &amp; coverage</span></a>
-                <a href="wall-area-calculator.html" role="menuitem">Wall Area Calculator<span>Multi-room sq ft / sq m area</span></a>
-                <a href="painting-cost-calculator.html" role="menuitem">Painting Cost Calculator<span>Interior &amp; exterior budget estimate</span></a>
+              <div class="nav-dropdown-menu align-right" role="menu">
+                <div class="nav-mega-heading">Free Planning Calculators</div>
+                <a href="paint-calculator.html" role="menuitem">Paint Quantity &amp; Coverage<span>Litres needed with wastage buffer</span></a>
+                <a href="paint-calculator.html#surfaceCondition" role="menuitem">Primer &amp; Wall Putty Estimator<span>Fresh plaster vs repaint prep</span></a>
+                <a href="wall-area-calculator.html" role="menuitem">Multi-Room Wall Area<span>Feet, inches, metres · deductions</span></a>
+                <a href="painting-cost-calculator.html" role="menuitem">Interior Painting Cost<span>Material + labour rate estimate</span></a>
+                <a href="painting-cost-calculator.html?type=exterior" role="menuitem">Exterior Painting Cost<span>Weatherproof coat &amp; labour budget</span></a>
               </div>
             </div>
 
-            <a href="painting-guides.html" class="nav-link${isActive("painting-guides.html")}">Guides</a>
+            <!-- 6. Guides & Info -->
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+                Guides <span aria-hidden="true" style="font-size:0.7em">▾</span>
+              </button>
+              <div class="nav-dropdown-menu align-right" role="menu">
+                <div class="nav-mega-heading">Learn &amp; Support</div>
+                <a href="painting-guides.html" role="menuitem">All 12 Painting Guides<span>Tips, prep, finishes &amp; Indian weather</span></a>
+                <a href="painting-guides.html#primer-versus-putty" role="menuitem">Primer vs Wall Putty</a>
+                <a href="painting-guides.html#matte-satin-gloss-finishes" role="menuitem">Matte vs Satin vs Gloss</a>
+                <a href="about-us.html" role="menuitem" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px;">About Us</a>
+                <a href="contact-us.html" role="menuitem">Contact Us</a>
+                <a href="privacy-policy.html" role="menuitem">Privacy Policy &amp; Disclaimer</a>
+              </div>
+            </div>
           </nav>
 
-          <a href="photo-painting-studio.html" class="btn btn-primary btn-sm header-cta">Design My Room</a>
+          <a href="photo-painting-studio.html" class="btn btn-primary btn-sm header-cta">Launch Studio</a>
 
           <button type="button" class="mobile-menu-toggle" id="mobileMenuOpen" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -84,35 +196,116 @@
           </a>
           <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
-        <div class="mobile-drawer-body">
-          <a href="index.html" class="${isActive("index.html").trim()}">Home</a>
-          <a href="photo-painting-studio.html" class="${isActive("photo-painting-studio.html").trim()}">Photo Painting Studio</a>
+        <div class="mobile-drawer-body" style="gap:2px;">
+          <a href="photo-painting-studio.html" class="btn btn-primary btn-block mb-2" style="color:#fff;">🎨 Open Photo Painting Studio</a>
+          <a href="index.html" class="${isActive("index.html").trim()}" style="padding:12px 10px;border-bottom:1px solid var(--border);">Home</a>
 
-          <div class="mobile-nav-group">Painting Ideas &amp; Brushes</div>
-          <a href="interior-painting-ideas.html" class="${isActive("interior-painting-ideas.html").trim()}">Interior Painting Ideas</a>
-          <a href="exterior-painting-ideas.html" class="${isActive("exterior-painting-ideas.html").trim()}">Exterior Painting Ideas</a>
-          <a href="ready-made-projects.html" class="${isActive("ready-made-projects.html").trim()}">Ready-Made Projects</a>
-          <a href="painting-brushes-and-tools.html" class="${isActive("painting-brushes-and-tools.html").trim()}">Brushes &amp; Rollers Guide</a>
+          <div class="mobile-acc open">
+            <button type="button" class="mobile-acc-btn" aria-expanded="true">Photo Painting Studio <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <a href="photo-painting-studio.html">Upload Your Own Photo</a>
+              <a href="photo-painting-studio.html?sample=living&amp;brush=roller">Living Room Visualizer</a>
+              <a href="photo-painting-studio.html?sample=bedroom&amp;brush=sponge">Bedroom Paint Simulator</a>
+              <a href="photo-painting-studio.html?sample=exterior-modern&amp;brush=trim">Exterior House Simulator</a>
+              <a href="photo-painting-studio.html?sample=exterior-small&amp;brush=trim">Small House Front</a>
+              <a href="photo-painting-studio.html#wallTabsBar">Multi-Wall Colouring (4+ Walls)</a>
+            </div>
+          </div>
 
-          <div class="mobile-nav-group">Colours &amp; Brands</div>
-          <a href="colour-combination-generator.html" class="${isActive("colour-combination-generator.html").trim()}">Colour Combination Generator</a>
-          <a href="paint-brand-and-shade-explorer.html" class="${isActive("paint-brand-and-shade-explorer.html").trim()}">Paint Brand &amp; Shade Explorer</a>
+          <div class="mobile-acc">
+            <button type="button" class="mobile-acc-btn" aria-expanded="false">Brushes &amp; Painting Tools <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <a href="photo-painting-studio.html?brush=roller&amp;sample=living">Paint Roller</a>
+              <a href="photo-painting-studio.html?brush=flat&amp;sample=living">Flat Wall Brush</a>
+              <a href="photo-painting-studio.html?brush=trim&amp;sample=living">Angled Trim Brush</a>
+              <a href="photo-painting-studio.html?brush=round&amp;sample=bedroom">Round Detail Brush</a>
+              <a href="photo-painting-studio.html?brush=sponge&amp;sample=master-bedroom">Textured Sponge</a>
+              <a href="photo-painting-studio.html?brush=fan&amp;sample=living">Fan Blending Brush</a>
+              <a href="painting-brushes-and-tools.html">All Brushes &amp; Tools Guide →</a>
+            </div>
+          </div>
 
-          <div class="mobile-nav-group">Calculators</div>
-          <a href="paint-calculator.html" class="${isActive("paint-calculator.html").trim()}">Paint Calculator</a>
-          <a href="wall-area-calculator.html" class="${isActive("wall-area-calculator.html").trim()}">Wall Area Calculator</a>
-          <a href="painting-cost-calculator.html" class="${isActive("painting-cost-calculator.html").trim()}">Painting Cost Calculator</a>
+          <div class="mobile-acc">
+            <button type="button" class="mobile-acc-btn" aria-expanded="false">Interior, Exterior &amp; Designs <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <div class="mobile-acc-sublabel">Interior Paint (18 Rooms)</div>
+              <a href="interior-painting-ideas.html">All Interior Ideas</a>
+              <a href="interior-painting-ideas.html?room=Modern+Living+Rooms">Living Rooms</a>
+              <a href="interior-painting-ideas.html?room=Master+Bedrooms">Bedrooms</a>
+              <a href="interior-painting-ideas.html?room=Modular+Kitchens">Modular Kitchens</a>
+              <a href="interior-painting-ideas.html?room=Traditional+Indian+Interiors">Traditional Indian Interiors</a>
+              <div class="mobile-acc-sublabel">Exterior Paint (15 Styles)</div>
+              <a href="exterior-painting-ideas.html">All Exterior Ideas</a>
+              <a href="exterior-painting-ideas.html?cat=Modern+Indian+Houses">Modern Indian Houses</a>
+              <a href="exterior-painting-ideas.html?cat=Small+House+Front+Elevations">Small House Fronts</a>
+              <a href="exterior-painting-ideas.html?cat=Villas">Villas &amp; Bungalows</a>
+              <div class="mobile-acc-sublabel">Predefined Designs</div>
+              <a href="ready-made-projects.html">10 Ready-Made Whole-Home Sets</a>
+            </div>
+          </div>
 
-          <div class="mobile-nav-group">Learn &amp; Info</div>
-          <a href="painting-guides.html" class="${isActive("painting-guides.html").trim()}">Painting Guides</a>
-          <a href="about-us.html" class="${isActive("about-us.html").trim()}">About Us</a>
-          <a href="contact-us.html" class="${isActive("contact-us.html").trim()}">Contact Us</a>
-          <a href="privacy-policy.html" class="${isActive("privacy-policy.html").trim()}">Privacy Policy</a>
-          <a href="terms-and-conditions.html" class="${isActive("terms-and-conditions.html").trim()}">Terms &amp; Conditions</a>
-          <a href="disclaimer.html" class="${isActive("disclaimer.html").trim()}">Disclaimer</a>
+          <div class="mobile-acc">
+            <button type="button" class="mobile-acc-btn" aria-expanded="false">Brands (23) &amp; Colour Tools <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <a href="colour-combination-generator.html">Colour Combination Generator</a>
+              <a href="paint-brand-and-shade-explorer.html">All 23 Brands (184 Shades)</a>
+              <div class="mobile-acc-sublabel">Popular Indian Brands</div>
+              <div class="nav-brand-chips">
+                <a href="paint-brand-and-shade-explorer.html?brand=Asian+Paints">Asian Paints</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Berger+Paints">Berger</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Nerolac">Nerolac</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Dulux">Dulux</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Indigo+Paints">Indigo</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Birla+Opus">Birla Opus</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=JSW+Paints">JSW</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Shalimar+Paints">Shalimar</a>
+              </div>
+              <div class="mobile-acc-sublabel">Popular World Brands</div>
+              <div class="nav-brand-chips">
+                <a href="paint-brand-and-shade-explorer.html?brand=Sherwin-Williams">Sherwin-Williams</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Benjamin+Moore">Benjamin Moore</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Behr">Behr</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Farrow+%26+Ball">Farrow &amp; Ball</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Jotun">Jotun</a>
+                <a href="paint-brand-and-shade-explorer.html?brand=Nippon+Paint">Nippon</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mobile-acc">
+            <button type="button" class="mobile-acc-btn" aria-expanded="false">Painting Calculators <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <a href="paint-calculator.html">Paint Quantity, Primer &amp; Putty</a>
+              <a href="wall-area-calculator.html">Multi-Room Wall Area</a>
+              <a href="painting-cost-calculator.html">Interior Painting Cost</a>
+              <a href="painting-cost-calculator.html?type=exterior">Exterior Painting Cost</a>
+            </div>
+          </div>
+
+          <div class="mobile-acc">
+            <button type="button" class="mobile-acc-btn" aria-expanded="false">Guides &amp; Policies <span class="caret">▾</span></button>
+            <div class="mobile-acc-panel">
+              <a href="painting-guides.html">All 12 Painting Guides</a>
+              <a href="about-us.html">About Us</a>
+              <a href="contact-us.html">Contact Us</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+              <a href="disclaimer.html">Disclaimer</a>
+            </div>
+          </div>
         </div>
       </aside>
     `;
+
+    // Bind mobile drawer accordions
+    el.querySelectorAll(".mobile-acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const acc = btn.closest(".mobile-acc");
+        const willOpen = !acc.classList.contains("open");
+        acc.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
 
     const openBtn = document.getElementById("mobileMenuOpen");
     const closeBtn = document.getElementById("mobileMenuClose");

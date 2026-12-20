@@ -228,7 +228,13 @@
       }
 
       document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
-      calc();
+      const qsCost = new URLSearchParams(window.location.search);
+      if (qsCost.get("type") === "exterior") {
+        $("projectType").value = "exterior";
+        $("projectType").dispatchEvent(new Event("change"));
+      } else {
+        calc();
+      }
     })();
   </script>
 </body>

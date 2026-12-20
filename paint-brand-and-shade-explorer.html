@@ -272,6 +272,22 @@
       brandSel.addEventListener("change", render);
       famSel.addEventListener("change", render);
       chkFav.addEventListener("change", render);
+
+      // Honour incoming mega-menu deep links (?brand=Asian+Paints&region=India)
+      const qs = new URLSearchParams(window.location.search);
+      const qBrand = qs.get("brand");
+      const qRegion = qs.get("region");
+      const qSearch = qs.get("q");
+      if (qRegion && ["All", "India", "International"].includes(qRegion)) {
+        activeRegion = qRegion;
+        document.querySelectorAll("#regionChips .filter-chip").forEach((c) => {
+          c.classList.toggle("active", c.getAttribute("data-region") === qRegion);
+        });
+      }
+      if (qBrand && D.PAINT_BRANDS.some((b) => b.name === qBrand)) {
+        brandSel.value = qBrand;
+      }
+      if (qSearch) search.value = qSearch;
       render();
     })();
   </script>

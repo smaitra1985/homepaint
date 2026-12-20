@@ -170,6 +170,12 @@
 
       search.addEventListener("input", render);
       select.addEventListener("change", () => { activeCat = select.value; renderChips(); render(); });
+      const qsExt = new URLSearchParams(window.location.search);
+      const qCat = qsExt.get("cat");
+      if (qCat && cats.includes(qCat)) {
+        activeCat = qCat;
+        select.value = qCat;
+      }
       renderChips();
       render();
     })();
