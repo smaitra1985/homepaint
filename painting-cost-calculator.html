@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>House Painting Cost Calculator | homepaintingtool.com</title>
-  <meta name="description" content="Estimate interior and exterior painting budgets with custom paint, primer, putty, and labour rates per sq ft in INR, USD, GBP, or EUR." />
+  <meta name="description" content="Estimate interior and exterior painting budgets with accurate paint, primer, putty, and labour rates per sq ft in INR, USD, GBP, or EUR." />
   <link rel="canonical" href="https://homepaintingtool.com/painting-cost-calculator.html" />
   <meta property="og:title" content="House Painting Cost Calculator — Interior &amp; Exterior | homepaintingtool.com" />
   <meta property="og:description" content="Calculate material cost, labour cost, and total estimated painting budget before hiring a painter." />
@@ -25,8 +25,9 @@
   <meta property="og:url" content="https://homepaintingtool.com/painting-cost-calculator.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="House Painting Cost Calculator | homepaintingtool.com" />
-  <meta name="twitter:description" content="Estimate interior and exterior painting budgets with custom paint, primer, putty, and labour rates per sq ft in INR, USD, GBP, or EUR." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-exterior-indian.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:description" content="Estimate interior and exterior painting budgets with accurate paint, primer, putty, and labour rates per sq ft in INR, USD, GBP, or EUR." />
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-exterior-indian.jpg" />
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,11 +49,29 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Painting Cost Calculator</span>
+          <a href="index.html">Home</a> <span>›</span> <span>Painting Calculators</span> <span>›</span> <span>Painting Cost</span>
         </nav>
-        <span class="eyebrow">Interior &amp; Exterior Cost Estimator</span>
+        <span class="eyebrow">Painting Calculators — Simple &amp; Accurate</span>
         <h1>House Painting Cost Calculator</h1>
-        <p class="lead mb-0">Calculate a clear material + labour painting budget based on your paintable wall area, number of coats, paint/primer/putty prices, and local painter labour rate.</p>
+        <p class="lead mb-0">Estimate your total material + labour painting budget in seconds with accurate Indian &amp; global coverage rates.</p>
+
+        <div class="calc-hub-wrap" role="navigation" aria-label="Switch painting calculator">
+          <p class="calc-hub-title">Choose a Calculator</p>
+          <div class="calc-hub-bar">
+            <a href="wall-area-calculator.html" class="calc-hub-tab">
+              <strong>1. Wall Area Calculator</strong>
+              <span>Measure multiple rooms (sq ft / sq m)</span>
+            </a>
+            <a href="paint-calculator.html" class="calc-hub-tab" id="tabPaintLink">
+              <strong>2. Paint, Primer &amp; Putty</strong>
+              <span>Litres, kg &amp; pack sizes needed</span>
+            </a>
+            <a href="painting-cost-calculator.html" class="calc-hub-tab active" aria-current="page">
+              <strong>3. Painting Cost Estimator</strong>
+              <span>Total material + labour budget</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -60,6 +79,15 @@
       <div class="container">
         <div class="calc-layout">
           <div class="panel">
+            <span class="calc-presets-label">Quick Budget Presets (1 Tap)</span>
+            <div class="calc-presets" role="group" aria-label="Quick budget presets">
+              <button type="button" class="calc-preset-btn" data-cpreset="room">1 Bedroom (~400 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-cpreset="1bhk">1BHK Flat (~1,000 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-cpreset="2bhk">2BHK Flat (~1,800 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-cpreset="3bhk">3BHK Flat (~2,600 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-cpreset="ext">Exterior (~2,200 sq ft)</button>
+            </div>
+
             <div class="form-row cols-2">
               <div class="form-group">
                 <label for="projectType" class="form-label">Painting Type</label>
@@ -69,7 +97,7 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="currency" class="form-label">Currency Symbol</label>
+                <label for="currency" class="form-label">Currency</label>
                 <select id="currency" class="form-control">
                   <option value="₹" selected>INR (₹)</option>
                   <option value="$">USD ($)</option>
@@ -102,43 +130,57 @@
             </div>
 
             <div class="form-row cols-2">
-              <div class="form-group">
-                <label for="cPaintCov" class="form-label">Paint Coverage (sq ft / L per coat)</label>
-                <input id="cPaintCov" type="number" min="40" max="400" value="220" class="form-control" />
-              </div>
-              <div class="form-group">
+              <div class="form-group mb-0">
                 <label for="cNeedPutty" class="form-label">Include Putty Preparation?</label>
                 <select id="cNeedPutty" class="form-control">
-                  <option value="yes" selected>Yes (2 coats putty)</option>
-                  <option value="no">No (smooth repaint)</option>
+                  <option value="yes" selected>Yes — Fresh / rough wall (2 coats putty)</option>
+                  <option value="no">No — Smooth repaint</option>
                 </select>
               </div>
+              <div class="form-group mb-0">
+                <label for="labourRate" class="form-label">Painter Labour Rate (per sq ft)</label>
+                <input id="labourRate" type="number" min="0" step="0.5" value="12" class="form-control" />
+              </div>
             </div>
 
-            <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
-
-            <h3 style="font-size:1.05rem;">Material &amp; Labour Rates</h3>
-            <div class="form-row cols-2">
-              <div class="form-group">
-                <label for="paintPrice" class="form-label">Paint Price (per litre)</label>
-                <input id="paintPrice" type="number" min="0" step="10" value="380" class="form-control" />
+            <details class="calc-advanced" open>
+              <summary>Edit Material Rates &amp; Coverage (Pre-filled with typical prices)</summary>
+              <div class="calc-advanced-body">
+                <div class="form-row cols-3">
+                  <div class="form-group">
+                    <label for="paintPrice" class="form-label">Paint Price / L</label>
+                    <input id="paintPrice" type="number" min="0" step="1" value="380" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="primerPrice" class="form-label">Primer Price / L</label>
+                    <input id="primerPrice" type="number" min="0" step="1" value="180" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="puttyPrice" class="form-label">Putty Price / kg</label>
+                    <input id="puttyPrice" type="number" min="0" step="0.5" value="28" class="form-control" />
+                  </div>
+                </div>
+                <div class="form-row cols-3">
+                  <div class="form-group mb-0">
+                    <label for="cPaintCov" class="form-label">Paint Cov. (sq ft/L/coat)</label>
+                    <input id="cPaintCov" type="number" min="40" max="400" value="220" class="form-control" />
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="cPrimerCoats" class="form-label">Primer Coats</label>
+                    <select id="cPrimerCoats" class="form-control">
+                      <option value="0">0 Coats</option>
+                      <option value="1" selected>1 Coat</option>
+                      <option value="2">2 Coats</option>
+                    </select>
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="cPuttyCov" class="form-label">Putty (sq ft/kg, 2 coats)</label>
+                    <input id="cPuttyCov" type="number" min="8" max="40" value="15" class="form-control" />
+                  </div>
+                </div>
+                <span class="help-text mt-2" style="display:block;">Tip: Replace sample rates with your local paint shop &amp; painter quote. Switching currency auto-fills realistic regional defaults.</span>
               </div>
-              <div class="form-group">
-                <label for="primerPrice" class="form-label">Primer Price (per litre)</label>
-                <input id="primerPrice" type="number" min="0" step="10" value="180" class="form-control" />
-              </div>
-            </div>
-            <div class="form-row cols-2">
-              <div class="form-group">
-                <label for="puttyPrice" class="form-label">Putty Price (per kg)</label>
-                <input id="puttyPrice" type="number" min="0" step="5" value="28" class="form-control" />
-              </div>
-              <div class="form-group">
-                <label for="labourRate" class="form-label">Labour Rate (per sq ft)</label>
-                <input id="labourRate" type="number" min="0" step="1" value="12" class="form-control" />
-              </div>
-            </div>
-            <span class="help-text">Tip: Replace sample prices with actual quotes from your local paint shop and contractor.</span>
+            </details>
           </div>
 
           <aside>
@@ -162,13 +204,17 @@
               <ul class="breakdown-list">
                 <li><span>Paint (<span id="lblPaintL">0</span> L)</span><span id="outPaintCost">—</span></li>
                 <li><span>Primer (<span id="lblPrimerL">0</span> L)</span><span id="outPrimerCost">—</span></li>
-                <li><span>Putty (<span id="lblPuttyKg">0</span> kg)</span><span id="outPuttyCost">—</span></li>
+                <li><span>Putty (<span id="lblPuttyKg">0</span> kg, 2 coats)</span><span id="outPuttyCost">—</span></li>
                 <li><span>Effective Cost / sq ft</span><span id="outPerSqft">—</span></li>
+                <li><span>Effective Cost / sq m</span><span id="outPerSqm">—</span></li>
               </ul>
-              <a href="photo-painting-studio.html" class="btn btn-terracotta btn-sm btn-block mt-3">Preview Colours On Your Photo →</a>
+              <div class="flex-wrap mt-3">
+                <a href="photo-painting-studio.html" class="btn btn-terracotta btn-sm btn-block">Preview Colours On Your Photo →</a>
+                <button type="button" id="btnCopyCost" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Copy Budget Summary</button>
+              </div>
             </div>
             <div class="notice mt-2">
-              <span style="font-size:0.82rem;"><strong>Estimate Disclaimer:</strong> Actual painting quantities and prices vary by brand tier, surface repairs, scaffolding (for exteriors), city labour rates, and taxes.</span>
+              <span style="font-size:0.82rem;"><strong>Estimate Disclaimer:</strong> Actual painting quantities and prices vary by brand tier, wall repairs, scaffolding (for exteriors), city labour rates, and taxes.</span>
             </div>
           </aside>
         </div>
@@ -183,34 +229,56 @@
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
-      const SQFT_PER_SQM = 10.7639;
+      const SQFT_PER_SQM = 10.7639104;
+
+      const RATES = {
+        "₹": { interior: { paint: 380, primer: 180, putty: 28, labour: 12 }, exterior: { paint: 420, primer: 200, putty: 30, labour: 15 } },
+        "$": { interior: { paint: 12,  primer: 8,   putty: 2,  labour: 2.5 }, exterior: { paint: 14,  primer: 9,   putty: 2.2, labour: 3.2 } },
+        "£": { interior: { paint: 10,  primer: 6,   putty: 1.5, labour: 2.0 }, exterior: { paint: 12,  primer: 7,   putty: 1.8, labour: 2.8 } },
+        "€": { interior: { paint: 11,  primer: 7,   putty: 1.8, labour: 2.2 }, exterior: { paint: 13,  primer: 8,   putty: 2.0, labour: 3.0 } }
+      };
 
       function fmt(sym, n) {
         return `${sym}${Math.round(n).toLocaleString()}`;
       }
 
+      function applyRegionDefaults() {
+        const sym = $("currency").value;
+        const type = $("projectType").value;
+        const r = (RATES[sym] || RATES["₹"])[type];
+        $("cPaintCov").value = type === "exterior" ? 130 : 220;
+        $("paintPrice").value = r.paint;
+        $("primerPrice").value = r.primer;
+        $("puttyPrice").value = r.putty;
+        $("labourRate").value = r.labour;
+        $("resHeading").textContent = type === "exterior" ? "Estimated Exterior Painting Cost" : "Estimated Interior Painting Cost";
+      }
+
       $("projectType").addEventListener("change", () => {
-        const isExt = $("projectType").value === "exterior";
-        $("cPaintCov").value = isExt ? 130 : 220;
-        if ($("currency").value === "₹") {
-          $("paintPrice").value = isExt ? 420 : 380;
-          $("labourRate").value = isExt ? 15 : 12;
-        }
-        $("resHeading").textContent = isExt ? "Estimated Exterior Painting Cost" : "Estimated Interior Painting Cost";
+        applyRegionDefaults();
         calc();
       });
+      $("currency").addEventListener("change", () => {
+        applyRegionDefaults();
+        calc();
+      });
+
+      let lastCostSummary = "";
 
       function calc() {
         const sym = $("currency").value;
         const rawArea = Math.max(0, parseFloat($("cArea").value) || 0);
         const sqft = $("cAreaUnit").value === "sqm" ? rawArea * SQFT_PER_SQM : rawArea;
         const coats = Math.max(1, parseInt($("cCoats").value, 10) || 2);
+        const primerCoats = Math.max(0, parseInt($("cPrimerCoats").value, 10) || 0);
         const cov = Math.max(10, parseFloat($("cPaintCov").value) || 220);
+        const ptCov = Math.max(1, parseFloat($("cPuttyCov").value) || 15);
         const needPutty = $("cNeedPutty").value === "yes";
 
+        // Accurate standard formulas (putty coverage is for 2 coats combined!)
         const paintL = (sqft * coats / cov) * 1.1;
-        const primerL = (sqft / 120) * 1.1;
-        const puttyKg = needPutty ? (sqft * 2 / 16) * 1.1 : 0;
+        const primerL = primerCoats > 0 ? (sqft * primerCoats / 120) * 1.1 : 0;
+        const puttyKg = needPutty ? (sqft / ptCov) * 1.1 : 0;
 
         const paintCost = paintL * Math.max(0, parseFloat($("paintPrice").value) || 0);
         const primerCost = primerL * Math.max(0, parseFloat($("primerPrice").value) || 0);
@@ -218,6 +286,7 @@
         const matCost = paintCost + primerCost + puttyCost;
         const labCost = sqft * Math.max(0, parseFloat($("labourRate").value) || 0);
         const total = matCost + labCost;
+        const sqm = sqft / SQFT_PER_SQM;
 
         $("lblPaintL").textContent = paintL.toFixed(1);
         $("lblPrimerL").textContent = primerL.toFixed(1);
@@ -230,16 +299,67 @@
         $("outLab").textContent = fmt(sym, labCost);
         $("outTotal").textContent = fmt(sym, total);
         $("outPerSqft").textContent = sqft > 0 ? `${sym}${(total / sqft).toFixed(1)} / sq ft` : "—";
+        $("outPerSqm").textContent = sqm > 0 ? `${sym}${(total / sqm).toFixed(0)} / sq m` : "—";
+
+        $("tabPaintLink").href = `paint-calculator.html?area=${Math.round(sqft)}`;
+
+        lastCostSummary =
+          `homepaintingtool.com Painting Budget Estimate\n` +
+          `Type: ${$("projectType").value === "exterior" ? "Exterior" : "Interior"} (${Math.round(sqft)} sq ft / ${sqm.toFixed(1)} sq m)\n` +
+          `Paint (${paintL.toFixed(1)} L): ${fmt(sym, paintCost)}\n` +
+          `Primer (${primerL.toFixed(1)} L): ${fmt(sym, primerCost)}\n` +
+          `Putty (${puttyKg.toFixed(1)} kg): ${fmt(sym, puttyCost)}\n` +
+          `Material Total: ${fmt(sym, matCost)} | Labour: ${fmt(sym, labCost)}\n` +
+          `Grand Total: ${fmt(sym, total)} (${sqft > 0 ? sym + (total / sqft).toFixed(1) + "/sq ft" : "—"})`;
       }
 
-      document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
-      const qsCost = new URLSearchParams(window.location.search);
-      if (qsCost.get("type") === "exterior") {
+      const CPRESETS = {
+        room: { type: "interior", area: 400, putty: "yes" },
+        "1bhk": { type: "interior", area: 1000, putty: "yes" },
+        "2bhk": { type: "interior", area: 1800, putty: "yes" },
+        "3bhk": { type: "interior", area: 2600, putty: "yes" },
+        ext: { type: "exterior", area: 2200, putty: "no" }
+      };
+
+      document.querySelectorAll("[data-cpreset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = CPRESETS[btn.getAttribute("data-cpreset")];
+          if (!p) return;
+          $("projectType").value = p.type;
+          $("cAreaUnit").value = "sqft";
+          $("cArea").value = p.area;
+          $("cNeedPutty").value = p.putty;
+          applyRegionDefaults();
+          calc();
+          window.HomePaint.showToast(`Loaded ${btn.textContent} estimate`);
+        });
+      });
+
+      $("btnCopyCost").addEventListener("click", () => {
+        window.HomePaint.copyText(lastCostSummary);
+      });
+
+      document.querySelectorAll("input, select").forEach((el) => {
+        el.addEventListener("input", calc);
+        el.addEventListener("change", calc);
+      });
+
+      // Honour incoming query params from Wall Area / Paint calculators
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("type") === "exterior") {
         $("projectType").value = "exterior";
-        $("projectType").dispatchEvent(new Event("change"));
-      } else {
-        calc();
+        applyRegionDefaults();
       }
+      const qArea = parseFloat(qs.get("area"));
+      if (qArea > 0) {
+        $("cAreaUnit").value = "sqft";
+        $("cArea").value = Math.round(qArea);
+      }
+      if (qs.get("coats")) $("cCoats").value = qs.get("coats");
+      if (qs.get("putty") === "no" || qs.get("putty") === "yes") $("cNeedPutty").value = qs.get("putty");
+      if (qs.get("primer") === "0" || qs.get("primer") === "1" || qs.get("primer") === "2") $("cPrimerCoats").value = qs.get("primer");
+
+      calc();
     })();
   </script>
 </body>

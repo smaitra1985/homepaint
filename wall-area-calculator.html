@@ -26,7 +26,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wall Area Calculator (sq ft/m) | homepaintingtool.com" />
   <meta name="twitter:description" content="Measure net paintable wall area across multiple rooms in feet, inches, or metres with automatic door and window deductions." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/sample-bedroom.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/sample-bedroom.jpg" />
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,11 +49,29 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Wall Area Calculator</span>
+          <a href="index.html">Home</a> <span>›</span> <span>Painting Calculators</span> <span>›</span> <span>Wall Area</span>
         </nav>
-        <span class="eyebrow forest">Feet · Inches · Metres · sq ft / sq m</span>
+        <span class="eyebrow forest">Painting Calculators — Simple &amp; Accurate</span>
         <h1>Multi-Room Wall Area Calculator</h1>
-        <p class="lead mb-0">Add every room in your home, adjust wall counts and ceiling options, deduct doors and windows, and get instant gross and net paintable surface area.</p>
+        <p class="lead mb-0">Add every room in your home, deduct doors and windows automatically, and send the exact total straight to the Paint or Cost Calculator in one tap.</p>
+
+        <div class="calc-hub-wrap" role="navigation" aria-label="Switch painting calculator">
+          <p class="calc-hub-title">Choose a Calculator</p>
+          <div class="calc-hub-bar">
+            <a href="wall-area-calculator.html" class="calc-hub-tab active" aria-current="page">
+              <strong>1. Wall Area Calculator</strong>
+              <span>Measure multiple rooms (sq ft / sq m)</span>
+            </a>
+            <a href="paint-calculator.html" class="calc-hub-tab" id="tabPaintLink">
+              <strong>2. Paint, Primer &amp; Putty</strong>
+              <span>Litres, kg &amp; pack sizes needed</span>
+            </a>
+            <a href="painting-cost-calculator.html" class="calc-hub-tab" id="tabCostLink">
+              <strong>3. Painting Cost Estimator</strong>
+              <span>Total material + labour budget</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -60,8 +79,16 @@
       <div class="container">
         <div class="calc-layout">
           <div class="panel">
+            <span class="calc-presets-label">Quick Home Layouts</span>
+            <div class="calc-presets" role="group" aria-label="Quick home layout presets">
+              <button type="button" class="calc-preset-btn" data-layout="1bhk">1BHK Flat</button>
+              <button type="button" class="calc-preset-btn" data-layout="2bhk">2BHK Flat</button>
+              <button type="button" class="calc-preset-btn" data-layout="3bhk">3BHK Flat</button>
+              <button type="button" class="calc-preset-btn" data-layout="single">Single Room</button>
+            </div>
+
             <div class="flex-wrap mb-2" style="justify-content:space-between;">
-              <h2 style="font-size:1.3rem;margin:0;">Rooms List</h2>
+              <h2 style="font-size:1.28rem;margin:0;">Rooms List</h2>
               <button type="button" id="btnAddRoom" class="btn btn-primary btn-sm">+ Add Another Room</button>
             </div>
             <div id="roomsWrap" style="display:grid;gap:14px;"></div>
@@ -87,12 +114,12 @@
                 <li><span>Total Rooms</span><span id="totRooms">—</span></li>
               </ul>
               <div class="flex-wrap mt-3">
-                <a href="paint-calculator.html" class="btn btn-terracotta btn-sm btn-block">Calculate Paint Litres →</a>
-                <a href="painting-cost-calculator.html" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Estimate Painting Cost</a>
+                <a href="paint-calculator.html" id="btnToPaint" class="btn btn-terracotta btn-sm btn-block">Calculate Paint for This Area →</a>
+                <a href="painting-cost-calculator.html" id="btnToCost" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Estimate Painting Cost</a>
               </div>
             </div>
             <div class="notice mt-2">
-              <span style="font-size:0.82rem;">Standard deductions use 21 sq ft per door (7×3 ft) and 15 sq ft per window (5×3 ft). Estimates may vary for oversized sliding doors or French windows.</span>
+              <span style="font-size:0.82rem;">Standard deductions use <strong>21 sq ft per door</strong> (7×3 ft) and <strong>15 sq ft per window</strong> (5×3 ft). For 3 walls we use 2 long + 1 short wall.</span>
             </div>
           </aside>
         </div>
@@ -106,7 +133,8 @@
   <script src="assets/js/site.js"></script>
   <script>
     (function () {
-      const SQFT_PER_SQM = 10.7639;
+      const SQFT_PER_SQM = 10.7639104;
+      const FT_PER_M = 3.2808399;
       let rooms = [
         { name: "Living Room", unit: "ft", L: 16, W: 12, H: 10, walls: 4, ceiling: false, doors: 2, windows: 2 },
         { name: "Master Bedroom", unit: "ft", L: 13, W: 11, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
@@ -115,28 +143,37 @@
       function toFt(v, u) {
         const n = Math.max(0, parseFloat(v) || 0);
         if (u === "in") return n / 12;
-        if (u === "m") return n * 3.28084;
+        if (u === "m") return n * FT_PER_M;
         return n;
       }
 
       function computeTotals() {
-        let gross = 0, ded = 0;
+        let gross = 0, ded = 0, netSum = 0;
         rooms.forEach((r, idx) => {
           const L = toFt(r.L, r.unit), W = toFt(r.W, r.unit), H = toFt(r.H, r.unit);
           let g = r.walls === 4 ? 2 * (L + W) * H : r.walls === 3 ? (2 * L + W) * H : r.walls === 2 ? (L + W) * H : L * H;
           if (r.ceiling) g += L * W;
           const d = r.doors * 21 + r.windows * 15;
+          const roomNet = Math.max(0, g - d);
           gross += g;
           ded += d;
+          netSum += roomNet;
           const sub = document.getElementById(`room-net-${idx}`);
-          if (sub) sub.textContent = `${Math.max(0, Math.round(g - d)).toLocaleString()} sq ft (${(Math.max(0, g - d) / SQFT_PER_SQM).toFixed(1)} sq m)`;
+          if (sub) sub.textContent = `${Math.round(roomNet).toLocaleString()} sq ft (${(roomNet / SQFT_PER_SQM).toFixed(1)} sq m)`;
         });
-        const net = Math.max(0, gross - ded);
-        document.getElementById("totNetFt").textContent = `${Math.round(net).toLocaleString()} sq ft`;
-        document.getElementById("totNetM").textContent = `${(net / SQFT_PER_SQM).toFixed(1)} sq m`;
+        const netRounded = Math.round(netSum);
+        document.getElementById("totNetFt").textContent = `${netRounded.toLocaleString()} sq ft`;
+        document.getElementById("totNetM").textContent = `${(netSum / SQFT_PER_SQM).toFixed(1)} sq m`;
         document.getElementById("totGross").textContent = `${Math.round(gross).toLocaleString()} sq ft`;
         document.getElementById("totDeduct").textContent = `−${Math.round(ded).toLocaleString()} sq ft`;
         document.getElementById("totRooms").textContent = String(rooms.length);
+
+        const paintHref = `paint-calculator.html?area=${netRounded}`;
+        const costHref = `painting-cost-calculator.html?area=${netRounded}`;
+        document.getElementById("btnToPaint").href = paintHref;
+        document.getElementById("btnToCost").href = costHref;
+        document.getElementById("tabPaintLink").href = paintHref;
+        document.getElementById("tabCostLink").href = costHref;
       }
 
       function renderRooms() {
@@ -169,10 +206,10 @@
             <div class="flex-wrap mt-2" style="gap:16px;font-size:0.84rem;">
               <label>Walls:
                 <select data-i="${i}" data-f="walls" style="margin-left:4px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
-                  <option value="4"${r.walls === 4 ? " selected" : ""}>4</option>
-                  <option value="3"${r.walls === 3 ? " selected" : ""}>3</option>
-                  <option value="2"${r.walls === 2 ? " selected" : ""}>2</option>
-                  <option value="1"${r.walls === 1 ? " selected" : ""}>1</option>
+                  <option value="4"${r.walls === 4 ? " selected" : ""}>All 4</option>
+                  <option value="3"${r.walls === 3 ? " selected" : ""}>3 (2L+1W)</option>
+                  <option value="2"${r.walls === 2 ? " selected" : ""}>2 (1L+1W)</option>
+                  <option value="1"${r.walls === 1 ? " selected" : ""}>1 (Accent)</option>
                 </select>
               </label>
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -183,7 +220,7 @@
         `).join("");
 
         wrap.querySelectorAll("[data-i]").forEach((el) => {
-          el.addEventListener("input", () => {
+          const handler = () => {
             const idx = parseInt(el.getAttribute("data-i"), 10);
             const f = el.getAttribute("data-f");
             if (f === "ceiling") rooms[idx][f] = el.checked;
@@ -191,7 +228,9 @@
             else if (f === "L" || f === "W" || f === "H") rooms[idx][f] = Math.max(0, parseFloat(el.value) || 0);
             else rooms[idx][f] = el.value;
             computeTotals();
-          });
+          };
+          el.addEventListener("input", handler);
+          el.addEventListener("change", handler);
         });
         wrap.querySelectorAll("[data-del]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -201,6 +240,40 @@
         });
         computeTotals();
       }
+
+      const LAYOUTS = {
+        single: [
+          { name: "Bedroom", unit: "ft", L: 12, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
+        ],
+        "1bhk": [
+          { name: "Living Room", unit: "ft", L: 14, W: 10, H: 10, walls: 4, ceiling: false, doors: 2, windows: 1 },
+          { name: "Bedroom", unit: "ft", L: 11, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 },
+          { name: "Kitchen", unit: "ft", L: 9, W: 7, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
+        ],
+        "2bhk": [
+          { name: "Living & Dining", unit: "ft", L: 16, W: 12, H: 10, walls: 4, ceiling: false, doors: 2, windows: 2 },
+          { name: "Master Bedroom", unit: "ft", L: 13, W: 11, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 },
+          { name: "Second Bedroom", unit: "ft", L: 11, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 },
+          { name: "Kitchen", unit: "ft", L: 10, W: 8, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
+        ],
+        "3bhk": [
+          { name: "Living & Dining", unit: "ft", L: 18, W: 13, H: 10, walls: 4, ceiling: false, doors: 2, windows: 2 },
+          { name: "Master Bedroom", unit: "ft", L: 14, W: 12, H: 10, walls: 4, ceiling: false, doors: 1, windows: 2 },
+          { name: "Bedroom 2", unit: "ft", L: 12, W: 11, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 },
+          { name: "Bedroom 3 / Study", unit: "ft", L: 11, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 },
+          { name: "Kitchen", unit: "ft", L: 11, W: 8, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 }
+        ]
+      };
+
+      document.querySelectorAll("[data-layout]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-layout");
+          if (!LAYOUTS[key]) return;
+          rooms = LAYOUTS[key].map((x) => ({ ...x }));
+          renderRooms();
+          window.HomePaint.showToast(`Loaded ${btn.textContent} layout`);
+        });
+      });
 
       document.getElementById("btnAddRoom").addEventListener("click", () => {
         rooms.push({ name: `Room ${rooms.length + 1}`, unit: "ft", L: 12, W: 10, H: 10, walls: 4, ceiling: false, doors: 1, windows: 1 });

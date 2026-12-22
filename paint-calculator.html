@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paint, Primer &amp; Putty Calculator | homepaintingtool.com</title>
-  <meta name="description" content="Calculate paint litres, primer litres, wall putty kg, and coverage in feet, inches, metres, sq ft, or sq m with opening deductions." />
+  <meta name="description" content="Simple, accurate paint litres, primer litres, wall putty kg, and coverage calculator in feet, inches, metres, sq ft, or sq m with opening deductions." />
   <link rel="canonical" href="https://homepaintingtool.com/paint-calculator.html" />
   <meta property="og:title" content="Free Paint, Primer &amp; Putty Quantity Calculator — homepaintingtool.com" />
   <meta property="og:description" content="Calculate how many litres of paint, primer, and kg of putty you need for your room or house walls." />
@@ -25,8 +25,9 @@
   <meta property="og:url" content="https://homepaintingtool.com/paint-calculator.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Paint, Primer &amp; Putty Calculator | homepaintingtool.com" />
-  <meta name="twitter:description" content="Calculate paint litres, primer litres, wall putty kg, and coverage in feet, inches, metres, sq ft, or sq m with opening deductions." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/sample-living-room.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:description" content="Simple, accurate paint litres, primer litres, wall putty kg, and coverage calculator in feet, inches, metres, sq ft, or sq m with opening deductions." />
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/sample-living-room.jpg" />
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,11 +49,29 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Paint Calculator</span>
+          <a href="index.html">Home</a> <span>›</span> <span>Painting Calculators</span> <span>›</span> <span>Paint Quantity</span>
         </nav>
-        <span class="eyebrow">Paint · Coverage · Primer · Putty</span>
-        <h1>Paint Quantity, Primer &amp; Putty Calculator</h1>
-        <p class="lead mb-0">Estimate how much emulsion paint, primer, and wall putty you need for your walls — supporting feet, inches, metres, and direct sq ft / sq m entry.</p>
+        <span class="eyebrow">Painting Calculators — Simple &amp; Accurate</span>
+        <h1>Paint, Primer &amp; Putty Calculator</h1>
+        <p class="lead mb-0">Find out exactly how many litres of paint, primer, and kg of putty you need — enter a room size or pick a quick preset below.</p>
+
+        <div class="calc-hub-wrap" role="navigation" aria-label="Switch painting calculator">
+          <p class="calc-hub-title">Choose a Calculator</p>
+          <div class="calc-hub-bar">
+            <a href="wall-area-calculator.html" class="calc-hub-tab">
+              <strong>1. Wall Area Calculator</strong>
+              <span>Measure multiple rooms (sq ft / sq m)</span>
+            </a>
+            <a href="paint-calculator.html" class="calc-hub-tab active" aria-current="page">
+              <strong>2. Paint, Primer &amp; Putty</strong>
+              <span>Litres, kg &amp; pack sizes needed</span>
+            </a>
+            <a href="painting-cost-calculator.html" class="calc-hub-tab" id="tabCostLink">
+              <strong>3. Painting Cost Estimator</strong>
+              <span>Total material + labour budget</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -60,46 +79,62 @@
       <div class="container">
         <div class="calc-layout">
           <div class="panel">
+            <span class="calc-presets-label">Quick Presets (1 Tap)</span>
+            <div class="calc-presets" role="group" aria-label="Quick room size presets">
+              <button type="button" class="calc-preset-btn" data-preset="bedroom">Bedroom (12×10 ft)</button>
+              <button type="button" class="calc-preset-btn" data-preset="living">Living Room (16×12 ft)</button>
+              <button type="button" class="calc-preset-btn" data-preset="2bhk">2BHK Flat (~1,800 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-preset="3bhk">3BHK Flat (~2,600 sq ft)</button>
+              <button type="button" class="calc-preset-btn" data-preset="exterior">Exterior (~2,200 sq ft)</button>
+            </div>
+
             <div class="form-row cols-2">
               <div class="form-group">
-                <label for="inputMode" class="form-label">Calculation Mode</label>
+                <label for="inputMode" class="form-label">How do you want to measure?</label>
                 <select id="inputMode" class="form-control">
-                  <option value="room">By Room Dimensions</option>
-                  <option value="area">By Total Wall Area directly</option>
+                  <option value="room" selected>Enter Room Size (L × W × H)</option>
+                  <option value="area">Enter Total Wall Area Directly</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="unit" class="form-label">Measurement Unit</label>
-                <select id="unit" class="form-control">
-                  <option value="ft" selected>Feet (ft)</option>
-                  <option value="in">Inches (in)</option>
-                  <option value="m">Metres (m)</option>
+                <label for="paintType" class="form-label">Paint Type</label>
+                <select id="paintType" class="form-control">
+                  <option value="interior" selected>Interior Emulsion</option>
+                  <option value="exterior">Exterior Weatherproof Paint</option>
                 </select>
               </div>
             </div>
 
             <div id="roomInputs">
-              <div class="form-row cols-3">
+              <div class="form-row cols-4" style="grid-template-columns:repeat(auto-fit,minmax(115px,1fr));">
                 <div class="form-group">
-                  <label for="length" class="form-label">Room Length</label>
+                  <label for="unit" class="form-label">Unit</label>
+                  <select id="unit" class="form-control">
+                    <option value="ft" selected>Feet (ft)</option>
+                    <option value="in">Inches (in)</option>
+                    <option value="m">Metres (m)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="length" class="form-label">Length</label>
                   <input id="length" type="number" step="0.1" min="0" value="14" class="form-control" />
                 </div>
                 <div class="form-group">
-                  <label for="width" class="form-label">Room Width</label>
+                  <label for="width" class="form-label">Width</label>
                   <input id="width" type="number" step="0.1" min="0" value="12" class="form-control" />
                 </div>
                 <div class="form-group">
-                  <label for="height" class="form-label">Wall Height</label>
+                  <label for="height" class="form-label">Height</label>
                   <input id="height" type="number" step="0.1" min="0" value="10" class="form-control" />
                 </div>
               </div>
               <div class="form-row cols-2">
                 <div class="form-group">
-                  <label for="walls" class="form-label">Number of Walls to Paint</label>
+                  <label for="walls" class="form-label">Walls to Paint</label>
                   <select id="walls" class="form-control">
                     <option value="4" selected>All 4 Walls</option>
-                    <option value="3">3 Walls</option>
-                    <option value="2">2 Walls</option>
+                    <option value="3">3 Walls (2 long + 1 short)</option>
+                    <option value="2">2 Walls (1 long + 1 short)</option>
                     <option value="1">1 Accent Wall (Length × Height)</option>
                   </select>
                 </div>
@@ -116,7 +151,7 @@
             <div id="directAreaInput" class="hidden">
               <div class="form-row cols-2">
                 <div class="form-group">
-                  <label for="directArea" class="form-label">Gross Wall Area</label>
+                  <label for="directArea" class="form-label">Total Wall Area (before deductions)</label>
                   <input id="directArea" type="number" step="1" min="0" value="520" class="form-control" />
                 </div>
                 <div class="form-group">
@@ -129,78 +164,83 @@
               </div>
             </div>
 
-            <div class="form-row cols-2">
+            <div class="form-row cols-3">
               <div class="form-group">
-                <label for="doors" class="form-label">Doors (std ~21 sq ft / 1.95 sq m each)</label>
+                <label for="doors" class="form-label">Doors <small style="font-weight:500;color:var(--text-soft);">(~21 sq ft)</small></label>
                 <input id="doors" type="number" min="0" step="1" value="1" class="form-control" />
               </div>
               <div class="form-group">
-                <label for="windows" class="form-label">Windows (std ~15 sq ft / 1.4 sq m each)</label>
+                <label for="windows" class="form-label">Windows <small style="font-weight:500;color:var(--text-soft);">(~15 sq ft)</small></label>
                 <input id="windows" type="number" min="0" step="1" value="2" class="form-control" />
               </div>
-            </div>
-
-            <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
-
-            <div class="form-row cols-2">
               <div class="form-group">
-                <label for="coats" class="form-label">Number of Topcoats</label>
-                <select id="coats" class="form-control">
-                  <option value="1">1 Coat (refresh same shade)</option>
-                  <option value="2" selected>2 Coats (standard)</option>
-                  <option value="3">3 Coats (dark → light change)</option>
+                <label for="surfaceCondition" class="form-label">Wall Condition</label>
+                <select id="surfaceCondition" class="form-control">
+                  <option value="repaint">Repaint (Smooth wall)</option>
+                  <option value="fresh" selected>Fresh / Rough (Needs putty)</option>
                 </select>
-              </div>
-              <div class="form-group">
-                <label for="paintCoverage" class="form-label">Paint Coverage (sq ft / L per coat)</label>
-                <input id="paintCoverage" type="number" min="40" max="450" step="5" value="220" class="form-control" />
-                <span class="help-text">Typical single coat: 200–260 sq ft/L interior, 110–140 exterior.</span>
-              </div>
-            </div>
-
-            <div class="form-row cols-3">
-              <div class="form-group">
-                <label for="primerCoverage" class="form-label">Primer Cov. (sq ft/L)</label>
-                <input id="primerCoverage" type="number" min="40" max="300" step="5" value="120" class="form-control" />
-              </div>
-              <div class="form-group">
-                <label for="puttyCoverage" class="form-label">Putty Cov. (sq ft/kg)</label>
-                <input id="puttyCoverage" type="number" min="5" max="60" step="1" value="16" class="form-control" />
-              </div>
-              <div class="form-group">
-                <label for="wastage" class="form-label">Wastage Buffer (%)</label>
-                <input id="wastage" type="number" min="0" max="25" step="1" value="10" class="form-control" />
               </div>
             </div>
 
             <div class="form-row cols-2">
               <div class="form-group mb-0">
-                <label for="surfaceCondition" class="form-label">Surface Type</label>
-                <select id="surfaceCondition" class="form-control">
-                  <option value="repaint">Repaint (1 coat primer, no putty)</option>
-                  <option value="fresh" selected>Fresh / Rough Wall (1 primer + 2 putty)</option>
+                <label for="coats" class="form-label">Topcoats of Paint</label>
+                <select id="coats" class="form-control">
+                  <option value="1">1 Coat (same shade refresh)</option>
+                  <option value="2" selected>2 Coats (recommended)</option>
+                  <option value="3">3 Coats (dark → light change)</option>
                 </select>
               </div>
               <div class="form-group mb-0" style="justify-content:end;">
-                <button type="button" id="btnRecalc" class="btn btn-primary btn-block">Calculate Quantities</button>
+                <button type="button" id="btnRecalc" class="btn btn-primary btn-block">Calculate Now</button>
               </div>
             </div>
+
+            <div id="deductWarn" class="calc-warn hidden" role="alert"></div>
+
+            <details class="calc-advanced" id="surfaceConditionBox">
+              <summary>Customize Coverage &amp; Wastage (Optional — Standard defaults pre-filled)</summary>
+              <div class="calc-advanced-body">
+                <div class="form-row cols-2">
+                  <div class="form-group">
+                    <label for="paintCoverage" class="form-label">Paint Coverage (sq ft / L per coat)</label>
+                    <input id="paintCoverage" type="number" min="40" max="450" step="5" value="220" class="form-control" />
+                    <span class="help-text">Standard single coat: ~220 interior, ~130 exterior.</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="primerCoats" class="form-label">Primer Coats</label>
+                    <select id="primerCoats" class="form-control">
+                      <option value="0">0 Coats (already primed)</option>
+                      <option value="1" selected>1 Coat (standard)</option>
+                      <option value="2">2 Coats (very porous new wall)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row cols-3">
+                  <div class="form-group mb-0">
+                    <label for="primerCoverage" class="form-label">Primer Cov. (sq ft/L)</label>
+                    <input id="primerCoverage" type="number" min="40" max="300" step="5" value="120" class="form-control" />
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="puttyCoverage" class="form-label">Putty (sq ft/kg, 2 coats)</label>
+                    <input id="puttyCoverage" type="number" min="8" max="40" step="1" value="15" class="form-control" />
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="wastage" class="form-label">Wastage Buffer (%)</label>
+                    <input id="wastage" type="number" min="0" max="25" step="1" value="10" class="form-control" />
+                  </div>
+                </div>
+                <p class="help-text mt-2 mb-0">White cement wall putty covers <strong>15–20 sq ft/kg for 2 coats combined</strong> (approx. 600–800 sq ft per 40 kg bag). Water-based primer covers ~100–130 sq ft/L per coat.</p>
+              </div>
+            </details>
           </div>
 
           <aside>
             <div class="result-box" aria-live="polite">
-              <h3>Estimated Material Quantities</h3>
-              <p style="font-size:0.86rem;">Includes your wastage buffer for rolling &amp; cutting-in losses.</p>
+              <h3>What You Need to Buy</h3>
+              <p style="font-size:0.86rem;" id="outSummarySub">Includes 10% practical wastage buffer.</p>
 
               <div class="result-grid">
-                <div class="result-stat">
-                  <span class="result-stat-label">Net Paintable Area</span>
-                  <span id="outNetSqft" class="result-stat-value">—</span>
-                </div>
-                <div class="result-stat">
-                  <span class="result-stat-label">In Square Metres</span>
-                  <span id="outNetSqm" class="result-stat-value">—</span>
-                </div>
                 <div class="result-stat">
                   <span class="result-stat-label">Paint Required</span>
                   <span id="outPaintL" class="result-stat-value">—</span>
@@ -209,27 +249,36 @@
                   <span class="result-stat-label">Primer Required</span>
                   <span id="outPrimerL" class="result-stat-value">—</span>
                 </div>
+                <div class="result-stat">
+                  <span class="result-stat-label">Net Wall Area</span>
+                  <span id="outNetSqft" class="result-stat-value">—</span>
+                </div>
+                <div class="result-stat">
+                  <span class="result-stat-label">In Square Metres</span>
+                  <span id="outNetSqm" class="result-stat-value">—</span>
+                </div>
               </div>
 
               <div class="result-total">
-                <span>Wall Putty Needed</span>
+                <span>Wall Putty (2 coats)</span>
                 <strong id="outPuttyKg">—</strong>
               </div>
 
               <ul class="breakdown-list">
                 <li><span>Gross Wall Area</span><span id="outGross">—</span></li>
                 <li><span>Door &amp; Window Deductions</span><span id="outDeduct">—</span></li>
-                <li><span>Recommended Pack Size Hint</span><span id="outPack">—</span></li>
+                <li><span>Paint Pack Suggestion</span><span id="outPack">—</span></li>
+                <li><span>Putty Bag Suggestion</span><span id="outPuttyPack">—</span></li>
               </ul>
 
               <div class="flex-wrap mt-3">
-                <a href="painting-cost-calculator.html" class="btn btn-terracotta btn-sm btn-block">Calculate Total Painting Cost →</a>
-                <a href="wall-area-calculator.html" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Measure Multiple Rooms</a>
+                <a href="painting-cost-calculator.html" id="btnToCost" class="btn btn-terracotta btn-sm btn-block">Calculate Cost for This Area →</a>
+                <button type="button" id="btnCopySummary" class="btn btn-outline btn-sm btn-block" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Copy Estimate Summary</button>
               </div>
             </div>
 
             <div class="notice mt-2">
-              <span style="font-size:0.82rem;"><strong>Note:</strong> Actual paint, primer, and putty quantities vary depending on plaster porosity, roller type, dilution ratio, and colour shift. Always confirm final order quantities with your painter or dealer.</span>
+              <span style="font-size:0.82rem;"><strong>Accuracy Note:</strong> Calculations use official Indian/global typical specs (putty 15 sq ft/kg for 2 coats combined, primer 120 sq ft/L, interior paint 220 sq ft/L/coat, exterior 130 sq ft/L/coat). Actual site use varies with wall roughness and dilution.</span>
             </div>
           </aside>
         </div>
@@ -243,7 +292,8 @@
   <script src="assets/js/site.js"></script>
   <script>
     (function () {
-      const SQFT_PER_SQM = 10.7639;
+      const SQFT_PER_SQM = 10.7639104;
+      const FT_PER_M = 3.2808399;
       const DOOR_SQFT = 21;
       const WIN_SQFT = 15;
       const $ = (id) => document.getElementById(id);
@@ -251,8 +301,42 @@
       function toFt(val, unit) {
         const v = Math.max(0, parseFloat(val) || 0);
         if (unit === "in") return v / 12;
-        if (unit === "m") return v * 3.28084;
+        if (unit === "m") return v * FT_PER_M;
         return v;
+      }
+
+      function formatPackHint(litres) {
+        if (litres <= 0) return "0 L";
+        let rem = Math.ceil(litres);
+        const parts = [];
+        [20, 10, 4, 1].forEach((sz) => {
+          const cnt = Math.floor(rem / sz);
+          if (cnt > 0) {
+            parts.push(`${cnt}×${sz}L`);
+            rem -= cnt * sz;
+          }
+        });
+        return parts.join(" + ");
+      }
+
+      function formatPuttyBags(kg) {
+        if (kg <= 0) return "Not needed (repaint)";
+        let rem = Math.ceil(kg);
+        let b40 = Math.floor(rem / 40);
+        rem -= b40 * 40;
+        let b20 = 0, b5 = 0;
+        if (rem > 20) {
+          b40 += 1;
+        } else if (rem > 5) {
+          b20 = 1;
+        } else if (rem > 0) {
+          b5 = 1;
+        }
+        const parts = [];
+        if (b40 > 0) parts.push(`${b40}×40kg`);
+        if (b20 > 0) parts.push(`${b20}×20kg`);
+        if (b5 > 0) parts.push(`${b5}×5kg`);
+        return parts.join(" + ");
       }
 
       function toggleMode() {
@@ -261,6 +345,8 @@
         $("directAreaInput").classList.toggle("hidden", isRoom);
         calc();
       }
+
+      let lastSummaryText = "";
 
       function calc() {
         let grossSqft = 0;
@@ -286,17 +372,32 @@
         const netSqft = Math.max(0, grossSqft - deductSqft);
         const netSqm = netSqft / SQFT_PER_SQM;
 
+        const warnEl = $("deductWarn");
+        if (deductSqft > grossSqft && grossSqft > 0) {
+          warnEl.textContent = `Door & window deductions (${Math.round(deductSqft)} sq ft) are larger than your wall area (${Math.round(grossSqft)} sq ft). Net area set to 0 sq ft — please check your inputs.`;
+          warnEl.classList.remove("hidden");
+        } else {
+          warnEl.classList.add("hidden");
+        }
+
         const coats = Math.max(1, parseInt($("coats").value, 10) || 2);
+        const primerCoats = Math.max(0, parseInt($("primerCoats").value, 10) || 0);
         const pCov = Math.max(10, parseFloat($("paintCoverage").value) || 220);
         const prCov = Math.max(10, parseFloat($("primerCoverage").value) || 120);
-        const ptCov = Math.max(1, parseFloat($("puttyCoverage").value) || 16);
-        const waste = 1 + Math.max(0, parseFloat($("wastage").value) || 0) / 100;
+        const ptCov = Math.max(1, parseFloat($("puttyCoverage").value) || 15);
+        const wastePct = Math.max(0, Math.min(25, parseFloat($("wastage").value) || 0));
+        const waste = 1 + wastePct / 100;
         const isFresh = $("surfaceCondition").value === "fresh";
 
+        // Official standard formulas:
+        // - Topcoat paint: (Area × Coats ÷ single-coat coverage) × wastage
+        // - Primer: (Area × Primer coats ÷ single-coat coverage) × wastage
+        // - Wall Putty: (Area ÷ 2-coat combined coverage [~15 sq ft/kg]) × wastage
         const paintL = (netSqft * coats / pCov) * waste;
-        const primerL = (netSqft / prCov) * waste;
-        const puttyKg = isFresh ? (netSqft * 2 / ptCov) * waste : 0;
+        const primerL = primerCoats > 0 ? (netSqft * primerCoats / prCov) * waste : 0;
+        const puttyKg = isFresh ? (netSqft / ptCov) * waste : 0;
 
+        $("outSummarySub").textContent = `Includes ${wastePct}% wastage buffer · ${coats} topcoat${coats > 1 ? "s" : ""} · ${primerCoats} primer coat${primerCoats === 1 ? "" : "s"}.`;
         $("outNetSqft").textContent = `${Math.round(netSqft).toLocaleString()} sq ft`;
         $("outNetSqm").textContent = `${netSqm.toFixed(1)} sq m`;
         $("outPaintL").textContent = `${paintL.toFixed(1)} L`;
@@ -304,19 +405,87 @@
         $("outPuttyKg").textContent = isFresh ? `${puttyKg.toFixed(1)} kg` : "0 kg (repaint)";
         $("outGross").textContent = `${Math.round(grossSqft).toLocaleString()} sq ft`;
         $("outDeduct").textContent = `−${Math.round(deductSqft).toLocaleString()} sq ft`;
+        $("outPack").textContent = formatPackHint(paintL);
+        $("outPuttyPack").textContent = formatPuttyBags(puttyKg);
 
-        const ceilL = Math.ceil(paintL);
-        let hint = `${ceilL} L`;
-        if (ceilL >= 20) hint = `${Math.floor(ceilL / 20)}×20L + ${ceilL % 20}L`;
-        else if (ceilL >= 10) hint = `1×10L + ${ceilL - 10}L`;
-        else if (ceilL >= 4) hint = `${Math.floor(ceilL / 4)}×4L + ${ceilL % 4}L`;
-        $("outPack").textContent = hint;
+        const pType = $("paintType").value;
+        const costHref = `painting-cost-calculator.html?area=${Math.round(netSqft)}&type=${pType}&coats=${coats}&putty=${isFresh ? "yes" : "no"}&primer=${primerCoats}`;
+        $("btnToCost").href = costHref;
+        $("tabCostLink").href = costHref;
+
+        lastSummaryText =
+          `homepaintingtool.com Paint Estimate\n` +
+          `Type: ${pType === "exterior" ? "Exterior" : "Interior"} (${isFresh ? "Fresh wall with putty" : "Smooth repaint"})\n` +
+          `Net Area: ${Math.round(netSqft)} sq ft (${netSqm.toFixed(1)} sq m)\n` +
+          `Paint (${coats} coats): ${paintL.toFixed(1)} L — Pack: ${formatPackHint(paintL)}\n` +
+          `Primer (${primerCoats} coat): ${primerL.toFixed(1)} L\n` +
+          `Wall Putty (2 coats): ${puttyKg.toFixed(1)} kg — ${formatPuttyBags(puttyKg)}`;
       }
+
+      $("paintType").addEventListener("change", () => {
+        const isExt = $("paintType").value === "exterior";
+        $("paintCoverage").value = isExt ? 130 : 220;
+        calc();
+      });
+
+      const PRESETS = {
+        bedroom: { mode: "room", type: "interior", L: 12, W: 10, H: 10, walls: 4, ceiling: "no", doors: 1, windows: 1, fresh: "fresh" },
+        living:  { mode: "room", type: "interior", L: 16, W: 12, H: 10, walls: 4, ceiling: "no", doors: 2, windows: 2, fresh: "fresh" },
+        "2bhk":  { mode: "area", type: "interior", area: 1800, doors: 0, windows: 0, fresh: "fresh" },
+        "3bhk":  { mode: "area", type: "interior", area: 2600, doors: 0, windows: 0, fresh: "fresh" },
+        exterior:{ mode: "area", type: "exterior", area: 2200, doors: 0, windows: 0, fresh: "repaint" }
+      };
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          $("paintType").value = p.type;
+          $("paintCoverage").value = p.type === "exterior" ? 130 : 220;
+          $("surfaceCondition").value = p.fresh;
+          $("inputMode").value = p.mode;
+          if (p.mode === "room") {
+            $("unit").value = "ft";
+            $("length").value = p.L;
+            $("width").value = p.W;
+            $("height").value = p.H;
+            $("walls").value = String(p.walls);
+            $("includeCeiling").value = p.ceiling;
+          } else {
+            $("directAreaUnit").value = "sqft";
+            $("directArea").value = p.area;
+          }
+          $("doors").value = p.doors;
+          $("windows").value = p.windows;
+          toggleMode();
+          window.HomePaint.showToast(`Loaded ${btn.textContent} preset`);
+        });
+      });
+
+      $("btnCopySummary").addEventListener("click", () => {
+        window.HomePaint.copyText(lastSummaryText);
+      });
 
       $("inputMode").addEventListener("change", toggleMode);
       $("btnRecalc").addEventListener("click", calc);
-      document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc));
-      calc();
+      document.querySelectorAll("input, select").forEach((el) => {
+        el.addEventListener("input", calc);
+        el.addEventListener("change", calc);
+      });
+
+      // Honour incoming ?area=... from Wall Area Calculator
+      const qs = new URLSearchParams(window.location.search);
+      const qArea = parseFloat(qs.get("area"));
+      if (qArea > 0) {
+        $("inputMode").value = "area";
+        $("directAreaUnit").value = "sqft";
+        $("directArea").value = Math.round(qArea);
+        $("doors").value = 0;
+        $("windows").value = 0;
+        toggleMode();
+      } else {
+        calc();
+      }
     })();
   </script>
 </body>
