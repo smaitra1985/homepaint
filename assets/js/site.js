@@ -111,7 +111,7 @@
                 <div class="nav-mega-col">
                   <div class="nav-mega-heading">Colour Planning Tools</div>
                   <a href="colour-combination-generator.html" role="menuitem">Colour Combination Generator<span>11 harmony &amp; Indian style modes</span></a>
-                  <a href="paint-brand-and-shade-explorer.html" role="menuitem">Explore All 23 Brands (184 Shades)<span>Verified codes + approx HEX</span></a>
+                  <a href="paint-brand-and-shade-explorer.html" role="menuitem">Explore All 23 Brands (290 Shades)<span>Verified codes + approx HEX</span></a>
                   <div class="nav-mega-heading" style="margin-top:8px;">India (8 Major Brands)</div>
                   <div class="nav-brand-chips">
                     <a href="paint-brand-and-shade-explorer.html?brand=Asian+Paints">Asian Paints</a>
@@ -248,7 +248,7 @@
             <button type="button" class="mobile-acc-btn" aria-expanded="false">Brands (23) &amp; Colour Tools <span class="caret">▾</span></button>
             <div class="mobile-acc-panel">
               <a href="colour-combination-generator.html">Colour Combination Generator</a>
-              <a href="paint-brand-and-shade-explorer.html">All 23 Brands (184 Shades)</a>
+              <a href="paint-brand-and-shade-explorer.html">All 23 Brands (290 Shades)</a>
               <div class="mobile-acc-sublabel">Popular Indian Brands</div>
               <div class="nav-brand-chips">
                 <a href="paint-brand-and-shade-explorer.html?brand=Asian+Paints">Asian Paints</a>

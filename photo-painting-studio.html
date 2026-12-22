@@ -158,14 +158,22 @@
               </select>
             </div>
             <div class="form-group mb-1">
-              <label for="wallDesignSelect" class="form-label" style="font-size:0.8rem;">Wall Brush Design / Texture</label>
-              <select id="wallDesignSelect" class="form-control" style="min-height:38px;padding:6px 10px;font-size:0.85rem;">
+              <label for="wallDesignSelect" class="form-label" style="font-size:0.8rem;">Custom Wall Brush Design (12 Patterns)</label>
+              <p class="help-text mb-1" style="font-size:0.72rem;line-height:1.35;">Click any design to auto-select its matching brush &amp; apply immediately to painted walls.</p>
+              <div id="patternGrid" class="pattern-grid" role="radiogroup" aria-label="Brush design and wall pattern gallery"></div>
+              <select id="wallDesignSelect" class="form-control mt-1" style="min-height:36px;padding:5px 9px;font-size:0.8rem;" aria-label="Wall brush design dropdown">
                 <option value="solid">Smooth Solid Paint</option>
                 <option value="roller">Roller Stipple Texture</option>
                 <option value="sponge">Sponge / Limewash Cloud</option>
                 <option value="brushed">Artisan Cross-Brushed</option>
-                <option value="stripes">Subtle Vertical Stripes</option>
+                <option value="stripes">Vertical Stripes</option>
+                <option value="hstripes">Horizontal Stripes</option>
+                <option value="chevron">Modern Chevron / Zigzag</option>
+                <option value="herringbone">Herringbone Accent</option>
+                <option value="brick">Faux Brick / Stone</option>
                 <option value="stucco">Sand / Stucco Texture</option>
+                <option value="marble">Soft Marble Veins</option>
+                <option value="damask">Diamond Lattice</option>
               </select>
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;margin:8px 0 4px;cursor:pointer;">
@@ -224,8 +232,14 @@
               <option value="roller">Design: Roller</option>
               <option value="sponge">Design: Sponge</option>
               <option value="brushed">Design: Brushed</option>
-              <option value="stripes">Design: Stripes</option>
+              <option value="stripes">Design: V-Stripes</option>
+              <option value="hstripes">Design: H-Stripes</option>
+              <option value="chevron">Design: Chevron</option>
+              <option value="herringbone">Design: Herringbone</option>
+              <option value="brick">Design: Faux Brick</option>
               <option value="stucco">Design: Stucco</option>
+              <option value="marble">Design: Marble</option>
+              <option value="damask">Design: Lattice</option>
             </select>
           </div>
 
@@ -289,7 +303,13 @@
                 <option value="sponge">Sponge / Cloud</option>
                 <option value="brushed">Cross-Brushed</option>
                 <option value="stripes">Vertical Stripes</option>
+                <option value="hstripes">Horizontal Stripes</option>
+                <option value="chevron">Chevron / Zigzag</option>
+                <option value="herringbone">Herringbone</option>
+                <option value="brick">Faux Brick</option>
                 <option value="stucco">Sand / Stucco</option>
+                <option value="marble">Marble Veins</option>
+                <option value="damask">Diamond Lattice</option>
               </select>
               <button type="button" id="polyCloseBtn">✓ Close Polygon</button>
               <button type="button" id="polyUndoBtn" class="cancel">↶ Undo Point</button>

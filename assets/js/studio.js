@@ -114,7 +114,7 @@
       "layersList", "btnAddLayer", "chkShowOverlay",
       "wallTabsList", "btnQuickAddWall",
       "brushSizeRange", "brushSizeVal", "opacityRange", "opacityVal",
-      "featherRange", "featherVal", "finishSelect", "wallDesignSelect", "quickDesignSelect", "brushDescText",
+      "featherRange", "featherVal", "finishSelect", "wallDesignSelect", "quickDesignSelect", "patternGrid", "brushDescText",
       "svCanvas", "svDot", "hueCanvas", "hueDot", "svWrap", "hueWrap",
       "activeColourBox", "activeColourHexText", "activeColourNameText",
       "hexInput", "btnApplyHex", "btnToggleFav",
@@ -187,7 +187,7 @@
       hex: HP.normalizeHex(hex) || "#2A4B3C",
       opacity: state.opacity,
       finish: state.finish,
-      pattern: "solid", // solid | roller | sponge | brushed | stripes | stucco
+      pattern: "solid", // solid | roller | sponge | brushed | stripes | hstripes | chevron | herringbone | brick | stucco | marble | damask
       visible: true,
       maskCanvas,
       maskCtx: maskCanvas.getContext("2d", { willReadFrequently: true }),
@@ -233,6 +233,7 @@
     if (el.quickDesignSelect) el.quickDesignSelect.value = pat;
     if (el.polyDesignSelect) el.polyDesignSelect.value = pat;
     if (el.polyWallName) el.polyWallName.textContent = `Wall: ${layer.name} (${layer.hex})`;
+    syncPatternGridUI(pat, layer.hex);
     renderLayers();
     if (state.imgLoaded) {
       setStatus(`Painting: ${layer.name} (${layer.hex}) — Pick a different wall tab above to use another colour.`);
@@ -282,6 +283,7 @@
           if (meta) meta.textContent = `${hex} · ${Math.round(layer.opacity * 100)}% · ${layer.finish}`;
         }
         state.compDirty = true;
+        syncPatternGridUI(layer.pattern || "solid", hex);
         scheduleRender();
         setStatus(`Updated ${layer.name} colour to ${hex}.`);
       });
@@ -418,6 +420,11 @@
       el.opacityRange.value = Math.round(al.opacity * 100);
       el.opacityVal.textContent = Math.round(al.opacity * 100) + "%";
       el.finishSelect.value = al.finish;
+      const rpat = al.pattern || "solid";
+      if (el.wallDesignSelect) el.wallDesignSelect.value = rpat;
+      if (el.quickDesignSelect) el.quickDesignSelect.value = rpat;
+      if (el.polyDesignSelect) el.polyDesignSelect.value = rpat;
+      syncPatternGridUI(rpat, al.hex);
     }
     state.compDirty = true;
     renderLayers();
@@ -617,7 +624,7 @@
             lightFactor = 0.22 + Math.min(1.38, lightFactor) * 0.80;
           }
 
-          // Per-wall procedural brush design / texture modulation (exported cleanly in JPG!)
+          // Per-wall procedural brush design / texture modulation (12 real patterns, exported cleanly in JPG!)
           let patDelta = 0;
           if (pat !== "solid") {
             const pIdx = i >> 2;
@@ -643,12 +650,58 @@
               // Elegant subtle tone-on-tone vertical accent stripes
               const stripe = ((Math.floor(px / 34)) % 2 === 0) ? 1 : -1;
               patDelta = stripe * 15;
+            } else if (pat === "hstripes") {
+              // Modern horizontal banded wall stripes
+              const band = ((Math.floor(py / 30)) % 2 === 0) ? 1 : -1;
+              patDelta = band * 15;
+            } else if (pat === "chevron") {
+              // Crisp architectural chevron / zigzag feature pattern
+              const period = 56;
+              const half = period / 2;
+              const tx = px % period;
+              const tri = tx < half ? tx : (period - tx);
+              const wave = Math.floor((py + tri * 0.95) / 22) % 2 === 0 ? 1 : -1;
+              patDelta = wave * 15;
+            } else if (pat === "herringbone") {
+              // Woven diagonal herringbone accent pattern
+              const bx = Math.floor(px / 36);
+              const by = Math.floor(py / 36);
+              const dir = ((bx + by) % 2 === 0) ? (px + py) : (px - py);
+              const band = ((Math.floor(dir / 12)) & 1) === 0 ? 1 : -1;
+              patDelta = band * 14;
+            } else if (pat === "brick") {
+              // Faux brick / stone block course lines with subtle surface shade shift
+              const bw = 64, bh = 28;
+              const row = Math.floor(py / bh);
+              const shiftX = (px + (row % 2 === 0 ? 0 : bw / 2)) % bw;
+              const shiftY = py % bh;
+              const isMortar = shiftX < 3 || shiftY < 3;
+              if (isMortar) {
+                patDelta = 24;
+              } else {
+                const tileTone = (((row * 7 + Math.floor((px + (row % 2 ? bw / 2 : 0)) / bw) * 13) & 7) - 3.5) * 3.2;
+                patDelta = tileTone - 4;
+              }
             } else if (pat === "stucco") {
               // Fine tactile plaster / sandstone grit
               const hash = ((px * 374761393 + py * 668265263) ^ (px * py)) & 255;
               const fine = (hash / 127.5 - 1);
               const wave = Math.sin(px * 0.12) * Math.cos(py * 0.11) * 0.4;
               patDelta = (fine * 0.78 + wave) * 18;
+            } else if (pat === "marble") {
+              // Flowing Italian-style soft marble veining
+              const warp = Math.sin(px * 0.025 + Math.cos(py * 0.018) * 2.4) * 1.4 +
+                           Math.sin(py * 0.032 - px * 0.015) * 0.9;
+              const vein = Math.pow(Math.abs(Math.sin((px * 0.038 + py * 0.026) + warp * 1.6)), 0.45);
+              patDelta = (1 - vein) * 34 - 8;
+            } else if (pat === "damask") {
+              // Classic geometric diamond lattice trellis
+              const sz = 44;
+              const d1 = Math.abs(((px + py) % sz) - sz / 2);
+              const d2 = Math.abs(((px - py + 10000) % sz) - sz / 2);
+              const isLine = d1 < 2.2 || d2 < 2.2;
+              const isCenter = Math.abs(d1 - sz / 2) < 3.2 && Math.abs(d2 - sz / 2) < 3.2;
+              patDelta = isLine ? 22 : (isCenter ? 14 : -4);
             }
           }
 
@@ -872,6 +925,98 @@
     sponge: "Organic mottled stipple dabs for textured accent walls.",
     fan: "Soft multi-bristle feathered strokes for gentle blending."
   };
+
+  // 12 Custom Wall Brush Designs & auto-paired Brush Types (click to auto-switch brush & apply!)
+  const WALL_PATTERNS = [
+    { id: "solid",       label: "Solid",       brush: "flat",   desc: "Smooth solid paint" },
+    { id: "roller",      label: "Roller",      brush: "roller", desc: "Roller stipple texture" },
+    { id: "sponge",      label: "Limewash",    brush: "sponge", desc: "Sponge / limewash cloud" },
+    { id: "brushed",     label: "Brushed",     brush: "fan",    desc: "Artisan cross-brushed" },
+    { id: "stripes",     label: "V-Stripes",   brush: "trim",   desc: "Vertical accent stripes" },
+    { id: "hstripes",    label: "H-Stripes",   brush: "trim",   desc: "Horizontal band stripes" },
+    { id: "chevron",     label: "Chevron",     brush: "trim",   desc: "Modern zigzag chevron" },
+    { id: "herringbone", label: "Herringbone", brush: "trim",   desc: "Diagonal herringbone weave" },
+    { id: "brick",       label: "Faux Brick",  brush: "flat",   desc: "Faux brick / stone block" },
+    { id: "stucco",      label: "Stucco",      brush: "sponge", desc: "Sand / plaster stucco" },
+    { id: "marble",      label: "Marble",      brush: "fan",    desc: "Soft marble veining" },
+    { id: "damask",      label: "Lattice",     brush: "round",  desc: "Geometric diamond lattice" }
+  ];
+
+  function selectBrushType(brushId, switchToBrushTool) {
+    if (!BRUSH_DESCS[brushId]) return;
+    state.brushType = brushId;
+    document.querySelectorAll(".brush-type-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-brush") === brushId);
+    });
+    if (el.brushDescText) el.brushDescText.textContent = BRUSH_DESCS[brushId] || "";
+    if (switchToBrushTool && state.tool !== "brush") {
+      state.tool = "brush";
+      state.polyPts = [];
+      updatePolyBar();
+      document.querySelectorAll(".tool-btn").forEach((t) => {
+        t.classList.toggle("active", t.getAttribute("data-tool") === "brush");
+      });
+      if (el.studioCanvas) el.studioCanvas.style.cursor = "crosshair";
+    }
+  }
+
+  function syncPatternGridUI(activePat, wallHex) {
+    if (!el.patternGrid) return;
+    if (wallHex) el.patternGrid.style.setProperty("--pat-color", wallHex);
+    el.patternGrid.querySelectorAll(".pattern-card").forEach((card) => {
+      const active = card.getAttribute("data-pattern") === activePat;
+      card.classList.toggle("active", active);
+      card.setAttribute("aria-checked", active ? "true" : "false");
+    });
+  }
+
+  function applyWallDesign(val, autoSwitchBrush) {
+    const meta = WALL_PATTERNS.find((p) => p.id === val) || WALL_PATTERNS[0];
+    const al = getActiveLayer();
+    if (autoSwitchBrush && meta.brush) {
+      selectBrushType(meta.brush, true);
+    }
+    if (el.wallDesignSelect) el.wallDesignSelect.value = meta.id;
+    if (el.quickDesignSelect) el.quickDesignSelect.value = meta.id;
+    if (el.polyDesignSelect) el.polyDesignSelect.value = meta.id;
+    syncPatternGridUI(meta.id, al ? al.hex : state.hex);
+
+    if (!al) return;
+    al.pattern = meta.id;
+    state.compDirty = true;
+    renderLayers();
+    scheduleRender();
+
+    const brushLabel = meta.brush.charAt(0).toUpperCase() + meta.brush.slice(1);
+    if (al.hasPaint) {
+      HP.showToast(`Applied ${meta.label} (${brushLabel} brush) to ${al.name}`);
+      setStatus(`${al.name}: ${meta.desc} applied automatically using ${brushLabel} brush.`);
+    } else if (state.imgLoaded) {
+      HP.showToast(`${meta.label} + ${brushLabel} brush ready`);
+      setStatus(`${meta.desc} + ${brushLabel} brush selected for ${al.name}. Paint or draw a Polygon on the wall to see the pattern.`);
+    }
+  }
+
+  function renderPatternGrid() {
+    if (!el.patternGrid) return;
+    const al = getActiveLayer();
+    const activePat = (al && al.pattern) || "solid";
+    const wallHex = (al && al.hex) || state.hex;
+    el.patternGrid.style.setProperty("--pat-color", wallHex);
+    el.patternGrid.innerHTML = WALL_PATTERNS.map((p) => `
+      <button type="button" class="pattern-card${p.id === activePat ? " active" : ""}" data-pattern="${p.id}" role="radio" aria-checked="${p.id === activePat ? "true" : "false"}" title="${HP.escapeHtml(p.desc)} — auto-switches to ${p.brush} brush">
+        <span class="pattern-swatch pat-${p.id}"></span>
+        <span class="pattern-label">${HP.escapeHtml(p.label)}</span>
+        <span class="pattern-brush-tag">${p.brush}</span>
+      </button>
+    `).join("");
+
+    el.patternGrid.querySelectorAll(".pattern-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        applyWallDesign(card.getAttribute("data-pattern"), true);
+      });
+    });
+  }
 
   function stampBrushStroke(ctx, p0, p1, erase) {
     const r = Math.max(2, state.brushSize / 2);
@@ -1350,6 +1495,7 @@
     el.rgbG.value = rgb.g;
     el.rgbB.value = rgb.b;
     el.btnToggleFav.textContent = state.favColours.includes(state.hex) ? "♥ Saved" : "♡ Save";
+    syncPatternGridUI((getActiveLayer() && getActiveLayer().pattern) || "solid", state.hex);
     drawSVBox();
 
     if (applyToLayer) {
@@ -1947,15 +2093,8 @@
     // Brush type selector (Flat, Roller, Trim, Round, Sponge, Fan)
     document.querySelectorAll(".brush-type-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".brush-type-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.brushType = btn.getAttribute("data-brush");
-        if (el.brushDescText) el.brushDescText.textContent = BRUSH_DESCS[state.brushType] || "";
-        // Automatically switch active tool back to Brush when selecting a brush type
-        if (state.tool !== "brush") {
-          state.tool = "brush";
-          document.querySelectorAll(".tool-btn").forEach((t) => t.classList.toggle("active", t.getAttribute("data-tool") === "brush"));
-        }
+        const bid = btn.getAttribute("data-brush");
+        selectBrushType(bid, true);
         HP.showToast(`${btn.textContent.trim()} brush active`);
       });
     });
@@ -2015,21 +2154,9 @@
       }
     });
 
-    // Keep all 3 Wall Brush Design / Texture pickers synchronized for the selected wall
-    function applyWallDesign(val) {
-      const al = getActiveLayer();
-      if (!al) return;
-      al.pattern = val;
-      if (el.wallDesignSelect) el.wallDesignSelect.value = val;
-      if (el.quickDesignSelect) el.quickDesignSelect.value = val;
-      if (el.polyDesignSelect) el.polyDesignSelect.value = val;
-      state.compDirty = true;
-      renderLayers();
-      scheduleRender();
-      HP.showToast(`${al.name}: ${val} brush design applied`);
-    }
+    // Keep all 3 Wall Brush Design dropdowns & visual pattern cards synced (auto-switching brush type!)
     [el.wallDesignSelect, el.quickDesignSelect, el.polyDesignSelect].forEach((sel) => {
-      if (sel) sel.addEventListener("change", () => applyWallDesign(sel.value));
+      if (sel) sel.addEventListener("change", () => applyWallDesign(sel.value, true));
     });
     el.chkShowOverlay.addEventListener("change", () => {
       state.showOverlay = el.chkShowOverlay.checked;
@@ -2189,6 +2316,7 @@
     renderFamilyPills();
     renderSwatches();
     renderBrandPicker();
+    renderPatternGrid();
     renderRecentAndFavs();
     renderReadyPalettes();
     renderSamples();
