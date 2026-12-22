@@ -275,8 +275,8 @@ window.HP_DATA = (function () {
       id: "int-modern-kitchen",
       title: "Crisp White & Slate Kitchen",
       roomType: "Modern Kitchens",
-      img: "assets/images/ind-modular-kitchen.jpg",
-      alt: "Indian modular kitchen with matte off-white walls, sage cabinets, black granite counter, and steel chimney",
+      img: "assets/images/int-modern-kitchen.jpg",
+      alt: "Modern contemporary kitchen with chalk white painted walls, matte slate-grey lower cabinets, and warm wood countertop",
       main: { name: "Chalk White", hex: "#F3F2EC" },
       secondary: { name: "Slate Grey", hex: "#606B6E" },
       accent: { name: "Warm Terracotta", hex: "#B86B4E" },
@@ -317,8 +317,8 @@ window.HP_DATA = (function () {
       id: "int-bathroom",
       title: "Spa Sea-Salt Sanctuary",
       roomType: "Bathrooms",
-      img: "assets/images/int-small-living.jpg",
-      alt: "Soft sea-salt green-grey neutral inspiration ideal for calm spa bathrooms",
+      img: "assets/images/int-bathroom-spa.jpg",
+      alt: "Spa-inspired modern bathroom with soft sea-salt green-grey matte upper walls, porcelain white tiles, and teak vanity",
       main: { name: "Sea Salt Mist", hex: "#CDD2CA" },
       secondary: { name: "Porcelain White", hex: "#F4F4F0" },
       accent: { name: "Warm Teak", hex: "#9E7654" },
@@ -331,8 +331,8 @@ window.HP_DATA = (function () {
       id: "int-study-room",
       title: "Focus Taupe Study Nook",
       roomType: "Study Rooms",
-      img: "assets/images/int-home-office.jpg",
-      alt: "Quiet study room featuring slate-green walls, cream built-in shelves, and oak desk",
+      img: "assets/images/int-study-nook.jpg",
+      alt: "Quiet modern study nook with muted olive-green matte walls, warm parchment bookshelves, and honey oak desk",
       main: { name: "Muted Olive", hex: "#5C6B5E" },
       secondary: { name: "Warm Parchment", hex: "#ECE6D9" },
       accent: { name: "Honey Oak", hex: "#B38A5C" },
@@ -359,8 +359,8 @@ window.HP_DATA = (function () {
       id: "int-hallway",
       title: "Gallery Sandstone Hallway",
       roomType: "Hallways",
-      img: "assets/images/sample-living-room.jpg",
-      alt: "Clean bright neutral walls suitable for welcoming sunlit hallways and entry foyers",
+      img: "assets/images/int-hallway-foyer.jpg",
+      alt: "Bright welcoming residential hallway and foyer with soft sandstone beige walls, ivory trim, and woven runner",
       main: { name: "Soft Sandstone", hex: "#DFD5C5" },
       secondary: { name: "Pure Ivory", hex: "#F3EEDD" },
       accent: { name: "Charcoal Frame", hex: "#383D3B" },
@@ -373,8 +373,8 @@ window.HP_DATA = (function () {
       id: "int-staircase",
       title: "Two-Tone Modern Stairwell",
       roomType: "Staircases",
-      img: "assets/images/int-luxury-living.jpg",
-      alt: "Sophisticated cream and deep botanical green contrast suitable for dramatic staircases",
+      img: "assets/images/int-staircase-twotone.jpg",
+      alt: "Two-tone modern staircase painted linen cream on upper walls and heritage forest green on the lower wainscot with teak handrail",
       main: { name: "Linen Cream", hex: "#EFE9DC" },
       secondary: { name: "Heritage Green", hex: "#2E473B" },
       accent: { name: "Teak Handrail", hex: "#7A5236" },
@@ -446,8 +446,8 @@ window.HP_DATA = (function () {
       id: "ext-small-front",
       title: "Compact Cream & Clay Facade",
       category: "Small House Front Elevations",
-      img: "assets/images/ext-single-floor.jpg",
-      alt: "Small Indian single-floor house front elevation painted cream with muted terracotta panels",
+      img: "assets/images/ext-small-front.jpg",
+      alt: "Small Indian single-floor house front elevation painted ivory cream with terracotta trims, veranda pillars, and wooden door",
       main: { name: "Ivory Cream", hex: "#F3ECDF" },
       secondary: { name: "Muted Terracotta", hex: "#BC6D50" },
       accent: { name: "Charcoal Trim", hex: "#3A3F3D" },
@@ -485,8 +485,8 @@ window.HP_DATA = (function () {
       id: "ext-three-floor",
       title: "Vertical Greige & Charcoal",
       category: "Three-Floor Houses",
-      img: "assets/images/hero-exterior-indian.jpg",
-      alt: "Multi-storey house exterior colour combination using warm beige, greige, and charcoal accents",
+      img: "assets/images/ext-three-floor.jpg",
+      alt: "Three-floor modern house elevation painted light greige with vertical charcoal accent fins and warm cedar balcony soffits",
       main: { name: "Light Greige", hex: "#DBD4C7" },
       secondary: { name: "Deep Charcoal", hex: "#3D4245" },
       accent: { name: "Warm Cedar", hex: "#9D6642" },
@@ -524,8 +524,8 @@ window.HP_DATA = (function () {
       id: "ext-traditional",
       title: "Heritage Cream & Brick Trim",
       category: "Traditional Houses",
-      img: "assets/images/ext-single-floor.jpg",
-      alt: "Traditional Indian home exterior with warm cream walls, brick terracotta trim, and timber door",
+      img: "assets/images/ext-traditional-heritage.jpg",
+      alt: "Traditional Indian heritage courtyard house with off-white lime walls, brick red pillar trims, and carved rosewood door",
       main: { name: "Off-White Lime", hex: "#F1E9D8" },
       secondary: { name: "Brick Red", hex: "#9D4E3B" },
       accent: { name: "Dark Rosewood", hex: "#4D2E22" },
@@ -537,8 +537,8 @@ window.HP_DATA = (function () {
       id: "ext-contemporary",
       title: "Minimalist Putty & Slate",
       category: "Contemporary Houses",
-      img: "assets/images/hero-exterior-indian.jpg",
-      alt: "Contemporary residence exterior with smooth neutral putty walls and crisp dark grey accents",
+      img: "assets/images/ext-contemporary-slate.jpg",
+      alt: "Contemporary minimalist house exterior with smooth warm putty walls, slate graphite upper band, and soft terracotta entry",
       main: { name: "Warm Putty", hex: "#DDD7CC" },
       secondary: { name: "Slate Graphite", hex: "#4C5356" },
       accent: { name: "Soft Terracotta", hex: "#BA6F52" },
@@ -563,8 +563,8 @@ window.HP_DATA = (function () {
       id: "ext-duplex",
       title: "Family Duplex & Porch Contrast",
       category: "Duplexes",
-      img: "assets/images/ind-ext-middleclass-duplex.jpg",
-      alt: "Indian family duplex exterior combining warm cream walls, stone grey porch columns, and terracotta trim",
+      img: "assets/images/ext-duplex-porch.jpg",
+      alt: "Modern family duplex house with covered car porch in warm ivory, slate grey balcony parapets, and terracotta highlight strips",
       main: { name: "Warm Ivory", hex: "#F0EBE0" },
       secondary: { name: "Slate Grey", hex: "#5A5E5B" },
       accent: { name: "Warm Terracotta", hex: "#B06046" },
@@ -589,8 +589,8 @@ window.HP_DATA = (function () {
       id: "ext-boundary-walls",
       title: "Layered Stone & Charcoal Wall",
       category: "Boundary Walls",
-      img: "assets/images/ext-single-floor.jpg",
-      alt: "House boundary wall palette pairing warm cream columns with muted terracotta and charcoal base",
+      img: "assets/images/ext-boundary-wall.jpg",
+      alt: "Residential house compound boundary wall in limestone cream with charcoal painted plinth base and clay terracotta cap",
       main: { name: "Limestone Cream", hex: "#E6DFD2" },
       secondary: { name: "Charcoal Plinth", hex: "#424644" },
       accent: { name: "Clay Cap", hex: "#B06348" },
@@ -615,8 +615,8 @@ window.HP_DATA = (function () {
       id: "ext-gates",
       title: "Grand Entrance & Gate Contrast",
       category: "Gates and Entrances",
-      img: "assets/images/hero-exterior-indian.jpg",
-      alt: "Modern entrance gate colour pairing dark charcoal steel against warm cream plastered pillars",
+      img: "assets/images/ext-gate-entrance.jpg",
+      alt: "Modern house entrance with warm cream plastered pillars, matte charcoal steel gate, and warm cedar wood horizontal slats",
       main: { name: "Pillar Cream", hex: "#EFE8DC" },
       secondary: { name: "Matte Charcoal Gate", hex: "#2E3230" },
       accent: { name: "Cedar Inlay", hex: "#9E683E" },
@@ -647,8 +647,8 @@ window.HP_DATA = (function () {
       id: "proj-coastal-calm",
       title: "Monsoon Mist Minimalist Flat",
       style: "Calm Contemporary",
-      img: "assets/images/int-kids-bedroom.jpg",
-      alt: "Airy coastal sky blue, off-white, and soft grey coordinated apartment colour scheme",
+      img: "assets/images/int-coastal-flat.jpg",
+      alt: "Airy coastal-calm apartment living room with alabaster off-white walls, soft sky blue accent wall, and linen sofa",
       summary: "Bright, heat-cooling light blues and crisp whites ideal for sunlit urban apartments and compact rooms.",
       rooms: [
         { room: "Living Room", color: "Alabaster White", hex: "#EDEAE0", finish: "Eggshell" },
@@ -1265,7 +1265,7 @@ window.HP_DATA = (function () {
     { name: "Modern Facade", main: "#EFE8DA", secondary: "#7D7B75", accent: "#B25E44" }
   ];
 
-  // All 12 required Painting Guides & Articles
+  // All 12 complete, original, in-depth Painting Guides & Articles
   const PAINTING_GUIDES = [
     {
       id: "best-bedroom-wall-colours",
@@ -1275,15 +1275,22 @@ window.HP_DATA = (function () {
       img: "assets/images/int-master-bedroom.jpg",
       excerpt: "From muted sage green and pale ivory to warm greige — choose bedroom paint colours that match your daylight direction.",
       body: `
-        <p>Your bedroom should lower visual noise the moment you walk in. Instead of bright saturated primaries, choose low-chroma hues that soften both morning sunlight and warm bedside lamps.</p>
-        <h3>Top Proven Bedroom Combinations</h3>
+        <p>Your bedroom should lower visual noise the moment you walk in. Bright, heavily saturated primaries feel energizing under morning light, which makes winding down harder at night. Designers consistently favour softer, slightly muted hues that stay soothing under both daylight and warm 2700K–3000K bedside lamps.</p>
+        <h3>Match Colour Undertones to Window Light</h3>
         <ul>
-          <li><strong>Soft Sage + Warm Off-White:</strong> Grounding and nature-inspired; pair <em>#6F8374</em> behind the headboard with <em>#F4F0E8</em> on adjacent walls.</li>
-          <li><strong>Pale Ivory + Linen Taupe:</strong> Ideal for small or north-facing bedrooms needing brightness without harsh stark white.</li>
-          <li><strong>Muted Sky Blue + Birch Cream:</strong> Cool, airy tones work wonderfully in warm Indian summers and children's bedrooms.</li>
+          <li><strong>East- or South-facing bedrooms (bright, warm sun):</strong> Cooler neutrals, soft sage greens, eucalyptus, and misty sky blues keep hot afternoons feeling noticeably calmer and fresher.</li>
+          <li><strong>North- or West-facing bedrooms (dimmer or late-day light):</strong> Warm creams, pale ivory, dusty beige, and soft clay prevent walls from looking flat or chilly.</li>
         </ul>
-        <h3>Test Before You Paint</h3>
-        <p>Before buying full buckets, try a <strong>bedroom wall paint color simulator online</strong> using our free <a href="photo-painting-studio.html">Photo Painting Studio</a>. Upload a photo taken in your room's usual daylight, manually select the bed wall, and compare light vs dark shades side by side.</p>
+        <h3>Three Proven Bedroom Colour Pairings</h3>
+        <ul>
+          <li><strong>Soft Sage + Warm Off-White:</strong> Paint the headboard accent wall muted sage (<em>#6F8374</em>) and keep the remaining three walls warm off-white (<em>#F4F0E8</em>). Pair with walnut furniture and linen drapes.</li>
+          <li><strong>Pale Ivory + Linen Taupe:</strong> Ideal for compact bedrooms needing extra brightness without sterile stark white. Try <em>#F3E8D1</em> on main walls with taupe textiles.</li>
+          <li><strong>Muted Sky Blue + Birch Cream:</strong> Cool, airy tones work wonderfully through warm Indian summers and growing children's bedrooms.</li>
+        </ul>
+        <h3>Which Finish Works Best?</h3>
+        <p>Choose a <strong>washable matte or low-sheen eggshell</strong> for bedroom walls. Flat finishes absorb bedside glare and disguise minor plaster ripples while still letting you wipe away occasional marks near light switches.</p>
+        <h3>Preview Before You Buy</h3>
+        <p>Take a daylight photo of your own bedroom and try shades manually in the free <a href="photo-painting-studio.html?sample=master-bedroom">Photo Painting Studio</a>. Then paint small sample patches on two walls — morning and night lighting can shift how a colour looks dramatically.</p>
       `
     },
     {
@@ -1294,14 +1301,21 @@ window.HP_DATA = (function () {
       img: "assets/images/hero-living-room.jpg",
       excerpt: "Follow the 60-30-10 rule to balance main walls, accent colours, furniture, and natural wood effortlessly.",
       body: `
-        <p>Great living rooms rarely rely on a single flat colour. Designers use the <strong>60-30-10 rule</strong>: 60% dominant wall colour (usually a light cream, beige, or greige), 30% secondary tone (sofa, feature wall, curtains), and 10% accent colour (cushions, terracotta vase, artwork).</p>
-        <h3>Three Reliable Two-Colour Wall Combos</h3>
+        <p>Living rooms work harder than any other space in the house: they welcome morning guests, frame family TV evenings, and connect hallways to dining zones. Rather than relying on a single colour everywhere, interior designers rely on the simple <strong>60-30-10 rule</strong>:</p>
         <ul>
-          <li><strong>Warm Cream (#F2ECE1) + Forest Green (#2A4B3C):</strong> Crisp, architectural, and warm alongside oak or teak furniture.</li>
-          <li><strong>Alabaster (#EDEAE0) + Muted Terracotta (#B86144):</strong> Inviting earthy warmth ideal for dining-connected Indian living rooms.</li>
-          <li><strong>Agreeable Gray (#D1CBC1) + Deep Navy (#2F3D4C):</strong> Polished contemporary balance with brass or matte black lighting.</li>
+          <li><strong>60% Dominant colour:</strong> Main perimeter walls, usually a versatile warm cream, ivory, soft beige, or greige.</li>
+          <li><strong>30% Secondary colour:</strong> An accent wall, sofa upholstery, curtains, or wooden media unit that anchors the seating zone.</li>
+          <li><strong>10% Accent colour:</strong> Cushions, ceramic vases, rugs, artwork, and brass or matte-black lamps.</li>
         </ul>
-        <p>Preview any two-colour wall paint combination on your own photo in the <a href="photo-painting-studio.html">Photo Painting Studio</a> — zero login required.</p>
+        <h3>Four Reliable Two-Colour Wall Combos</h3>
+        <ul>
+          <li><strong>Warm Cream (#F2ECE1) + Forest Green (#2A4B3C):</strong> Crisp, architectural, and effortlessly rich alongside oak or Indian teakwood furniture.</li>
+          <li><strong>Alabaster (#EDEAE0) + Muted Terracotta (#B86144):</strong> Inviting earthy warmth that flows naturally into open dining-living layouts.</li>
+          <li><strong>Agreeable Gray (#D1CBC1) + Deep Navy (#2F3D4C):</strong> Balanced contemporary elegance that pairs sharply with brass sconces and pale marble flooring.</li>
+          <li><strong>Warm Ivory (#F3F0E6) + Muted Sage Blue (#8FA8AD):</strong> Bright, dust-forgiving, and welcoming for typical 2BHK and 3BHK apartment halls.</li>
+        </ul>
+        <h3>Don't Forget Adjacent Rooms</h3>
+        <p>Before locking a shade, check how it meets your ceiling, doors, and corridor. You can experiment with separate wall colours directly on your room photograph in our <a href="photo-painting-studio.html?sample=living">Photo Painting Studio</a> or explore paired harmonies in the <a href="colour-combination-generator.html">Colour Combination Generator</a>.</p>
       `
     },
     {
@@ -1312,13 +1326,17 @@ window.HP_DATA = (function () {
       img: "assets/images/int-small-living.jpg",
       excerpt: "Practical light-reflectance tricks, ceiling colour choices, and trim secrets for compact urban apartments.",
       body: `
-        <p>When working with a compact bedroom or study, light reflectance value (LRV) matters more than the colour family alone. Off-whites, warm creams, pale sage, and soft greige bounce daylight across tight corners.</p>
+        <p>A clever paint plan can make a compact bedroom, study, or urban living room feel noticeably taller, wider, and brighter — without moving a single piece of furniture. The key is <strong>Light Reflectance Value (LRV)</strong>: how much light a shade bounces back rather than absorbing.</p>
+        <h3>Five Smart Tricks for Compact Rooms</h3>
         <ul>
-          <li><strong>Soften contrast at corners:</strong> Low-contrast walls and trim reduce visual stop-lines so the room feels wider.</li>
-          <li><strong>Paint the ceiling a shade lighter:</strong> A crisp off-white ceiling draws the eye upward.</li>
-          <li><strong>Keep dark accents intentional:</strong> Limit deep colours to one short wall or built-in alcove rather than wrapping every wall.</li>
+          <li><strong>Choose soft, high-LRV neutrals:</strong> Off-whites, warm creams, pale sage, and airy greige reflect natural window light into dark corners.</li>
+          <li><strong>Reduce contrast at wall corners and trim:</strong> Sharp colour jumps draw a visual box around the room. Keeping doors, skirting, and frames within one or two shades of the wall lets the eye glide uninterrupted.</li>
+          <li><strong>Keep the ceiling bright:</strong> A crisp off-white ceiling slightly lighter than your walls creates an upward lift that makes low ceilings feel higher.</li>
+          <li><strong>Try low-contrast two-tone walls:</strong> A slightly darker lower third hides chair scuffs and makes narrow rooms feel grounded and structured.</li>
+          <li><strong>Keep deep accents focused:</strong> If you love a moody green, terracotta, or navy wall, reserve it for one short wall (such as behind the headboard or desk) rather than wrapping all four walls.</li>
         </ul>
-        <p>Explore our <a href="interior-painting-ideas.html">Interior Painting Ideas</a> or run a quick light vs dark comparison in the visualizer.</p>
+        <h3>Avoid Harsh Pure Hospital White</h3>
+        <p>Surprisingly, stark brilliant white can look grey and flat inside a dim small room. A cream with a whisper of warmth feels much more spacious and inviting. Browse real compact layouts in our <a href="interior-painting-ideas.html">Interior Painting Ideas</a> gallery and test shades side by side on your own wall photo.</p>
       `
     },
     {
@@ -1329,14 +1347,17 @@ window.HP_DATA = (function () {
       img: "assets/images/hero-exterior-indian.jpg",
       excerpt: "Choose dust-forgiving, UV-resistant facade colours suited to Indian sunlight, monsoons, and architectural styles.",
       body: `
-        <p>Exterior house paint faces harsh UV exposure, monsoon humidity, dust, and algae. The smartest modern Indian house exterior colours balance aesthetic contrast with practical upkeep.</p>
-        <h3>Winning Exterior Pairings</h3>
+        <p>Exterior house paint endures much tougher conditions than indoor walls — harsh summer UV rays, airborne road dust, monsoon humidity, and green algae growth. The smartest modern Indian exterior palettes combine clean architectural contrast with practical long-term maintenance.</p>
+        <h3>Timeless Facade Combinations</h3>
         <ul>
-          <li><strong>Warm Cream + Stone Grey + Terracotta Band:</strong> Classic two-storey combination that keeps interiors cooler in summer.</li>
-          <li><strong>Ivory Stucco + Olive Stone:</strong> Lush and grounded for villas and bungalows surrounded by greenery.</li>
-          <li><strong>Sandstone Beige + Matte Charcoal Gate:</strong> Crisp, contemporary, and forgiving on boundary walls.</li>
+          <li><strong>Warm Cream + Stone Grey + Terracotta Band:</strong> The classic two-storey balance. Light cream body walls reflect summer heat while grey and clay bands hide dust streaks near windows and balconies.</li>
+          <li><strong>Ivory Stucco + Olive Stone:</strong> Lush and grounded for bungalows and villas framed by lawns, compound trees, or terracotta roof tiles.</li>
+          <li><strong>Sandstone Beige + Matte Charcoal Trim:</strong> Sharp and modern on duplex elevations, especially paired with wooden entrance doors or black steel balcony railings.</li>
+          <li><strong>Pebble Beige + Taupe Bands:</strong> A low-maintenance favourite for mid-rise apartment buildings that stays crisp across multiple repaint cycles.</li>
         </ul>
-        <p>Compare options before calling a painter with our <a href="exterior-painting-ideas.html">Exterior Painting Ideas</a> gallery and <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</p>
+        <h3>Practical Facade Tips</h3>
+        <p>Bright pure whites look dazzling on day one but show rain streaks quickly along parapet ledges. Using a slightly darker shade for the <strong>lower plinth and boundary wall base</strong> hides mud splashes cleanly during monsoon months. Remember that direct outdoor sunlight makes colours appear roughly <strong>one to two shades lighter</strong> than they look on a small indoor shade card.</p>
+        <p>Browse 15 house styles in <a href="exterior-painting-ideas.html">Exterior Painting Ideas</a>, preview colours on your facade photo, and budget materials accurately with our <a href="painting-cost-calculator.html?type=exterior">Exterior Cost Calculator</a>.</p>
       `
     },
     {
@@ -1347,13 +1368,20 @@ window.HP_DATA = (function () {
       img: "assets/images/sample-living-room.jpg",
       excerpt: "Stop overbuying or running short mid-wall. Learn the simple wall area, deduction, coat, and wastage formula.",
       body: `
-        <p>Calculating paint quantity takes three clear steps:</p>
+        <p>Guessing paint quantity leads to two frustrating problems: buying extra buckets that expire in storage, or running short mid-wall and ending up with a slightly mismatched batch. Fortunately, calculating paint takes just four simple steps:</p>
+        <h3>Step-by-Step Formula</h3>
         <ol>
-          <li><strong>Gross Wall Area:</strong> 2 × (Room Length + Room Width) × Wall Height (or sum each painted wall).</li>
-          <li><strong>Subtract Openings:</strong> Deduct standard doors (~21 sq ft each) and windows (~12–16 sq ft each).</li>
-          <li><strong>Divide by Coverage &amp; Multiply by Coats:</strong> Standard interior emulsion covers ~100–120 sq ft per litre for 2 coats (or ~220–260 sq ft/L per single coat depending on surface texture). Add 10% wastage buffer.</li>
+          <li><strong>Calculate Gross Wall Area:</strong> For a rectangular room, use <code>2 × (Length + Width) × Wall Height</code>. For example, a 14 × 12 ft room with a 10 ft ceiling equals <code>2 × (14 + 12) × 10 = 520 sq ft</code>.</li>
+          <li><strong>Subtract Doors &amp; Windows:</strong> Deduct roughly <strong>21 sq ft per standard door</strong> (7 × 3 ft) and <strong>15 sq ft per standard window</strong> (5 × 3 ft). One door and two windows subtract 51 sq ft, leaving <strong>469 sq ft net area</strong>.</li>
+          <li><strong>Apply Coverage &amp; Number of Coats:</strong> Standard interior emulsion covers about <strong>220 sq ft/L per coat</strong> (roughly 110 sq ft/L for 2 coats). Exterior weatherproof emulsion covers around <strong>130 sq ft/L per coat</strong>. Formula: <code>(Net Area × Coats) ÷ Coverage per Coat</code>.</li>
+          <li><strong>Add a 10% Wastage Buffer:</strong> Rolling losses, brush cutting-in, and minor touch-ups add ~10%.</li>
         </ol>
-        <p>Skip manual arithmetic with our free <a href="paint-calculator.html">Paint Calculator</a> and <a href="wall-area-calculator.html">Wall Area Calculator</a> — supporting feet, inches, and metres.</p>
+        <h3>What About Primer and Wall Putty?</h3>
+        <ul>
+          <li><strong>Primer (1 coat):</strong> Water-thinnable wall primer typically covers <strong>100–130 sq ft per litre</strong>.</li>
+          <li><strong>White Cement Wall Putty (2 coats combined):</strong> Official manufacturer specs cover <strong>15–20 sq ft per kg for both coats together</strong> — meaning one 40 kg bag covers roughly 600–800 sq ft finished.</li>
+        </ul>
+        <p>Skip manual arithmetic with our free <a href="wall-area-calculator.html">Wall Area Calculator</a> and <a href="paint-calculator.html">Paint, Primer &amp; Putty Calculator</a> — supporting feet, inches, and metres.</p>
       `
     },
     {
@@ -1362,16 +1390,19 @@ window.HP_DATA = (function () {
       category: "How-To",
       readTime: "6 min read",
       img: "assets/images/sample-bedroom.jpg",
-      excerpt: "80% of a durable, silky wall finish happens before the first coat of paint. Here is the exact prep sequence.",
+      excerpt: "Most of a smooth, long-lasting paint finish happens before the first coat goes on. Follow this exact prep sequence.",
       body: `
-        <p>Skipping wall prep is the fastest way to get peeling, patchy, or uneven paint. Follow this order:</p>
+        <p>Professional painters spend nearly as much time preparing a wall as actually rolling paint onto it. Skipping prep is the number-one reason fresh paint peels, bubbles, shows roller lines, or looks patchy after only a few months.</p>
+        <h3>Complete Wall Prep Sequence</h3>
         <ol>
-          <li>Move furniture to the centre and cover floors with drop cloths or old newspapers.</li>
-          <li>Fix dampness, seepage, or active leaks first — no paint can seal active water pressure.</li>
-          <li>Scrape loose flaking paint and sand glossy spots lightly with 180-grit sandpaper.</li>
-          <li>Fill cracks and nail holes with exterior/interior crack filler or putty, then sand smooth once dry.</li>
-          <li>Wipe away all sanding dust with a slightly damp cloth and let dry completely before priming.</li>
+          <li><strong>Protect the Room:</strong> Shift furniture to the centre, cover it with plastic sheets, lay canvas drop cloths on the floor, and unscrew switchboard cover plates rather than painting around them.</li>
+          <li><strong>Fix Moisture &amp; Dampness First:</strong> No decorative paint can stop active water seepage. Repair roof leaks, cracked exterior plaster, or leaking plumbing pipes and allow the masonry to dry fully before priming.</li>
+          <li><strong>Scrape &amp; Sand:</strong> Remove flaking or chalky old paint with a putty knife. Lightly sand glossy areas and raised ridges with 150–180 grit sandpaper so the new coat grips evenly.</li>
+          <li><strong>Fill Cracks &amp; Nail Holes:</strong> Press acrylic crack filler or wall putty smoothly into hairline cracks and fastener holes. Once fully dry, sand flush to the surrounding wall.</li>
+          <li><strong>Clean Dust &amp; Oil:</strong> Wipe away every trace of sanding dust with a barely damp microfibre cloth. In kitchens, wipe grease smudges with mild soapy water and rinse clean.</li>
+          <li><strong>Apply Painter's Tape:</strong> Mask ceiling corners, wooden frames, and marble skirting cleanly, pressing edges firmly to prevent bleed-through.</li>
         </ol>
+        <p>Allow newly plastered cement walls at least <strong>28 days to cure</strong> before applying primer and paint. For roller and brush recommendations, visit our <a href="painting-brushes-and-tools.html">Brushes &amp; Painting Tools Guide</a>.</p>
       `
     },
     {
@@ -1382,12 +1413,17 @@ window.HP_DATA = (function () {
       img: "assets/images/int-home-office.jpg",
       excerpt: "Understand when putty levels the wall, when primer seals and bonds the paint, and how to save money safely.",
       body: `
-        <p>Homeowners often confuse putty and primer because both go on before colour — yet they solve completely different problems:</p>
+        <p>Homeowners frequently mix up primer and wall putty because both are white base layers applied before colour. Yet they perform completely different jobs — and understanding the difference prevents overspending on work your walls may not need.</p>
+        <h3>Wall Putty = Smooth Surface Levelling</h3>
+        <p>Wall putty is a thick paste (white cement-based for bare plaster or acrylic-based for interiors) applied with a putty blade in <strong>two thin coats</strong> up to ~1.5 mm total thickness. It fills micro-pits, trowel marks, and minor unevenness so the wall feels glass-smooth to the touch.</p>
+        <h3>Primer = Bonding, Sealing &amp; True Colour</h3>
+        <p>Primer is a liquid undercoat that penetrates slightly into the plaster or putty. It seals uneven porosity so your expensive topcoat doesn't soak in patchily, blocks alkali salts on fresh cement, and boosts true pigment brightness and long-term adhesion.</p>
+        <h3>Which Sequence Does Your Wall Need?</h3>
         <ul>
-          <li><strong>Wall Putty:</strong> A cement- or acrylic-based paste applied in thin coats to level undulations, hairlines, and rough plaster so the wall feels glass-smooth.</li>
-          <li><strong>Primer:</strong> A liquid bonding coat that seals porous surfaces, prevents paint from soaking unevenly, blocks alkali salts on fresh plaster, and boosts topcoat adhesion and true colour payoff.</li>
+          <li><strong>Brand-new / rough plastered walls:</strong> 1 coat Primer → 2 coats Putty → Fine Sanding → 1 coat Primer → 2 coats Topcoat Emulsion.</li>
+          <li><strong>Repainting smooth, healthy walls:</strong> Skip full putty — spot-fill small nail holes, sand lightly, apply <strong>1 coat Primer + 2 coats Topcoat</strong>.</li>
         </ul>
-        <p><strong>Standard sequence for new walls:</strong> 1 coat Primer → 2 coats Putty → Sanding → 1 coat Primer → 2 coats Topcoat Emulsion. For repaints on sound, smooth walls, skip putty and apply 1 coat primer + 2 topcoats.</p>
+        <p>Switching between fresh walls and smooth repaints in our <a href="paint-calculator.html">Paint Calculator</a> adjusts putty quantities automatically.</p>
       `
     },
     {
@@ -1398,11 +1434,20 @@ window.HP_DATA = (function () {
       img: "assets/images/ext-single-floor.jpg",
       excerpt: "Why exterior paint resists sun and rain while interior paint prioritizes scrubbability and low VOC indoor air quality.",
       body: `
-        <p>Although both are water-based emulsions, their resin chemistry differs sharply:</p>
+        <p>At first glance, interior and exterior water-based emulsions look identical inside the bucket — both mix with water, roll on smoothly, and come in matching colour decks. However, their underlying binder chemistry is engineered for completely different environments.</p>
+        <h3>Interior Emulsion</h3>
         <ul>
-          <li><strong>Interior Paint:</strong> Formulated for low VOC odour, stain resistance, scrubbability, and smooth soft aesthetics indoors. Using it outdoors leads to rapid chalking, fading, and algae.</li>
-          <li><strong>Exterior Paint:</strong> Built with flexible UV-resistant binders and anti-algal/anti-fungal additives to handle rain, sun, and temperature swings. Using it indoors isn't recommended due to higher odour/biocide additives.</li>
+          <li>Built with harder, tighter resins designed to resist fingerprints, crayon marks, food stains, and repeated damp wiping.</li>
+          <li>Formulated for <strong>low odour and low VOC</strong> (Volatile Organic Compounds) so bedrooms and living areas stay safe for indoor air quality.</li>
+          <li><em>What happens outdoors?</em> Direct UV rays and monsoon rain break down interior binders rapidly, leading to fading, chalking, peeling, and algae growth within a season or two.</li>
         </ul>
+        <h3>Exterior Emulsion</h3>
+        <ul>
+          <li>Uses <strong>flexible elastomeric or UV-stable acrylic resins</strong> that expand and contract slightly as walls heat up in afternoon sun and cool down overnight.</li>
+          <li>Includes anti-algal, anti-fungal, and water-repellent additives tailored for outdoor humidity and heavy rain.</li>
+          <li><em>What happens indoors?</em> Because exterior paints carry stronger biocide additives and higher odour, they are not recommended for enclosed bedrooms, kitchens, or nurseries.</li>
+        </ul>
+        <p>The one smart exception is a heavily damp, semi-open balcony ceiling or shaded porch — check manufacturer specs or ask your paint dealer for breathable semi-exterior products.</p>
       `
     },
     {
@@ -1413,18 +1458,21 @@ window.HP_DATA = (function () {
       img: "assets/images/int-dining-room.jpg",
       excerpt: "Match sheen level to room traffic, natural light, and wall imperfections so every room wears gracefully.",
       body: `
-        <p>The exact same paint colour looks slightly darker and crisper in gloss than in flat matte. Match sheen to how each room is used:</p>
+        <p>Two buckets mixed to the exact same shade code can look noticeably different once dried depending on their sheen level. Higher sheen reflects more light, intensifying colour depth and washability — while lower sheen softens glare and hides plaster imperfections.</p>
         <div class="table-wrap mt-2 mb-2">
           <table>
-            <thead><tr><th>Finish</th><th>Best Rooms</th><th>Key Benefit</th></tr></thead>
+            <thead><tr><th>Finish / Sheen</th><th>Best Rooms</th><th>Cleanability</th><th>Key Strength</th></tr></thead>
             <tbody>
-              <tr><td><strong>Matte / Flat</strong></td><td>Ceilings, bedrooms, study</td><td>Hides wall imperfections, zero glare</td></tr>
-              <tr><td><strong>Eggshell</strong></td><td>Living rooms, hallways, dining</td><td>Subtle velvet sheen, gently wipeable</td></tr>
-              <tr><td><strong>Satin / Silk</strong></td><td>Kitchens, bathrooms, kids rooms</td><td>Durable, moisture-resistant, easy wash</td></tr>
-              <tr><td><strong>Semi-Gloss / Gloss</strong></td><td>Doors, window frames, metal gates</td><td>Hardest barrier, highlights trim lines</td></tr>
+              <tr><td><strong>Matte / Flat</strong></td><td>Ceilings, bedrooms, study rooms</td><td>Low–Moderate</td><td>Zero glare, disguises bumps &amp; patch repairs</td></tr>
+              <tr><td><strong>Eggshell</strong></td><td>Living rooms, dining rooms, hallways</td><td>Moderate</td><td>Soft velvety glow, gently wipeable</td></tr>
+              <tr><td><strong>Satin / Silk</strong></td><td>Kitchens, bathrooms, kids' rooms</td><td>High</td><td>Moisture-resistant, wipes clean of splashes</td></tr>
+              <tr><td><strong>Semi-Gloss / Gloss</strong></td><td>Doors, window trims, grills, gates</td><td>Very High</td><td>Hard protective shell, highlights crisp edges</td></tr>
             </tbody>
           </table>
         </div>
+        <h3>Rule of Thumb for Everyday Homes</h3>
+        <p>Use <strong>flat matte</strong> on ceilings so overhead tube lights or fans don't cast distracting shiny circles. Choose <strong>washable matte or eggshell</strong> for living and sleeping areas, <strong>satin/silk</strong> in grease- or steam-prone zones, and durable <strong>enamel semi-gloss</strong> on wood doors and steel gates.</p>
+        <p>You can compare Matte, Eggshell, Satin, and Semi-Gloss lighting simulation directly on your room photo inside the <a href="photo-painting-studio.html">Photo Painting Studio</a>.</p>
       `
     },
     {
@@ -1435,12 +1483,15 @@ window.HP_DATA = (function () {
       img: "assets/images/ext-villa.jpg",
       excerpt: "Compare acrylic, elastomeric, silicone-enhanced, and anti-algal exterior paints for coastal vs dry climates.",
       body: `
-        <p>India's climate swings from scorching 45°C summers to heavy coastal monsoons. Look for these practical specs on the paint bucket — regardless of brand:</p>
+        <p>India spans intensely varied climates — from 45°C dry summers and dusty winds in northern plains to relentless coastal monsoons in Kerala, Mumbai, and Assam. Rather than shopping by brand name alone, match the paint <strong>technology</strong> on the bucket to your local weather:</p>
+        <h3>Match Coating Type to Your Region</h3>
         <ul>
-          <li><strong>Dry, dusty plains:</strong> Dust-pickup-resistant matte emulsions in light cream or beige tones.</li>
-          <li><strong>Heavy monsoon / coastal regions:</strong> Elastomeric or silicone-modified waterproof emulsions with strong anti-algal/anti-fungal protection.</li>
-          <li><strong>Hot west-facing walls:</strong> High-LRV light shades or heat-reflective exterior coatings help lower indoor wall heat transfer.</li>
+          <li><strong>Dry, dusty cities (Delhi, Jaipur, Ahmedabad):</strong> Look for <em>dust-pickup-resistant</em> smooth acrylic exterior emulsions. Avoid heavy rough textures on horizontal ledges where fine dust settles permanently.</li>
+          <li><strong>Heavy monsoon &amp; coastal humidity (Mumbai, Kochi, Goa, Kolkata):</strong> Prioritize <em>silicone-modified or elastomeric waterproof emulsions</em> with strong anti-algal/anti-fungal protection and high crack-bridging elasticity.</li>
+          <li><strong>Hot west-facing walls &amp; terraces:</strong> Lighter warm shades paired with <em>heat-reflective exterior coatings</em> help reduce surface wall temperatures by several degrees during peak summer afternoons.</li>
         </ul>
+        <h3>Schedule Timing Wisely</h3>
+        <p>Never paint exterior walls during active monsoon rain, heavy morning dew, or scorching midday direct sun (which dries paint too quickly before it bonds). Late autumn through early spring — when walls are dry and temperatures sit comfortably between 15°C and 35°C — delivers the longest-lasting exterior finish.</p>
       `
     },
     {
@@ -1451,14 +1502,18 @@ window.HP_DATA = (function () {
       img: "assets/images/int-traditional-indian.jpg",
       excerpt: "From choosing colours under fluorescent shop lights to skipping painter's tape and ignoring drying times.",
       body: `
+        <p>A handful of easily avoidable mistakes cause almost every disappointing paint job. Keep this quick checklist handy before painting day:</p>
         <ol>
-          <li>Picking a colour strictly from a glowing phone screen without testing a sample patch in room light.</li>
-          <li>Over-diluting paint with too much water to stretch coverage (weakens washability and hides poorly).</li>
-          <li>Painting over damp or freshly plastered uncured walls (wait 28 days for new cement plaster to cure).</li>
-          <li>Rushing the second coat before the first coat is dry to the manufacturer's recommended recoat time.</li>
-          <li>Using flat matte inside a humid kitchen or bathroom.</li>
-          <li>Skipping painter's tape around switch plates, ceiling lines, and wooden door frames.</li>
-          <li>Forgetting to stir paint thoroughly from the bottom of the tin.</li>
+          <li><strong>Choosing purely from a glowing screen:</strong> Digital swatches are great starting points, not final pigment matches. Always test a small physical sample patch on your actual wall.</li>
+          <li><strong>Checking colours under bright shop lights:</strong> Paint store tube lights distort undertones sharply. View shade cards beside a daylight window and again under your home's warm evening bulbs.</li>
+          <li><strong>Over-diluting paint with water:</strong> Thinning beyond the manufacturer's label ratio weakens hiding power, ruins washability, and often forces a costly third coat.</li>
+          <li><strong>Painting over damp or uncured plaster:</strong> New cement plaster needs 28 days to cure; trapping moisture guarantees bubbling and peeling.</li>
+          <li><strong>Rushing the second coat:</strong> Rolling over tacky paint lifts the first layer and leaves uneven roller marks. Respect the label's recoat interval (typically 4–6 hours).</li>
+          <li><strong>Skipping primer on patched spots:</strong> Bare putty patches absorb paint differently than surrounding painted areas, creating dull "flashing" spots. Spot-prime repairs first.</li>
+          <li><strong>Using flat matte in humid rooms:</strong> Steam and oil splatters stain porous flat paint quickly inside kitchens and bathrooms — choose washable satin instead.</li>
+          <li><strong>Forgetting painter's tape:</strong> Mask ceiling edges, switch plates, and door frames before rolling for crisp architectural lines.</li>
+          <li><strong>Not stirring paint from the bottom:</strong> Pigments settle during storage; stir thoroughly with a clean paddle before pouring into the tray.</li>
+          <li><strong>Throwing away shade codes:</strong> Always save your exact brand name and shade code for easy future touch-ups — download a free Colour Information Sheet from the <a href="photo-painting-studio.html">Photo Painting Studio</a>.</li>
         </ol>
       `
     },
@@ -1470,15 +1525,24 @@ window.HP_DATA = (function () {
       img: "assets/images/int-luxury-living.jpg",
       excerpt: "A practical room-by-room schedule from colour selection and budgeting to final cleanup and touch-ups.",
       body: `
-        <p>Planning a smooth painting project saves days of stress and surprise costs:</p>
+        <p>Whether you are refreshing a single bedroom or repainting an entire family home, following a clear sequence saves days of disruption and eliminates surprise costs.</p>
+        <h3>Phase 1: Plan &amp; Shortlist (Days 1–2)</h3>
         <ol>
-          <li><strong>Visualize &amp; Shortlist:</strong> Preview colour combinations on your real room photos in the <a href="photo-painting-studio.html">Photo Painting Studio</a>.</li>
-          <li><strong>Sample on the Wall:</strong> Paint small A4 test patches on the sunniest and shadiest wall; observe morning, afternoon, and night.</li>
-          <li><strong>Measure &amp; Budget:</strong> Estimate exact paint, primer, putty, and labour using our <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</li>
-          <li><strong>Prep Surfaces:</strong> Repair dampness, sand, clean, fill cracks, mask trims, and prime.</li>
-          <li><strong>Paint Top-Down:</strong> Start with ceilings, then upper walls, then woodwork/doors, and baseboards last.</li>
-          <li><strong>Record Your Codes:</strong> Download your homepaintingtool.com Colour Information Sheet and store shade codes for future touch-ups.</li>
+          <li>Take daylight photos of each room and experiment with colour combinations inside our free <a href="photo-painting-studio.html">Photo Painting Studio</a>.</li>
+          <li>Shortlist 2–3 shades per room using our <a href="paint-brand-and-shade-explorer.html">290-Shade Brand Explorer</a>.</li>
+          <li>Paint small sample patches (around 1 × 1 ft) on both the brightest and shadiest wall; check morning, afternoon, and night.</li>
         </ol>
+        <h3>Phase 2: Measure &amp; Budget (Day 3)</h3>
+        <ol>
+          <li>Measure room lengths, widths, heights, doors, and windows using the <a href="wall-area-calculator.html">Wall Area Calculator</a>.</li>
+          <li>Calculate paint litres, primer litres, putty kg, and realistic contractor pricing in the <a href="painting-cost-calculator.html">Painting Cost Calculator</a>.</li>
+        </ol>
+        <h3>Phase 3: Prep &amp; Prime (Days 4–5)</h3>
+        <p>Repair seepage or cracks, scrape flaking layers, apply putty on rough walls, sand smooth, wipe away all dust, mask trims cleanly, and roll one even coat of primer.</p>
+        <h3>Phase 4: Paint Top-Down (Days 6–7)</h3>
+        <p>Work in logical order so drips never ruin finished surfaces: <strong>Ceilings first → Upper walls &amp; cutting-in → Doors, windows &amp; woodwork → Skirting boards last.</strong> Keep cross-ventilation open while coats dry.</p>
+        <h3>Phase 5: Inspect &amp; Save Records</h3>
+        <p>Remove painter's tape gently while the final coat is slightly dry (or score edges lightly with a utility blade once cured). Inspect walls under angled daylight for missed patches, touch up cleanly, and store every shade code and leftover sealed tin upside down in a cool, dry cabinet for effortless future repairs.</p>
       `
     }
   ];
@@ -1490,8 +1554,8 @@ window.HP_DATA = (function () {
       a: "Yes. Every core tool — uploading your own photo, manual wall painting, comparing before and after, downloading actual JPG images, generating colour palettes, exploring brand shade codes, and using all three calculators — is 100% free with no account or app download required."
     },
     {
-      q: "Looking for an AI room paint color visualizer online? How is homepaintingtool.com different?",
-      a: "homepaintingtool.com does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
+      q: "Does homepaintingtool.com use AI wall detection?",
+      a: "No. homepaintingtool.com does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
     },
     {
       q: "Are my personal room and house photographs uploaded to any server?",

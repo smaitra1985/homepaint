@@ -399,7 +399,7 @@
                 <li><a href="mailto:homepaintingtool.com@gmail.com">homepaintingtool.com@gmail.com</a></li>
                 <li><a href="privacy-policy.html">Privacy Policy</a></li>
                 <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
-                <li><a href="disclaimer.html">Disclaimer</a></li>
+                <li><a href="disclaimer.html">Disclaimer &amp; Affiliate Disclosure</a></li>
               </ul>
             </div>
           </div>
