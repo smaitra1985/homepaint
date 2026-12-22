@@ -177,9 +177,9 @@
         <div class="lux-studio-grid">
           <div class="scale-in">
             <div class="lux-compare-card" id="luxCompareCard" role="region" aria-label="Interactive before and after wall paint comparison slider">
-              <img src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" loading="lazy" decoding="async" />
+              <img id="luxCompareOrigImg" src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" loading="lazy" decoding="async" />
               <div class="lux-compare-after" id="luxCompareAfter">
-                <img src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic paint tint" loading="lazy" decoding="async" />
+                <img id="luxCompareAfterImg" src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic paint tint" loading="lazy" decoding="async" />
                 <div class="lux-compare-tint" id="luxCompareTint"></div>
               </div>
               <div class="lux-compare-handle" id="luxCompareHandle"></div>
@@ -187,14 +187,33 @@
               <span class="compare-label right">Original</span>
             </div>
 
-            <!-- Live Instant Wall Tint Switcher -->
-            <div class="lux-tint-row" role="group" aria-label="Preview wall tint on before and after slider">
+            <!-- Upload Photo + Paint Strength Controls -->
+            <div class="lux-compare-actions">
+              <label class="lux-btn lux-btn-primary lux-btn-sm" style="cursor:pointer;">
+                📷 Upload Your Photo
+                <input type="file" id="luxCompareUpload" accept="image/jpeg,image/jpg,image/png,image/webp" hidden />
+              </label>
+              <button type="button" id="luxCompareReset" class="lux-btn lux-btn-ghost lux-btn-sm hidden">Reset Sample</button>
+              <a href="photo-painting-studio.html" class="lux-btn lux-btn-terra lux-btn-sm">Paint Individual Walls →</a>
+              <label class="lux-opacity-inline" title="Adjust paint colour strength">
+                Strength
+                <input type="range" id="luxTintStrength" min="15" max="85" value="42" />
+              </label>
+            </div>
+
+            <!-- Live Instant Wall Tint Switcher + Custom Colour Picker -->
+            <div class="lux-tint-row" role="group" aria-label="Preview wall colour on uploaded or sample photo">
               <button type="button" class="lux-tint-btn active" data-tint="#2A4B3C" data-name="Forest Green"><i style="background:#2A4B3C;"></i>Forest Green</button>
               <button type="button" class="lux-tint-btn" data-tint="#B86144" data-name="Muted Terracotta"><i style="background:#B86144;"></i>Terracotta</button>
               <button type="button" class="lux-tint-btn" data-tint="#6F8374" data-name="Sage Mist"><i style="background:#6F8374;"></i>Sage Mist</button>
               <button type="button" class="lux-tint-btn" data-tint="#434B56" data-name="Hale Navy"><i style="background:#434B56;"></i>Hale Navy</button>
-              <button type="button" class="lux-tint-btn" data-tint="#C88935" data-name="Mecca Gold"><i style="background:#C88935;"></i>Warm Ochre</button>
+              <button type="button" class="lux-tint-btn" data-tint="#C88935" data-name="Warm Ochre"><i style="background:#C88935;"></i>Warm Ochre</button>
+              <label class="lux-custom-color-pill" title="Pick any custom paint colour">
+                <input type="color" id="luxCustomTint" value="#2A4B3C" aria-label="Pick any custom colour" />
+                Custom Colour
+              </label>
             </div>
+            <p id="luxCompareStatus" class="help-text mt-1 mb-0">Upload any room or house photo (stays private on your device) and drag the slider to compare colours.</p>
           </div>
 
           <div class="fade-up">
@@ -485,18 +504,29 @@
         }
       }
 
-      // 2. Interactive Before / After Slider + Live Tint Buttons
+      // 2. Interactive Before / After Slider + Live Upload Photo + Custom Colour Tint
       const card = document.getElementById("luxCompareCard");
       const after = document.getElementById("luxCompareAfter");
       const handle = document.getElementById("luxCompareHandle");
       const tint = document.getElementById("luxCompareTint");
       const tintLabel = document.getElementById("luxTintLabel");
+      const origImg = document.getElementById("luxCompareOrigImg");
+      const afterImg = document.getElementById("luxCompareAfterImg");
+      const uploadInp = document.getElementById("luxCompareUpload");
+      const resetBtn = document.getElementById("luxCompareReset");
+      const customInp = document.getElementById("luxCustomTint");
+      const strengthInp = document.getElementById("luxTintStrength");
+      const cmpStatus = document.getElementById("luxCompareStatus");
+      const SAMPLE_SRC = "assets/images/sample-living-room.jpg";
+
       if (card && after && handle) {
         let drag = false;
         function move(x) {
           const r = card.getBoundingClientRect();
-          const pct = Math.max(8, Math.min(92, ((x - r.left) / r.width) * 100));
-          after.style.width = pct + "%";
+          const pct = Math.max(6, Math.min(94, ((x - r.left) / r.width) * 100));
+          const clipVal = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
+          after.style.clipPath = clipVal;
+          after.style.webkitClipPath = clipVal;
           handle.style.left = pct + "%";
         }
         card.addEventListener("pointerdown", (e) => { drag = true; card.setPointerCapture(e.pointerId); move(e.clientX); });
@@ -504,14 +534,62 @@
         card.addEventListener("pointerup", () => { drag = false; });
         card.addEventListener("pointercancel", () => { drag = false; });
       }
+
       document.querySelectorAll(".lux-tint-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".lux-tint-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          if (tint) tint.style.background = btn.getAttribute("data-tint");
+          const hx = btn.getAttribute("data-tint");
+          if (tint) tint.style.background = hx;
+          if (customInp) customInp.value = hx;
           if (tintLabel) tintLabel.textContent = btn.getAttribute("data-name");
         });
       });
+
+      if (customInp) {
+        customInp.addEventListener("input", () => {
+          document.querySelectorAll(".lux-tint-btn").forEach((b) => b.classList.remove("active"));
+          const hx = customInp.value.toUpperCase();
+          if (tint) tint.style.background = hx;
+          if (tintLabel) tintLabel.textContent = hx;
+        });
+      }
+
+      if (strengthInp && tint) {
+        strengthInp.addEventListener("input", () => {
+          tint.style.opacity = (parseInt(strengthInp.value, 10) / 100).toFixed(2);
+        });
+      }
+
+      if (uploadInp && origImg && afterImg) {
+        uploadInp.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name || "")) {
+            if (cmpStatus) cmpStatus.textContent = "Please upload a JPG, JPEG, PNG, or WEBP photo.";
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            origImg.src = reader.result;
+            afterImg.src = reader.result;
+            if (resetBtn) resetBtn.classList.remove("hidden");
+            if (cmpStatus) cmpStatus.textContent = `Loaded "${file.name}" privately in your browser — tap any colour above or drag the slider!`;
+            HP.showToast("Photo loaded — try colours or click Paint Individual Walls");
+          };
+          reader.readAsDataURL(file);
+          uploadInp.value = "";
+        });
+      }
+
+      if (resetBtn && origImg && afterImg) {
+        resetBtn.addEventListener("click", () => {
+          origImg.src = SAMPLE_SRC;
+          afterImg.src = SAMPLE_SRC;
+          resetBtn.classList.add("hidden");
+          if (cmpStatus) cmpStatus.textContent = "Upload any room or house photo (stays private on your device) and drag the slider to compare colours.";
+        });
+      }
 
       // 3. Curated Signature Swatch Strip
       const featuredSwatches = [

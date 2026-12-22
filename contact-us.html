@@ -70,16 +70,6 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="cTopic" class="form-label">Topic</label>
-              <select id="cTopic" name="topic" class="form-control">
-                <option>Photo Painting Studio Feedback</option>
-                <option>Verified Paint Shade Correction</option>
-                <option>Calculator Question</option>
-                <option>Advertising / Sponsorship Inquiry</option>
-                <option>Privacy / Policy Question</option>
-              </select>
-            </div>
-            <div class="form-group">
               <label for="cMsg" class="form-label">Message</label>
               <textarea id="cMsg" name="message" class="form-control" required placeholder="Tell us how we can help..."></textarea>
             </div>
@@ -120,7 +110,6 @@
       e.preventDefault();
       const name = document.getElementById("cName").value.trim();
       const email = document.getElementById("cEmail").value.trim();
-      const topic = document.getElementById("cTopic").value;
       const msg = document.getElementById("cMsg").value.trim();
       const honey = form.querySelector('input[name="_honey"]').value;
 
@@ -133,7 +122,8 @@
         return;
       }
 
-      document.getElementById("hiddenSubject").value = `[homepaintingtool.com] ${topic}`;
+      const subject = `[homepaintingtool.com] New Enquiry from ${name}`;
+      document.getElementById("hiddenSubject").value = subject;
       btn.disabled = true;
       btn.textContent = "Sending…";
       fb.classList.add("hidden");
@@ -145,10 +135,9 @@
           body: JSON.stringify({
             name: name,
             email: email,
-            topic: topic,
             message: msg,
             _replyto: email,
-            _subject: `[homepaintingtool.com] ${topic}`,
+            _subject: subject,
             _template: "table",
             _captcha: "false"
           })
