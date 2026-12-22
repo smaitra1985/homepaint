@@ -638,6 +638,87 @@
     els.forEach((el) => io.observe(el));
   }
 
+  function renderHouseCollections(containerId) {
+    const host = document.getElementById(containerId);
+    const cols = window.HP_DATA && window.HP_DATA.HOUSE_COLLECTIONS;
+    if (!host || !Array.isArray(cols) || !cols.length) return;
+
+    function build(activeTypes) {
+      host.innerHTML =
+        `<div class="chip-scroll" style="margin-bottom:20px;">` +
+          cols.map((c) => `<a href="#col-${c.id}" class="filter-chip" style="text-decoration:none;">${escapeHtml(c.heading)} (${c.models.length})</a>`).join("") +
+        `</div>` +
+        cols.map((c) => {
+          const mode = activeTypes[c.id] || "All";
+          const list = mode === "All" ? c.models : c.models.filter((m) => m.type === mode);
+          return `
+            <div id="col-${c.id}" class="mb-4" style="scroll-margin-top:90px;">
+              <div class="flex-wrap mb-2" style="justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:1.5px solid var(--border);padding-bottom:10px;">
+                <div>
+                  <h2 style="font-size:clamp(1.35rem,2.4vw,1.8rem);margin:0 0 4px;">${escapeHtml(c.heading)}</h2>
+                  <p class="help-text mb-0" style="font-size:0.9rem;">${escapeHtml(c.subtitle)}</p>
+                </div>
+                <div class="flex-wrap" style="gap:6px;" role="group" aria-label="Filter ${escapeHtml(c.heading)} models">
+                  ${["All", "Exterior", "Interior"].map((t) => {
+                    const cnt = t === "All" ? c.models.length : c.models.filter((m) => m.type === t).length;
+                    return `<button type="button" class="filter-chip${mode === t ? " active" : ""}" data-col="${c.id}" data-type="${t}">${t} (${cnt})</button>`;
+                  }).join("")}
+                </div>
+              </div>
+              <div class="grid grid-3">
+                ${list.map((m) => {
+                  const link = studioLink({ main: m.main, secondary: m.secondary, accent: m.accent, label: m.title, sample: m.sample });
+                  const badgeBg = m.type === "Exterior" ? "var(--terracotta)" : "var(--forest)";
+                  return `
+                    <article class="card">
+                      <div class="card-media">
+                        <img src="${m.img}" alt="${escapeHtml(m.alt)}" loading="lazy" decoding="async" />
+                        <span class="card-badge" style="background:${badgeBg};color:#fff;">${m.type}</span>
+                      </div>
+                      <div class="card-body">
+                        <h3 class="card-title" style="font-size:1.1rem;margin-bottom:6px;">${escapeHtml(m.title)}</h3>
+                        <div class="swatch-row">
+                          <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${m.main}')">
+                            <div class="swatch-color" style="background:${m.main};"></div>
+                            <span class="swatch-role">Main</span>
+                            <span class="swatch-hex">${m.main}</span>
+                          </button>
+                          <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${m.secondary}')">
+                            <div class="swatch-color" style="background:${m.secondary};"></div>
+                            <span class="swatch-role">Secondary</span>
+                            <span class="swatch-hex">${m.secondary}</span>
+                          </button>
+                          <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${m.accent}')">
+                            <div class="swatch-color" style="background:${m.accent};"></div>
+                            <span class="swatch-role">Accent</span>
+                            <span class="swatch-hex">${m.accent}</span>
+                          </button>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-soft);margin-bottom:8px;"><strong>Finish:</strong> ${escapeHtml(m.finish)}</p>
+                        <div class="card-footer">
+                          <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${m.main}, ${m.secondary}, ${m.accent}', 'Copied palette HEX codes')">Copy HEX</button>
+                          <a href="${link}" class="btn btn-primary btn-sm">Apply To Photo</a>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      host.querySelectorAll("[data-col]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTypes[btn.getAttribute("data-col")] = btn.getAttribute("data-type");
+          build(activeTypes);
+        });
+      });
+    }
+
+    build({});
+  }
+
   window.HomePaint = {
     showToast,
     copyText,
@@ -650,6 +731,7 @@
     colourDistance,
     contrastText,
     studioLink,
+    renderHouseCollections,
     escapeHtml
   };
 

@@ -60,8 +60,23 @@
       <div class="ad-slot-wrapper" data-ad-slot="topBanner"></div>
     </div>
 
-    <section class="section-tight">
+    <section class="section-tight" id="featured-house-models">
       <div class="container">
+        <div class="section-header mb-2">
+          <span class="eyebrow">Exterior &amp; Matching Interior Models</span>
+          <h2 style="margin-bottom:6px;">Browse by House Style</h2>
+          <p class="lead mb-0">Explore exterior facades and matching interior rooms grouped under <strong>Modern Indian House</strong>, <strong>Small House Front Elevation</strong>, and <strong>Single Floor Houses</strong>.</p>
+        </div>
+        <div id="houseCollections"></div>
+      </div>
+    </section>
+
+    <section class="section-tight" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-2">
+          <h2 style="margin-bottom:6px;">All 15 Exterior Categories</h2>
+          <p class="help-text mb-0">Search or filter individual exterior styles across villas, duplexes, apartments, boundary walls, and gates.</p>
+        </div>
         <div class="filter-bar cols-2">
           <input id="extSearch" type="search" class="form-control" placeholder="Search style, floor count, colour, or area (e.g., villa, small, terracotta, gate)..." aria-label="Search exterior painting ideas" />
           <select id="extSelect" class="form-control" aria-label="Filter by exterior category"></select>
@@ -183,6 +198,7 @@
       }
       renderChips();
       render();
+      if (HP.renderHouseCollections) HP.renderHouseCollections("houseCollections");
     })();
   </script>
 </body>

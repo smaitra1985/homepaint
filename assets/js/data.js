@@ -446,8 +446,8 @@ window.HP_DATA = (function () {
       id: "ext-small-front",
       title: "Compact Cream & Clay Facade",
       category: "Small House Front Elevations",
-      img: "assets/images/ext-small-front.jpg",
-      alt: "Small Indian single-floor house front elevation painted ivory cream with terracotta trims, veranda pillars, and wooden door",
+      img: "assets/images/ext-single-floor.jpg",
+      alt: "Small modern Indian house front elevation painted ivory cream with crisp terracotta recessed window box and charcoal frames",
       main: { name: "Ivory Cream", hex: "#F3ECDF" },
       secondary: { name: "Muted Terracotta", hex: "#BC6D50" },
       accent: { name: "Charcoal Trim", hex: "#3A3F3D" },
@@ -459,8 +459,8 @@ window.HP_DATA = (function () {
       id: "ext-single-floor",
       title: "Single-Storey Veranda Retreat",
       category: "Single-Floor Houses",
-      img: "assets/images/ext-single-floor.jpg",
-      alt: "Single-floor house front elevation with clean cream walls, veranda steps, and terracotta accents",
+      img: "assets/images/ext-bungalow-eyelevel.jpg",
+      alt: "Symmetric single-floor Indian house with sandstone cream walls, sloped terracotta tiled veranda roof, and olive green shutters",
       main: { name: "Soft Sandstone", hex: "#EBE0CE" },
       secondary: { name: "Rust Clay", hex: "#A85E45" },
       accent: { name: "Teak Door", hex: "#6B4226" },
@@ -1547,6 +1547,49 @@ window.HP_DATA = (function () {
     }
   ];
 
+  // Curated Grouped House Collections (BOTH Exterior & Interior models under each heading — 18 unique photos!)
+  const HOUSE_COLLECTIONS = [
+    {
+      id: "modern-indian-house",
+      heading: "Modern Indian House",
+      subtitle: "Contemporary Indian elevations paired with warm, sunlit modern interior rooms.",
+      models: [
+        { type: "Exterior", title: "Cream, Stone & Terracotta Elevation", img: "assets/images/hero-exterior-indian.jpg", alt: "Modern Indian two-storey house exterior with cream walls, stone grey blocks, and terracotta band", main: "#EFE8DA", secondary: "#7D7B75", accent: "#B25E44", finish: "Weatherproof Exterior Matte", sample: "exterior-modern" },
+        { type: "Exterior", title: "Minimalist Putty & Slate Facade", img: "assets/images/ext-contemporary-slate.jpg", alt: "Contemporary house exterior with smooth warm putty walls, slate graphite upper band, and terracotta entry", main: "#DDD7CC", secondary: "#4C5356", accent: "#BA6F52", finish: "Low-Sheen Dust-Guard", sample: "exterior-modern" },
+        { type: "Exterior", title: "Vertical Greige & Charcoal 3-Floor", img: "assets/images/ext-three-floor.jpg", alt: "Three-floor modern Indian house elevation in light greige with vertical charcoal fins and cedar soffits", main: "#DBD4C7", secondary: "#3D4245", accent: "#9D6642", finish: "Elastomeric Crack-Bridging", sample: "exterior-modern" },
+        { type: "Interior", title: "Forest Fluted Luxe Lounge", img: "assets/images/int-luxury-living.jpg", alt: "Modern luxury Indian living room with alabaster ivory walls and deep forest green fluted panel", main: "#EDE8DD", secondary: "#1F3B30", accent: "#B89352", finish: "Royal Silk / Soft Sheen", sample: "luxury-living" },
+        { type: "Interior", title: "Warm Cream & Olive Living", img: "assets/images/hero-living-room.jpg", alt: "Sunlit modern living room with warm cream walls, forest green sofa, and terracotta cushions", main: "#F2ECE1", secondary: "#2A4B3C", accent: "#B86B4E", finish: "Matte Emulsion", sample: "living" },
+        { type: "Interior", title: "Terracotta Warm Dining Room", img: "assets/images/int-dining-room.jpg", alt: "Modern dining room featuring muted terracotta accent wall, soft ivory ceiling, and walnut table", main: "#F2ECE0", secondary: "#B66A52", accent: "#5C4033", finish: "Washable Soft Matte", sample: "dining-room" }
+      ]
+    },
+    {
+      id: "small-house-front-elevation",
+      heading: "Small House Front Elevation",
+      subtitle: "Smart colour schemes for compact narrow-plot frontages, gates, boundary walls, and bright small interiors.",
+      models: [
+        { type: "Exterior", title: "Compact Cream & Clay Box Front", img: "assets/images/ext-single-floor.jpg", alt: "Small modern Indian house front elevation painted ivory cream with terracotta recessed window box", main: "#F3ECDF", secondary: "#BC6D50", accent: "#3A3F3D", finish: "Anti-Algal Exterior Matte", sample: "exterior-small" },
+        { type: "Exterior", title: "Grand Entrance & Charcoal Gate", img: "assets/images/ext-gate-entrance.jpg", alt: "Modern small house entrance with cream gate pillars, matte charcoal steel gate, and cedar wood slats", main: "#EFE8DC", secondary: "#2E3230", accent: "#9E683E", finish: "PU Metal Enamel + Matte", sample: "exterior-modern" },
+        { type: "Exterior", title: "Stone & Charcoal Boundary Wall", img: "assets/images/ext-boundary-wall.jpg", alt: "House compound boundary wall in limestone cream with dark charcoal plinth base and clay cap", main: "#E6DFD2", secondary: "#424644", accent: "#B06348", finish: "Anti-Damp Textured Matte", sample: "exterior-small" },
+        { type: "Interior", title: "Airy Two-Tone Compact Lounge", img: "assets/images/int-small-living.jpg", alt: "Compact apartment living room painted in airy beige and soft sage green two-tone walls", main: "#E6DDD0", secondary: "#B8C4B6", accent: "#B08968", finish: "Eggshell Matte", sample: "small-living" },
+        { type: "Interior", title: "Pale Ivory Light-Maximizer Room", img: "assets/images/sample-bedroom.jpg", alt: "Compact bedroom with flat pale ivory walls that bounce natural window daylight", main: "#F3E8D1", secondary: "#DDD6C9", accent: "#8FA395", finish: "Low-Sheen Emulsion", sample: "bedroom" },
+        { type: "Interior", title: "Bright Sandstone Entry Hallway", img: "assets/images/int-hallway-foyer.jpg", alt: "Welcoming narrow hallway painted soft sandstone beige with pure ivory trim and jute runner", main: "#DFD5C5", secondary: "#F3EEDD", accent: "#383D3B", finish: "Scuff-Resistant Eggshell", sample: "living" }
+      ]
+    },
+    {
+      id: "single-floor-houses",
+      heading: "Single Floor Houses",
+      subtitle: "Graceful ground-floor bungalows, veranda homes, and everyday Indian single-floor rooms inside.",
+      models: [
+        { type: "Exterior", title: "Tiled-Roof Olive & Cream Bungalow", img: "assets/images/ext-bungalow-eyelevel.jpg", alt: "Symmetric single-floor Indian house with sandstone cream walls, terracotta tiled porch, and olive shutters", main: "#EDE3D0", secondary: "#54634C", accent: "#9C543A", finish: "UV-Protected Exterior Satin", sample: "exterior-bungalow" },
+        { type: "Exterior", title: "Small-Town Buttercream House", img: "assets/images/ind-ext-single-town.jpg", alt: "Single-floor Indian small-town house in buttercream and brick terracotta with veranda sit-out and pots", main: "#F2E6C8", secondary: "#A85940", accent: "#383D3B", finish: "Heat-Reflective Exterior", sample: "exterior-town" },
+        { type: "Exterior", title: "Heritage Courtyard & Rosewood", img: "assets/images/ext-traditional-heritage.jpg", alt: "Traditional single-floor Indian courtyard house with lime off-white walls, brick trims, and rosewood door", main: "#F1E9D8", secondary: "#9D4E3B", accent: "#4D2E22", finish: "Breathable Exterior Matte", sample: "exterior-small" },
+        { type: "Interior", title: "Traditional Indian Living Room", img: "assets/images/int-traditional-indian.jpg", alt: "Traditional Indian living room with warm ivory walls, terracotta alcove, and teak furniture", main: "#F2EBDD", secondary: "#AE5A43", accent: "#B58E47", finish: "Rich Matte / Silk", sample: "traditional-indian" },
+        { type: "Interior", title: "Everyday Indian Bedroom", img: "assets/images/ind-middleclass-bedroom.jpg", alt: "Single-floor Indian middle-class bedroom in pale ivory and muted terracotta with wooden bed", main: "#EFEBE2", secondary: "#B66A52", accent: "#9E7654", finish: "Washable Matte", sample: "indian-bedroom" },
+        { type: "Interior", title: "Sage & Cream Modular Kitchen", img: "assets/images/ind-modular-kitchen.jpg", alt: "Practical Indian modular kitchen with matte off-white walls, sage green cabinets, and black granite counter", main: "#F6F3E8", secondary: "#8FA08E", accent: "#6B4E3D", finish: "Scrubbable Satin", sample: "indian-kitchen" }
+      ]
+    }
+  ];
+
   // Visible Honest FAQs (used on Homepage & Studio for eligible FAQ schema)
   const HOMEPAGE_FAQS = [
     {
@@ -1582,6 +1625,7 @@ window.HP_DATA = (function () {
     STUDIO_SWATCHES,
     READY_PALETTES,
     PAINTING_GUIDES,
+    HOUSE_COLLECTIONS,
     HOMEPAGE_FAQS
   };
 })();

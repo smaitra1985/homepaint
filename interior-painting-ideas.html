@@ -74,6 +74,17 @@
       </div>
     </section>
 
+    <section class="section-tight" id="featured-house-models" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-2">
+          <span class="eyebrow forest">Complete Home Combinations</span>
+          <h2 style="margin-bottom:6px;">Browse by House Style — Interior &amp; Exterior Models</h2>
+          <p class="lead mb-0">Coordinate inside and outside walls under <strong>Modern Indian House</strong>, <strong>Small House Front Elevation</strong>, and <strong>Single Floor Houses</strong>.</p>
+        </div>
+        <div id="houseCollections"></div>
+      </div>
+    </section>
+
     <section class="section-tight">
       <div class="container">
         <div class="cta-banner">
@@ -194,6 +205,7 @@
       }
       renderChips();
       render();
+      if (HP.renderHouseCollections) HP.renderHouseCollections("houseCollections");
     })();
   </script>
 </body>
