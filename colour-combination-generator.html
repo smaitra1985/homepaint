@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colour Combination Generator | homepaintingtool.com</title>
-  <meta name="description" content="Generate two-colour, three-colour, warm, cool, luxury, minimalist, and Indian wall paint palettes. Lock shades, copy HEX, and apply to photos." />
+  <meta name="description" content="Generate wall paint combinations using 290 verified shades from 23 major Indian &amp; world brands. Lock colours, copy codes, and apply to photos." />
   <link rel="canonical" href="https://homepaintingtool.com/colour-combination-generator.html" />
-  <meta property="og:title" content="Colour Combination Generator — homepaintingtool.com" />
-  <meta property="og:description" content="Create custom wall paint colour combinations, lock favourites, download palette cards, and apply them to your room photo." />
+  <meta property="og:title" content="Colour Combination Generator — 23 Paint Brands | homepaintingtool.com" />
+  <meta property="og:description" content="Create custom wall paint palettes matched to Asian Paints, Berger, Nerolac, Dulux, Sherwin-Williams, Benjamin Moore, Farrow &amp; Ball, Jotun, and more." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-lg);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     @media (min-width: 768px) {
       .gen-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
@@ -32,7 +32,7 @@
       .gen-strip.cols-4 { grid-template-columns: repeat(4, 1fr); }
     }
     .gen-col {
-      min-height: 220px;
+      min-height: 240px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -40,7 +40,7 @@
       transition: background 0.25s ease;
     }
     @media (min-width: 768px) {
-      .gen-col { min-height: 310px; }
+      .gen-col { min-height: 325px; }
     }
     .gen-col-top {
       display: flex;
@@ -68,18 +68,90 @@
       cursor: pointer;
       text-align: left;
     }
+    .gen-brand-tag {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      line-height: 1.3;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(128,128,128,0.25);
+      backdrop-filter: blur(4px);
+    }
+    .gen-brand-tag strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+    .brand-seed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-white);
+      color: var(--text-main);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .brand-seed-chip:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+    .brand-seed-chip i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.16);
+      flex-shrink: 0;
+      display: block;
+    }
+    .shade-pick-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-top: 6px;
+    }
+    .shade-pick-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-white);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .shade-pick-item:hover {
+      border-color: var(--forest);
+      background: var(--forest-tint);
+    }
+    .shade-pick-item span.sw {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.16);
+      flex-shrink: 0;
+    }
   </style>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="homepaintingtool.com" />
   <meta name="theme-color" content="#1E4434" />
-  <meta name="keywords" content="colour combination generator, two colour wall combination, three colour wall combination, complementary wall colours, indian wall colour palette generator" />
+  <meta name="keywords" content="colour combination generator, paint brand colour combinations, asian paints berger nerolac colour palette, sherwin williams benjamin moore combinations" />
   <meta property="og:site_name" content="homepaintingtool.com" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://homepaintingtool.com/colour-combination-generator.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Colour Combination Generator | homepaintingtool.com" />
-  <meta name="twitter:description" content="Generate two-colour, three-colour, warm, cool, luxury, minimalist, and Indian wall paint palettes. Lock shades, copy HEX, and apply to photos." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-dining-room.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:description" content="Generate wall paint combinations using 290 verified shades from 23 major Indian &amp; world brands. Lock colours, copy codes, and apply to photos." />
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-dining-room.jpg" />
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -103,16 +175,16 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a> <span>›</span> <span>Colour Combination Generator</span>
         </nav>
-        <span class="eyebrow">11 Harmony &amp; Home Style Modes</span>
+        <span class="eyebrow">11 Harmony Modes · 23 Major Paint Brands</span>
         <h1>Wall Colour Combination Generator</h1>
-        <p class="lead mb-0">Generate balanced two-colour, three-colour, warm, cool, luxury, minimalist, or traditional Indian house palettes. Lock colours you love, tweak any swatch, copy HEX codes, save locally, download a palette card, or apply directly to your photo.</p>
+        <p class="lead mb-0">Generate balanced wall paint palettes matched directly to <strong>290 verified shades</strong> from 23 major Indian and global brands — or pick any brand shade as your starting point, lock favourites, download a palette card, and apply it to your room photo.</p>
       </div>
     </section>
 
     <section class="section-tight">
       <div class="container">
         <div class="panel mb-3">
-          <div class="form-row cols-3" style="align-items:end;">
+          <div class="form-row cols-4" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end;">
             <div class="form-group mb-0">
               <label for="genMode" class="form-label">Harmony / Combination Style</label>
               <select id="genMode" class="form-control">
@@ -130,16 +202,32 @@
               </select>
             </div>
             <div class="form-group mb-0">
-              <label for="baseHex" class="form-label">Base Seed Colour (optional)</label>
+              <label for="brandScope" class="form-label">Paint Brand Catalogue</label>
+              <select id="brandScope" class="form-control" aria-label="Select paint brand catalogue"></select>
+            </div>
+            <div class="form-group mb-0">
+              <label for="baseHex" class="form-label">Base Seed Colour</label>
               <div class="flex-wrap" style="flex-wrap:nowrap;">
                 <input type="color" id="basePicker" value="#2A4B3C" style="width:48px;height:44px;border:1px solid var(--border-strong);border-radius:8px;padding:2px;background:#fff;cursor:pointer;" aria-label="Pick base seed colour" />
                 <input type="text" id="baseHex" class="form-control mono" value="#2A4B3C" maxlength="7" aria-label="Base seed HEX" />
               </div>
             </div>
             <div class="flex-wrap">
-              <button type="button" id="btnGenerate" class="btn btn-primary" style="flex:1;">↻ Generate New Palette</button>
-              <button type="button" id="btnRandom" class="btn btn-outline">Surprise Me</button>
+              <button type="button" id="btnGenerate" class="btn btn-primary" style="flex:1;white-space:nowrap;">↻ Generate</button>
+              <button type="button" id="btnRandom" class="btn btn-outline" style="white-space:nowrap;">Surprise Me</button>
             </div>
+          </div>
+
+          <div class="flex-wrap mt-2" style="justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="chkSnapBrand" checked /> Match every colour to closest verified brand shade (name &amp; code)
+            </label>
+            <span class="help-text mb-0" style="font-size:0.78rem;">Approx. sRGB HEX only · Independent reference, not affiliated with any brand.</span>
+          </div>
+
+          <div class="mt-2">
+            <span class="help-text" style="display:block;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;font-size:0.7rem;">Quick Start — Pick a Popular Brand Shade:</span>
+            <div id="brandSeeds" class="flex-wrap" style="gap:6px;"></div>
           </div>
         </div>
 
@@ -148,7 +236,7 @@
         <div class="flex-wrap mb-4">
           <button type="button" id="btnSavePalette" class="btn btn-outline btn-sm">💾 Save Palette Locally</button>
           <button type="button" id="btnDownloadPalette" class="btn btn-outline btn-sm">⬇ Download Palette Card (.jpg)</button>
-          <button type="button" id="btnCopyAll" class="btn btn-outline btn-sm">📋 Copy All HEX Codes</button>
+          <button type="button" id="btnCopyAll" class="btn btn-outline btn-sm">📋 Copy Codes &amp; HEX</button>
           <a id="btnApplyStudio" href="photo-painting-studio.html" class="btn btn-terracotta btn-sm">Apply Palette To My Photo →</a>
         </div>
 
@@ -160,27 +248,161 @@
     </section>
   </main>
 
+  <!-- Brand Shade Picker Modal (for swapping any individual palette slot) -->
+  <div id="brandPickerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bpTitle">
+    <div class="modal" style="width:min(100%, 760px);">
+      <div class="modal-header">
+        <h3 id="bpTitle" class="mb-0">Choose a Verified Brand Shade</h3>
+        <button type="button" id="bpClose" class="modal-close" aria-label="Close brand shade picker">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-bar cols-3" style="margin-bottom:10px;">
+          <input type="search" id="bpSearch" class="form-control" placeholder="Search shade name or code..." aria-label="Search brand shade" />
+          <select id="bpBrand" class="form-control" aria-label="Filter by brand"></select>
+          <select id="bpFamily" class="form-control" aria-label="Filter by colour family"></select>
+        </div>
+        <p id="bpCount" class="help-text mb-1"></p>
+        <div id="bpList" class="shade-pick-list"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="site-footer"></div>
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=20261222c"></script>
+  <script src="assets/js/data.js?v=20261222c"></script>
   <script>
     (function () {
       const HP = window.HomePaint;
+      const D = window.HP_DATA;
       const LS_KEY = "hp_saved_generated_palettes";
       const strip = document.getElementById("genStrip");
       const modeSel = document.getElementById("genMode");
+      const brandScope = document.getElementById("brandScope");
+      const chkSnap = document.getElementById("chkSnapBrand");
       const basePicker = document.getElementById("basePicker");
       const baseHex = document.getElementById("baseHex");
       const applyBtn = document.getElementById("btnApplyStudio");
       const savedList = document.getElementById("savedList");
+      const brandSeeds = document.getElementById("brandSeeds");
 
-      let current = [
+      // Modal elements
+      const bpModal = document.getElementById("brandPickerModal");
+      const bpSearch = document.getElementById("bpSearch");
+      const bpBrand = document.getElementById("bpBrand");
+      const bpFamily = document.getElementById("bpFamily");
+      const bpCount = document.getElementById("bpCount");
+      const bpList = document.getElementById("bpList");
+      let modalTargetSlot = 0;
+
+      // Populate Brand Catalogue dropdowns (All 23 / India 8 / World 15 / Individual Brand)
+      function populateBrandSelect(sel, includeRegions) {
+        sel.innerHTML =
+          `<option value="All">All 23 Brands (${D.BRAND_SHADES.length} shades)</option>` +
+          (includeRegions
+            ? `<option value="REGION:India">India Brands Only (8 Brands)</option><option value="REGION:International">World Brands Only (15 Brands)</option>`
+            : "") +
+          `<optgroup label="Indian Brands (8)">` +
+          D.PAINT_BRANDS.filter((b) => b.region === "India").map((b) => {
+            const cnt = D.BRAND_SHADES.filter((s) => s.brand === b.name).length;
+            return `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)} (${cnt})</option>`;
+          }).join("") +
+          `</optgroup><optgroup label="World / International Brands (15)">` +
+          D.PAINT_BRANDS.filter((b) => b.region === "International").map((b) => {
+            const cnt = D.BRAND_SHADES.filter((s) => s.brand === b.name).length;
+            return `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)} (${cnt})</option>`;
+          }).join("") +
+          `</optgroup>`;
+      }
+
+      populateBrandSelect(brandScope, true);
+      populateBrandSelect(bpBrand, false);
+      bpFamily.innerHTML = D.COLOUR_FAMILIES.map((f) => `<option value="${f}">${f === "All" ? "All Colour Families" : f}</option>`).join("");
+
+      function getPool() {
+        const val = brandScope.value;
+        if (val === "REGION:India") return D.BRAND_SHADES.filter((s) => s.region === "India");
+        if (val === "REGION:International") return D.BRAND_SHADES.filter((s) => s.region === "International");
+        if (val && val !== "All") return D.BRAND_SHADES.filter((s) => s.brand === val);
+        return D.BRAND_SHADES;
+      }
+
+      function closestShade(hex, excludeKeys) {
+        const pool = getPool();
+        const used = excludeKeys || new Set();
+        let best = null, bestDist = Infinity;
+        for (const s of pool) {
+          const key = s.brand + "|" + s.code;
+          if (pool.length > 3 && used.has(key)) continue;
+          const d = HP.colourDistance(hex, s.hex);
+          if (d < bestDist) { bestDist = d; best = s; }
+        }
+        return best || D.BRAND_SHADES[0];
+      }
+
+      function attachMatches(items) {
+        if (!chkSnap.checked) {
+          return items.map((it) => ({ role: it.role, hex: HP.normalizeHex(it.hex), locked: !!it.locked, brandShade: null }));
+        }
+        const used = new Set();
+        return items.map((it) => {
+          if (it.locked && it.brandShade) {
+            used.add(it.brandShade.brand + "|" + it.brandShade.code);
+            return it;
+          }
+          const match = closestShade(it.hex, used);
+          used.add(match.brand + "|" + match.code);
+          return {
+            role: it.role,
+            hex: HP.normalizeHex(match.hex),
+            locked: !!it.locked,
+            brandShade: { brand: match.brand, name: match.name, code: match.code }
+          };
+        });
+      }
+
+      // Popular quick-start seed shades across Indian & World brands
+      const POPULAR_SEEDS = [
+        { brand: "Asian Paints", code: "L124" },
+        { brand: "Asian Paints", code: "0427" },
+        { brand: "Berger Paints", code: "7342" },
+        { brand: "Nerolac", code: "4324" },
+        { brand: "Dulux", code: "45GY 55/052" },
+        { brand: "Birla Opus", code: "RR 3005" },
+        { brand: "JSW Paints", code: "3158" },
+        { brand: "Sherwin-Williams", code: "SW 6204" },
+        { brand: "Benjamin Moore", code: "HC-154" },
+        { brand: "Farrow & Ball", code: "No. 30" },
+        { brand: "Jotun", code: "12075" },
+        { brand: "Nippon Paint", code: "NP PB 1527 D" }
+      ].map((ref) => D.BRAND_SHADES.find((s) => s.brand === ref.brand && s.code === ref.code)).filter(Boolean);
+
+      brandSeeds.innerHTML = POPULAR_SEEDS.map((s) => `
+        <button type="button" class="brand-seed-chip" data-seed-hex="${s.hex}" data-seed-brand="${HP.escapeHtml(s.brand)}" data-seed-label="${HP.escapeHtml(s.brand + " · " + s.name + " (" + s.code + ")")}">
+          <i style="background:${s.hex};"></i>
+          <span>${HP.escapeHtml(s.brand)}: ${HP.escapeHtml(s.name)}</span>
+        </button>
+      `).join("");
+
+      brandSeeds.querySelectorAll(".brand-seed-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hx = btn.getAttribute("data-seed-hex");
+          baseHex.value = hx;
+          basePicker.value = hx;
+          // Unlock slots and seed fresh harmony around the chosen brand shade
+          current = current.map((c) => ({ ...c, locked: false }));
+          generate(false);
+          HP.showToast(`Generated palette around ${btn.getAttribute("data-seed-label")}`);
+        });
+      });
+
+      let current = attachMatches([
         { role: "Main Wall (60%)", hex: "#F2ECE1", locked: false },
         { role: "Secondary Wall (30%)", hex: "#2A4B3C", locked: false },
         { role: "Accent (10%)", hex: "#B86144", locked: false }
-      ];
+      ]);
 
       function rand(min, max) { return min + Math.random() * (max - min); }
       function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -189,7 +411,12 @@
         const mode = modeSel.value;
         let seedHex = HP.normalizeHex(baseHex.value) || "#2A4B3C";
         if (useRandomSeed) {
-          seedHex = HP.hslToHex(Math.round(rand(0, 360)), Math.round(rand(22, 62)), Math.round(rand(32, 62)));
+          if (chkSnap.checked) {
+            const rndShade = pick(getPool());
+            seedHex = rndShade.hex;
+          } else {
+            seedHex = HP.hslToHex(Math.round(rand(0, 360)), Math.round(rand(22, 62)), Math.round(rand(32, 62)));
+          }
           baseHex.value = seedHex;
           basePicker.value = seedHex;
         }
@@ -201,15 +428,15 @@
         switch (mode) {
           case "two":
             next = [
-              { role: "Main Wall", hex: HP.hslToHex((h + j()) % 360, Math.min(20, Math.max(8, s * 0.35)), Math.round(rand(89, 95))) },
+              { role: "Main Wall", hex: HP.hslToHex((h + j() + 360) % 360, Math.min(20, Math.max(8, s * 0.35)), Math.round(rand(89, 95))) },
               { role: "Accent / Lower Wall", hex: HP.hslToHex(h, Math.min(55, Math.max(18, s)), Math.round(rand(32, 56))) }
             ];
             break;
           case "three":
             next = [
-              { role: "Main Wall (60%)", hex: HP.hslToHex(40 + j(), Math.round(rand(14, 28)), Math.round(rand(89, 95))) },
+              { role: "Main Wall (60%)", hex: HP.hslToHex((40 + j() + 360) % 360, Math.round(rand(14, 28)), Math.round(rand(89, 95))) },
               { role: "Secondary Wall (30%)", hex: HP.hslToHex(h, Math.min(50, Math.max(18, s)), Math.round(rand(30, 54))) },
-              { role: "Accent (10%)", hex: HP.hslToHex((h + 160 + j()) % 360, Math.round(rand(34, 54)), Math.round(rand(44, 62))) }
+              { role: "Accent (10%)", hex: HP.hslToHex((h + 160 + j() + 360) % 360, Math.round(rand(34, 54)), Math.round(rand(44, 62))) }
             ];
             break;
           case "complementary":
@@ -277,12 +504,13 @@
             break;
         }
 
-        // Preserve locked slots
-        current = next.map((item, idx) => {
+        // Preserve locked slots then snap unlocked slots to closest brand shade
+        const merged = next.map((item, idx) => {
           const prev = current[idx];
           if (prev && prev.locked) return prev;
-          return { role: item.role, hex: HP.normalizeHex(item.hex), locked: false };
+          return { role: item.role, hex: HP.normalizeHex(item.hex), locked: false, brandShade: null };
         });
+        current = attachMatches(merged);
         render();
       }
 
@@ -290,17 +518,25 @@
         strip.className = `gen-strip cols-${current.length}`;
         strip.innerHTML = current.map((c, idx) => {
           const fg = HP.contrastText(c.hex);
+          const bs = c.brandShade;
           return `
             <div class="gen-col" style="background:${c.hex};color:${fg};">
               <div class="gen-col-top">
-                <span style="font-size:0.78rem;font-weight:700;opacity:0.86;text-transform:uppercase;letter-spacing:0.06em;">${HP.escapeHtml(c.role)}</span>
+                <span style="font-size:0.76rem;font-weight:700;opacity:0.86;text-transform:uppercase;letter-spacing:0.06em;">${HP.escapeHtml(c.role)}</span>
                 <button type="button" class="gen-pill" data-lock="${idx}" style="color:${fg};">${c.locked ? "🔒 Locked" : "🔓 Lock"}</button>
               </div>
-              <div style="margin-top:40px;">
+              <div style="margin-top:34px;">
                 <button type="button" class="gen-hex-btn" data-copy="${c.hex}" style="color:${fg};" title="Click to copy HEX">${c.hex}</button>
-                <div class="flex-wrap mt-1" style="gap:8px;">
+                ${bs ? `
+                  <div class="gen-brand-tag" style="color:${fg};">
+                    <strong>${HP.escapeHtml(bs.name)}</strong>
+                    <span>${HP.escapeHtml(bs.brand)} · Code: ${HP.escapeHtml(bs.code)}</span>
+                  </div>
+                ` : `<div class="help-text" style="color:${fg};opacity:0.72;margin-top:4px;">Custom HSL colour</div>`}
+                <div class="flex-wrap mt-2" style="gap:8px;align-items:center;">
+                  <button type="button" class="gen-pill" data-pick-brand="${idx}" style="color:${fg};">Pick Brand Shade</button>
                   <label style="font-size:0.76rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-                    Edit <input type="color" data-edit="${idx}" value="${c.hex}" style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.6);border-radius:6px;padding:0;background:transparent;cursor:pointer;" />
+                    Edit <input type="color" data-edit="${idx}" value="${c.hex}" style="width:26px;height:26px;border:1px solid rgba(255,255,255,0.6);border-radius:6px;padding:0;background:transparent;cursor:pointer;" />
                   </label>
                 </div>
               </div>
@@ -318,12 +554,20 @@
         strip.querySelectorAll("[data-copy]").forEach((b) => {
           b.addEventListener("click", () => HP.copyText(b.getAttribute("data-copy")));
         });
+        strip.querySelectorAll("[data-pick-brand]").forEach((b) => {
+          b.addEventListener("click", () => openBrandModal(parseInt(b.getAttribute("data-pick-brand"), 10)));
+        });
         strip.querySelectorAll("[data-edit]").forEach((inp) => {
           inp.addEventListener("input", () => {
             const i = parseInt(inp.getAttribute("data-edit"), 10);
-            current[i].hex = inp.value.toUpperCase();
-            render();
+            const hx = inp.value.toUpperCase();
+            current[i].hex = hx;
+            current[i].brandShade = chkSnap.checked ? (closestShade(hx) || null) : null;
+            // Update column color smoothly without breaking active picker
+            const col = inp.closest(".gen-col");
+            if (col) col.style.background = hx;
           });
+          inp.addEventListener("change", () => render());
         });
 
         applyBtn.href = HP.studioLink({
@@ -334,6 +578,65 @@
         });
       }
 
+      // Brand Shade Picker Modal logic
+      function openBrandModal(slotIdx) {
+        modalTargetSlot = slotIdx;
+        document.getElementById("bpTitle").textContent = `Choose Brand Shade for ${current[slotIdx].role}`;
+        // Pre-select current brandScope if it's a single brand
+        if (brandScope.value && !brandScope.value.startsWith("REGION:")) {
+          bpBrand.value = brandScope.value;
+        }
+        renderBrandModalList();
+        bpModal.classList.add("open");
+      }
+
+      function renderBrandModalList() {
+        const q = bpSearch.value.trim().toLowerCase();
+        const br = bpBrand.value;
+        const fam = bpFamily.value;
+        const list = D.BRAND_SHADES.filter((s) => {
+          if (br !== "All" && s.brand !== br) return false;
+          if (fam !== "All" && s.family !== fam) return false;
+          if (!q) return true;
+          return `${s.brand} ${s.name} ${s.code} ${s.hex} ${s.family}`.toLowerCase().includes(q);
+        });
+        bpCount.textContent = `Showing ${list.length} verified brand shade${list.length === 1 ? "" : "s"}. Click any shade to apply it.`;
+        bpList.innerHTML = list.map((s) => `
+          <button type="button" class="shade-pick-item" data-pick-hex="${s.hex}" data-pick-b="${HP.escapeHtml(s.brand)}" data-pick-n="${HP.escapeHtml(s.name)}" data-pick-c="${HP.escapeHtml(s.code)}">
+            <span class="sw" style="background:${s.hex};"></span>
+            <span style="min-width:0;line-height:1.25;">
+              <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${HP.escapeHtml(s.name)}</strong>
+              <span class="help-text" style="font-size:0.72rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${HP.escapeHtml(s.brand)} · ${HP.escapeHtml(s.code)} · ${s.hex}</span>
+            </span>
+          </button>
+        `).join("") || `<p class="help-text">No shades match this filter.</p>`;
+
+        bpList.querySelectorAll(".shade-pick-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            current[modalTargetSlot] = {
+              role: current[modalTargetSlot].role,
+              hex: btn.getAttribute("data-pick-hex"),
+              locked: true,
+              brandShade: {
+                brand: btn.getAttribute("data-pick-b"),
+                name: btn.getAttribute("data-pick-n"),
+                code: btn.getAttribute("data-pick-c")
+              }
+            };
+            bpModal.classList.remove("open");
+            render();
+            HP.showToast(`Applied & locked ${btn.getAttribute("data-pick-b")} — ${btn.getAttribute("data-pick-n")}`);
+          });
+        });
+      }
+
+      document.getElementById("bpClose").addEventListener("click", () => bpModal.classList.remove("open"));
+      bpModal.addEventListener("click", (e) => { if (e.target === bpModal) bpModal.classList.remove("open"); });
+      bpSearch.addEventListener("input", renderBrandModalList);
+      bpBrand.addEventListener("change", renderBrandModalList);
+      bpFamily.addEventListener("change", renderBrandModalList);
+
+      // Saved Palettes
       function loadSaved() {
         try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (_) { return []; }
       }
@@ -346,10 +649,10 @@
         savedList.innerHTML = list.map((p, idx) => `
           <div class="panel" style="padding:14px;">
             <div style="display:grid;grid-template-columns:repeat(${p.cols.length},1fr);height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:8px;">
-              ${p.cols.map((c) => `<div style="background:${c.hex};" title="${c.hex}"></div>`).join("")}
+              ${p.cols.map((c) => `<div style="background:${c.hex};" title="${HP.escapeHtml(c.brandShade ? c.brandShade.brand + ' ' + c.brandShade.name : c.hex)}"></div>`).join("")}
             </div>
             <strong style="font-size:0.9rem;display:block;">${HP.escapeHtml(p.name)}</strong>
-            <span class="mono help-text">${p.cols.map((c) => c.hex).join(" · ")}</span>
+            <span class="mono help-text" style="font-size:0.74rem;display:block;">${p.cols.map((c) => c.brandShade ? `${c.brandShade.code} (${c.hex})` : c.hex).join(" · ")}</span>
             <div class="flex-wrap mt-2" style="gap:6px;">
               <button type="button" class="mini-btn" data-load="${idx}">Load</button>
               <a class="mini-btn primary" href="${HP.studioLink({ main: p.cols[0]?.hex, secondary: p.cols[1]?.hex, accent: p.cols[2]?.hex, label: p.name })}">To Photo</a>
@@ -375,25 +678,37 @@
       document.getElementById("btnGenerate").addEventListener("click", () => generate(false));
       document.getElementById("btnRandom").addEventListener("click", () => generate(true));
       modeSel.addEventListener("change", () => generate(false));
+      brandScope.addEventListener("change", () => {
+        current = attachMatches(current.map((c) => ({ ...c, locked: false })));
+        render();
+        HP.showToast(`Matched palette to ${brandScope.options[brandScope.selectedIndex].text}`);
+      });
+      chkSnap.addEventListener("change", () => {
+        current = attachMatches(current.map((c) => ({ ...c, locked: false })));
+        render();
+      });
       basePicker.addEventListener("input", () => { baseHex.value = basePicker.value.toUpperCase(); });
       baseHex.addEventListener("input", () => {
         const n = HP.normalizeHex(baseHex.value);
         if (n) basePicker.value = n;
       });
       document.getElementById("btnCopyAll").addEventListener("click", () => {
-        HP.copyText(current.map((c) => `${c.role}: ${c.hex}`).join(" | "), "Copied all HEX codes");
+        const txt = current.map((c) => c.brandShade
+          ? `${c.role}: ${c.brandShade.brand} ${c.brandShade.name} (${c.brandShade.code}) ${c.hex}`
+          : `${c.role}: ${c.hex}`).join(" | ");
+        HP.copyText(txt, "Copied brand codes & HEX");
       });
       document.getElementById("btnSavePalette").addEventListener("click", () => {
         const label = prompt("Name this palette:", modeSel.options[modeSel.selectedIndex].text);
         if (!label || !label.trim()) return;
         const list = loadSaved();
-        list.unshift({ name: label.trim().slice(0, 40), cols: current.map((c) => ({ role: c.role, hex: c.hex })) });
+        list.unshift({ name: label.trim().slice(0, 40), cols: current.map((c) => ({ role: c.role, hex: c.hex, brandShade: c.brandShade || null })) });
         localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 18)));
         renderSaved();
         HP.showToast("Saved palette locally");
       });
       document.getElementById("btnDownloadPalette").addEventListener("click", () => {
-        const w = 1200, h = 680;
+        const w = 1200, h = 730;
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
         const ctx = c.getContext("2d");
@@ -403,28 +718,39 @@
         current.forEach((item, i) => {
           const x = 40 + i * colW;
           ctx.fillStyle = item.hex;
-          ctx.fillRect(x, 120, colW - 8, 420);
+          ctx.fillRect(x, 125, colW - 10, 415);
           ctx.fillStyle = "#1F2421";
           ctx.font = "700 24px monospace";
           ctx.fillText(item.hex, x + 8, 578);
           ctx.fillStyle = "#525B55";
-          ctx.font = "600 16px sans-serif";
-          ctx.fillText(item.role, x + 8, 608);
+          ctx.font = "700 15px sans-serif";
+          ctx.fillText(item.role, x + 8, 606);
+          if (item.brandShade) {
+            ctx.fillStyle = "#1E4434";
+            ctx.font = "700 16px sans-serif";
+            ctx.fillText(item.brandShade.name, x + 8, 634);
+            ctx.fillStyle = "#525B55";
+            ctx.font = "500 14px sans-serif";
+            ctx.fillText(`${item.brandShade.brand} · ${item.brandShade.code}`, x + 8, 656);
+          }
         });
         ctx.fillStyle = "#1E4434";
-        ctx.font = "700 36px Georgia, serif";
-        ctx.fillText("homepaintingtool.com Colour Combination", 40, 68);
+        ctx.font = "700 34px Georgia, serif";
+        ctx.fillText("homepaintingtool.com Brand Colour Combination", 40, 68);
         ctx.fillStyle = "#B86144";
-        ctx.font = "600 18px sans-serif";
-        ctx.fillText(modeSel.options[modeSel.selectedIndex].text + "  ·  Imagine It. Paint It. Make It Home.", 40, 98);
+        ctx.font = "600 17px sans-serif";
+        ctx.fillText(modeSel.options[modeSel.selectedIndex].text + "  ·  " + brandScope.options[brandScope.selectedIndex].text, 40, 99);
+        ctx.fillStyle = "#6C756F";
+        ctx.font = "500 13px sans-serif";
+        ctx.fillText("Note: Digital HEX values are approximate sRGB previews. Verify against official physical fan decks. Not affiliated with any listed brand.", 40, 704);
         c.toBlob((blob) => {
           if (!blob) return;
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
-          a.href = url; a.download = "homepaintingtool.com-Colour-Palette.jpg";
+          a.href = url; a.download = "homepaintingtool-Brand-Colour-Palette.jpg";
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
-          HP.showToast("Downloaded homepaintingtool.com-Colour-Palette.jpg");
+          HP.showToast("Downloaded homepaintingtool-Brand-Colour-Palette.jpg");
         }, "image/jpeg", 0.92);
       });
 
