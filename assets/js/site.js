@@ -57,7 +57,15 @@
     "assets/images/int-hallway-foyer.jpg": [960, 720],
     "assets/images/int-modern-kitchen.jpg": [960, 720],
     "assets/images/int-staircase-twotone.jpg": [960, 720],
-    "assets/images/int-study-nook.jpg": [960, 720]
+    "assets/images/int-study-nook.jpg": [960, 720],
+    "assets/images/vastu-living-room.jpg": [1080, 810],
+    "assets/images/vastu-master-bedroom.jpg": [1080, 810],
+    "assets/images/vastu-kids-bedroom.jpg": [1080, 810],
+    "assets/images/vastu-kitchen.jpg": [1080, 810],
+    "assets/images/vastu-pooja-room.jpg": [1080, 810],
+    "assets/images/vastu-study-room.jpg": [1080, 810],
+    "assets/images/vastu-dining-room.jpg": [1080, 810],
+    "assets/images/vastu-exterior-entrance.jpg": [1080, 810]
   };
 
   function imgDimAttrs(src) {
