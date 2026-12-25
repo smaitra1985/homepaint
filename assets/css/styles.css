@@ -1095,19 +1095,19 @@ p {
 
 .swatch-role {
   display: block;
-  font-size: 0.63rem;
+  font-size: 0.69rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-soft);
   font-weight: 700;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 
 .swatch-name {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.24;
+  line-height: 1.26;
   color: var(--text-main);
   margin-bottom: 2px;
   overflow-wrap: break-word;
@@ -1116,7 +1116,7 @@ p {
 .swatch-hex {
   display: block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.71rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
@@ -2638,3 +2638,133 @@ input[type="checkbox"] {
 .flex-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .hidden { display: none !important; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* ============================================================================
+   Global Desktop & Mobile Readability, Responsiveness & Response-Time Polish
+   ============================================================================ */
+body {
+  font-size: clamp(0.96rem, 0.25vw + 0.90rem, 1.02rem);
+  line-height: 1.65;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+/* Remove 300ms mobile tap delay on all interactive elements */
+a,
+button,
+input,
+select,
+textarea,
+.filter-chip,
+.swatch-chip,
+.nav-dropdown-btn,
+.calc-preset-btn,
+.panel-toggle-btn {
+  touch-action: manipulation;
+}
+
+/* Crisp responsive image framing with zero distortion */
+.card-media img,
+.lux-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Off-screen rendering boost for large galleries, 290 shades & 12 long guides */
+#shadeGrid .card,
+#intGrid .card,
+#extGrid .card,
+#projectsGrid .card,
+#guideArticles .panel,
+#vastuGalleryGrid .card {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+/* Comfortable desktop spacing & tablet rhythm */
+@media (min-width: 768px) and (max-width: 1079px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .page-hero {
+    padding: 40px 0 32px;
+  }
+}
+
+/* Mobile readability, prevent iOS input auto-zoom, generous tap targets */
+@media (max-width: 767px) {
+  .container {
+    padding: 0 16px;
+  }
+  .page-hero {
+    padding: 28px 0 24px;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+    line-height: 1.14;
+  }
+  h2 {
+    font-size: clamp(1.38rem, 4.6vw, 1.85rem);
+    line-height: 1.2;
+  }
+  .lead {
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+  .grid,
+  .grid-2,
+  .grid-3 {
+    gap: 16px;
+  }
+  .card-body {
+    padding: 16px;
+  }
+  .panel {
+    padding: 18px 16px;
+  }
+  .form-control,
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .modal-close {
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+}
+
+/* Respect user motion preferences across all animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
