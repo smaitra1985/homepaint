@@ -6,7 +6,7 @@
   <title>Interior Painting Ideas (18 Rooms) | homepaintingtool.com</title>
   <meta name="description" content="Browse 18 interior room colour ideas including Indian flats, bedrooms, kitchens, and living rooms with HEX codes and finish tips." />
   <link rel="canonical" href="https://homepaintingtool.com/interior-painting-ideas.html" />
-  <meta property="og:title" content="Interior Painting Ideas &amp; Room Wall Colour Combinations — homepaintingtool.com" />
+  <meta property="og:title" content="Interior Painting Ideas (18 Rooms) | homepaintingtool.com" />
   <meta property="og:description" content="Browse 18 interior room categories with Main, Secondary &amp; Accent HEX palettes and apply colours directly to your own room photo." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://homepaintingtool.com/assets/images/ind-middleclass-hall.jpg" />
@@ -27,7 +27,33 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Interior Painting Ideas (18 Rooms) | homepaintingtool.com" />
   <meta name="twitter:description" content="Browse 18 interior room colour ideas including Indian flats, bedrooms, kitchens, and living rooms with HEX codes and finish tips." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-luxury-living.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/ind-middleclass-hall.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Interior Painting Ideas & Wall Colour Combinations",
+    "url": "https://homepaintingtool.com/interior-painting-ideas.html",
+    "description": "Browse 18 interior room categories with Main, Secondary, and Accent HEX palettes and finish recommendations.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 18,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Modern Living Rooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Modern+Living+Rooms" },
+        { "@type": "ListItem", "position": 2, "name": "Luxury Living Rooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Luxury+Living+Rooms" },
+        { "@type": "ListItem", "position": 3, "name": "Small Living Rooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Small+Living+Rooms" },
+        { "@type": "ListItem", "position": 4, "name": "Master Bedrooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Master+Bedrooms" },
+        { "@type": "ListItem", "position": 5, "name": "Children's Bedrooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Children%27s+Bedrooms" },
+        { "@type": "ListItem", "position": 6, "name": "Modular Kitchens", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Modular+Kitchens" },
+        { "@type": "ListItem", "position": 7, "name": "Dining Rooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Dining+Rooms" },
+        { "@type": "ListItem", "position": 8, "name": "Bathrooms", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Bathrooms" },
+        { "@type": "ListItem", "position": 9, "name": "Home Offices", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Home+Offices" },
+        { "@type": "ListItem", "position": 10, "name": "Traditional Indian Interiors", "url": "https://homepaintingtool.com/interior-painting-ideas.html?room=Traditional+Indian+Interiors" }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,7 +74,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Interior Painting Ideas</span>
+          <a href="/">Home</a> <span>›</span> <span>Interior Painting Ideas</span>
         </nav>
         <span class="eyebrow">18 Searchable Room Categories</span>
         <h1>Interior Painting Ideas &amp; Wall Colour Combinations</h1>
@@ -102,10 +128,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const items = window.HP_DATA.INTERIOR_IDEAS;
       const search = document.getElementById("intSearch");
@@ -146,12 +172,13 @@
           return;
         }
 
-        grid.innerHTML = filtered.map((it) => {
+        grid.innerHTML = filtered.map((it, idx) => {
           const link = HP.studioLink({ main: it.main.hex, secondary: it.secondary.hex, accent: it.accent.hex, label: it.title, sample: it.sample });
+          const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="sync"' : (idx < 3 ? 'decoding="async"' : 'loading="lazy" decoding="async"');
           return `
             <article class="card">
               <div class="card-media">
-                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" loading="lazy" decoding="async" />
+                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" ${HP.imgDimAttrs(it.img)} ${loadAttr} />
                 <span class="card-badge">${HP.escapeHtml(it.roomType)}</span>
               </div>
               <div class="card-body">
@@ -206,7 +233,7 @@
       renderChips();
       render();
       if (HP.renderHouseCollections) HP.renderHouseCollections("houseCollections");
-    })();
+    });
   </script>
 </body>
 </html>

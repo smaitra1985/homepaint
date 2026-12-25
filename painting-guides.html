@@ -6,7 +6,7 @@
   <title>Home Painting Guides &amp; Tips | homepaintingtool.com</title>
   <meta name="description" content="12 practical guides on bedroom colours, Indian weather exteriors, wall prep, primer vs putty, paint finishes, and painting mistakes." />
   <link rel="canonical" href="https://homepaintingtool.com/painting-guides.html" />
-  <meta property="og:title" content="Painting Guides &amp; Practical Homeowner Articles — homepaintingtool.com" />
+  <meta property="og:title" content="Home Painting Guides &amp; Tips | homepaintingtool.com" />
   <meta property="og:description" content="12 original step-by-step painting guides from choosing finishes to preparing walls for Indian weather." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +26,35 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Home Painting Guides &amp; Tips | homepaintingtool.com" />
   <meta name="twitter:description" content="12 practical guides on bedroom colours, Indian weather exteriors, wall prep, primer vs putty, paint finishes, and painting mistakes." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-home-office.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-home-office.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Home Painting Guides & Practical Articles",
+    "url": "https://homepaintingtool.com/painting-guides.html",
+    "description": "12 original homeowner guides covering bedroom colours, living room palettes, Indian weather exteriors, paint calculators, wall prep, and finishes.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 12,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Article", "headline": "Best Bedroom Wall Colours for Calm, Restful Sleep", "url": "https://homepaintingtool.com/painting-guides.html#best-bedroom-wall-colours" } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Article", "headline": "Living Room Colour Combinations That Never Feel Dated", "url": "https://homepaintingtool.com/painting-guides.html#living-room-colour-combinations" } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Article", "headline": "Small Room Painting Ideas: Make Compact Spaces Look Larger", "url": "https://homepaintingtool.com/painting-guides.html#small-room-painting-ideas" } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Article", "headline": "Modern Indian House Exterior Colours That Handle Sun & Dust", "url": "https://homepaintingtool.com/painting-guides.html#modern-indian-house-exterior-colours" } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Article", "headline": "How to Calculate Paint Quantity Accurately (With Formula)", "url": "https://homepaintingtool.com/painting-guides.html#how-to-calculate-paint-quantity" } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Article", "headline": "Wall Preparation Checklist Before Opening a Paint Can", "url": "https://homepaintingtool.com/painting-guides.html#wall-preparation" } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "Article", "headline": "Primer vs Wall Putty: What Is the Difference?", "url": "https://homepaintingtool.com/painting-guides.html#primer-versus-putty" } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "Article", "headline": "Interior vs Exterior Paint: Can You Use One Everywhere?", "url": "https://homepaintingtool.com/painting-guides.html#interior-versus-exterior-paint" } },
+        { "@type": "ListItem", "position": 9, "item": { "@type": "Article", "headline": "Matte vs Satin vs Gloss Finishes: Where Each Works Best", "url": "https://homepaintingtool.com/painting-guides.html#matte-satin-gloss-finishes" } },
+        { "@type": "ListItem", "position": 10, "item": { "@type": "Article", "headline": "Best Exterior Paint Types for Indian Weather & Monsoon", "url": "https://homepaintingtool.com/painting-guides.html#best-exterior-paint-indian-weather" } },
+        { "@type": "ListItem", "position": 11, "item": { "@type": "Article", "headline": "Common House Painting Mistakes (And Easy Fixes)", "url": "https://homepaintingtool.com/painting-guides.html#common-painting-mistakes" } },
+        { "@type": "ListItem", "position": 12, "item": { "@type": "Article", "headline": "Step-by-Step House Painting Guide for First-Time Homeowners", "url": "https://homepaintingtool.com/painting-guides.html#step-by-step-house-painting-guide" } }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,7 +76,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Painting Guides</span>
+          <a href="/">Home</a> <span>›</span> <span>Painting Guides</span>
         </nav>
         <span class="eyebrow forest">12 Original Home Painting Articles</span>
         <h1>Painting Guides &amp; Practical Advice</h1>
@@ -79,10 +107,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const guides = window.HP_DATA.PAINTING_GUIDES;
       const search = document.getElementById("guideSearch");
@@ -102,28 +130,35 @@
           return mc && mq;
         });
 
-        grid.innerHTML = list.map((g) => `
+        grid.innerHTML = list.map((g, idx) => {
+          const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="sync"' : (idx < 3 ? 'decoding="async"' : 'loading="lazy" decoding="async"');
+          return `
           <article class="card">
             <div class="card-media">
-              <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" decoding="async" />
+              <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" ${HP.imgDimAttrs(g.img)} ${loadAttr} />
               <span class="card-badge">${HP.escapeHtml(g.category)}</span>
             </div>
             <div class="card-body">
               <div class="card-meta">${HP.escapeHtml(g.readTime)}</div>
-              <h2 class="card-title" style="font-size:1.15rem;">${HP.escapeHtml(g.title)}</h2>
+              <h3 class="card-title" style="font-size:1.15rem;">${HP.escapeHtml(g.title)}</h3>
               <p class="card-text">${HP.escapeHtml(g.excerpt)}</p>
               <div class="card-footer">
                 <a href="#${g.id}" class="btn btn-outline btn-sm">Read Full Guide ↓</a>
               </div>
             </div>
           </article>
-        `).join("");
+        `;
+        }).join("");
 
         articles.innerHTML = list.map((g) => `
           <article id="${g.id}" class="panel prose" style="max-width:none;">
             <span class="eyebrow">${HP.escapeHtml(g.category)} · ${HP.escapeHtml(g.readTime)}</span>
             <h2 style="margin-top:0.2em;">${HP.escapeHtml(g.title)}</h2>
             <div class="prose">${g.body}</div>
+            <div class="flex-wrap mt-3" style="gap:10px;padding-top:14px;border-top:1px solid var(--border);">
+              <a href="${g.id.includes('exterior') ? 'exterior-painting-ideas.html' : 'interior-painting-ideas.html'}" class="btn btn-outline btn-sm">${g.id.includes('exterior') ? 'Browse Exterior Ideas' : 'Browse Interior Ideas'}</a>
+              <a href="${g.id.includes('calculate') || g.id.includes('primer') || g.id.includes('preparation') ? 'paint-calculator.html' : 'photo-painting-studio.html'}" class="btn btn-primary btn-sm">${g.id.includes('calculate') || g.id.includes('primer') || g.id.includes('preparation') ? 'Open Paint Calculator →' : 'Preview Colours on Your Photo →'}</a>
+            </div>
           </article>
         `).join("");
       }
@@ -131,7 +166,7 @@
       search.addEventListener("input", render);
       catSel.addEventListener("change", render);
       render();
-    })();
+    });
   </script>
 </body>
 </html>

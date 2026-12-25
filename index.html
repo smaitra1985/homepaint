@@ -21,7 +21,6 @@
   <meta name="twitter:description" content="Preview wall colours on your room or house photo free, no login. 6 brush types, 12 wall patterns, 23 paint brands, ideas, and calculators." />
   <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-living-room.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-living-room.jpg" fetchpriority="high" />
-  <link rel="preload" as="image" href="assets/images/logo-homepaintingtool.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -86,13 +85,6 @@
   <div id="site-header"></div>
 
   <main id="main-content" class="hp-home-main">
-    <!-- ==================== BRAND BANNER ==================== -->
-    <div class="brand-banner-strip" aria-label="homepaintingtool.com brand banner">
-      <div class="container">
-        <img src="assets/images/logo-homepaintingtool.png" alt="homepaintingtool.com — Free Wall Paint Visualizer &amp; Colour Planning Platform" class="brand-banner-img" width="720" height="249" fetchpriority="high" decoding="sync" />
-      </div>
-    </div>
-
     <!-- ==================== HERO ==================== -->
     <section class="lux-hero" aria-label="Welcome to homepaintingtool.com">
       <div class="container lux-hero-grid">
@@ -104,30 +96,30 @@
           </p>
           <div class="lux-cta-row lux-stagger-4">
             <a href="photo-painting-studio.html?sample=living&amp;brush=roller" class="lux-btn lux-btn-primary">Design My Room</a>
-            <a href="photo-painting-studio.html?sample=exterior-modern&amp;brush=trim" class="lux-btn lux-btn-terra">Paint My House</a>
+            <a href="photo-painting-studio.html?sample=exterior-modern&amp;brush=trim" class="lux-btn lux-btn-ghost">Paint My House</a>
             <a href="ready-made-projects.html" class="lux-btn lux-btn-ghost">Explore Designs</a>
           </div>
           <div class="lux-trust-row lux-stagger-4">
             <span>✓ Real JPG export</span>
             <span>✓ Photos stay on device</span>
-            <span>✓ 6 brush types &amp; 12 wall patterns</span>
-            <span>✓ 100% Free · Works Privately in Your Browser</span>
+            <span>✓ 6 brushes &amp; 12 patterns</span>
+            <span>✓ Free · No login required</span>
           </div>
         </div>
 
         <div class="lux-stage lux-stagger-5">
           <div class="lux-stage-frame" id="luxHeroSlideshow">
             <div class="lux-hero-slide active" data-title="Warm Cream Living" data-sub="Warm Cream · Forest Green · Terracotta" data-c1="#F2ECE1" data-c2="#2A4B3C" data-c3="#B86144" data-tag="Interior Living" data-sample="living">
-              <img src="assets/images/hero-living-room.jpg" alt="Sunlit minimalist luxury living room with warm cream painted walls, forest green velvet sofa, and terracotta accents" fetchpriority="high" decoding="sync" />
+              <img src="assets/images/hero-living-room.jpg" alt="Sunlit minimalist luxury living room with warm cream painted walls, forest green velvet sofa, and terracotta accents" width="1280" height="720" fetchpriority="high" decoding="sync" />
             </div>
             <div class="lux-hero-slide" data-title="Contemporary Indian Elevation" data-sub="Ivory · Stone Grey · Terracotta Band" data-c1="#EFE8DA" data-c2="#7D7B75" data-c3="#B25E44" data-tag="Exterior Facade" data-sample="exterior-modern">
-              <img src="assets/images/hero-exterior-indian.jpg" alt="Modern two-storey Indian house exterior painted in warm cream, stone grey, and muted terracotta" loading="lazy" decoding="async" />
+              <img src="assets/images/hero-exterior-indian.jpg" alt="Modern two-storey Indian house exterior painted in warm cream, stone grey, and muted terracotta" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="lux-hero-slide" data-title="Deep Pine Feature Lounge" data-sub="Alabaster · Deep Pine · Brass" data-c1="#EDE8DD" data-c2="#1F3B30" data-c3="#B89352" data-tag="Accent Wall" data-sample="luxury-living">
-              <img src="assets/images/int-luxury-living.jpg" alt="Luxury contemporary living room with warm alabaster walls and deep forest green fluted accent wall" loading="lazy" decoding="async" />
+              <img src="assets/images/int-luxury-living.jpg" alt="Luxury contemporary living room with warm alabaster walls and deep forest green fluted accent wall" width="1152" height="864" loading="lazy" decoding="async" />
             </div>
             <div class="lux-hero-slide" data-title="Ivory &amp; Olive Garden Villa" data-sub="Crisp Ivory · Olive Stone · Clay Eaves" data-c1="#F2EFE6" data-c2="#5C684F" data-c3="#A86144" data-tag="Garden Villa" data-sample="exterior-villa">
-              <img src="assets/images/ext-villa.jpg" alt="Luxury modern villa exterior with ivory stucco walls, olive stone accent wall, and terracotta roof eaves" loading="lazy" decoding="async" />
+              <img src="assets/images/ext-villa.jpg" alt="Luxury modern villa exterior with ivory stucco walls, olive stone accent wall, and terracotta roof eaves" width="1152" height="864" loading="lazy" decoding="async" />
             </div>
             <div class="lux-slide-dots" id="luxSlideDots" role="tablist" aria-label="Featured home slides"></div>
           </div>
@@ -146,8 +138,8 @@
               <button type="button" style="background:#B86144;" aria-label="Copy #B86144" onclick="HomePaint.copyText('#B86144')"></button>
             </div>
             <div style="min-width:0;">
-              <strong id="luxHeroTitle" style="display:block;font-size:0.86rem;color:#16211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Warm Cream Living</strong>
-              <span id="luxHeroSub" style="display:block;font-size:0.74rem;color:#626D66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Warm Cream · Forest Green · Terracotta</span>
+              <strong id="luxHeroTitle" style="display:block;font-size:0.86rem;color:#16211C;line-height:1.25;">Warm Cream Living</strong>
+              <span id="luxHeroSub" style="display:block;font-size:0.74rem;color:#626D66;line-height:1.3;">Warm Cream · Forest Green · Terracotta</span>
             </div>
           </div>
         </div>
@@ -177,10 +169,28 @@
         <div class="lux-studio-grid">
           <div class="scale-in">
             <div class="lux-compare-card" id="luxCompareCard" role="region" aria-label="Interactive before and after wall paint comparison slider">
-              <img id="luxCompareOrigImg" src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" loading="lazy" decoding="async" />
+              <img id="luxCompareOrigImg" src="assets/images/sample-living-room.jpg" alt="Original off-white living room wall before painting preview" width="1152" height="864" decoding="async" />
               <div class="lux-compare-after" id="luxCompareAfter">
-                <img id="luxCompareAfterImg" src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic paint tint" loading="lazy" decoding="async" />
-                <div class="lux-compare-tint" id="luxCompareTint"></div>
+                <img id="luxCompareAfterImg" src="assets/images/sample-living-room.jpg" alt="Living room wall previewed with realistic wall-only paint tint" width="1152" height="864" decoding="async" />
+                <svg class="lux-compare-wall-svg" id="luxCompareWallSvg" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <mask id="hpSampleWallMask">
+                      <rect width="1000" height="750" fill="black" />
+                      <!-- Left angled wall (between crown molding and baseboard) -->
+                      <polygon points="0,42 169,90 169,595 0,683" fill="white" />
+                      <!-- Back main wall (between crown molding and baseboard) -->
+                      <rect x="169" y="90" width="831" height="505" fill="white" />
+                      <!-- Cutout: Fiddle-leaf fig plant & pot (tight organic silhouette) -->
+                      <path d="M185,600 L186,558 L207,558 L206,536 Q191,534 179,527 Q165,522 165,513 Q174,507 187,507 Q175,498 166,488 Q161,474 174,468 Q186,471 198,476 Q196,462 203,448 Q210,434 218,434 Q227,438 232,452 Q242,444 252,451 Q260,461 259,475 Q271,476 280,485 Q281,499 266,512 Q253,522 238,526 L237,558 L252,558 L253,600 Z" fill="black" />
+                      <!-- Cutout: Beige sofa & throw pillows (rounded shoulders) -->
+                      <path d="M266,600 L266,541 Q266,532 275,532 L308,532 L316,512 Q321,490 342,490 L488,490 Q498,490 500,499 Q502,490 512,490 L674,490 Q693,490 698,512 L702,532 L725,532 Q734,532 734,541 L734,600 Z" fill="black" />
+                      <!-- Cutout: Light oak sideboard & ceramic decor -->
+                      <polygon points="772,600 772,498 812,498 812,487 847,487 847,498 855,498 855,488 876,488 876,475 901,475 901,488 921,488 921,498 1000,498 1000,600" fill="black" />
+                    </mask>
+                  </defs>
+                  <rect id="luxCompareTintSvgRect" width="1000" height="750" fill="#2A4B3C" mask="url(#hpSampleWallMask)" />
+                </svg>
+                <div class="lux-compare-tint-fallback" id="luxCompareTint"></div>
               </div>
               <div class="lux-compare-handle" id="luxCompareHandle"></div>
               <span class="compare-label left" id="luxTintLabel">Forest Green</span>
@@ -458,10 +468,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261225"></script>
-  <script src="assets/js/data.js?v=20261225"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const D = window.HP_DATA;
 
@@ -510,6 +520,8 @@
       const after = document.getElementById("luxCompareAfter");
       const handle = document.getElementById("luxCompareHandle");
       const tint = document.getElementById("luxCompareTint");
+      const tintSvg = document.getElementById("luxCompareWallSvg");
+      const tintSvgRect = document.getElementById("luxCompareTintSvgRect");
       const tintLabel = document.getElementById("luxTintLabel");
       const origImg = document.getElementById("luxCompareOrigImg");
       const afterImg = document.getElementById("luxCompareAfterImg");
@@ -519,6 +531,16 @@
       const strengthInp = document.getElementById("luxTintStrength");
       const cmpStatus = document.getElementById("luxCompareStatus");
       const SAMPLE_SRC = "assets/images/sample-living-room.jpg";
+
+      function applyCompareTintColor(hx) {
+        if (tint) tint.style.background = hx;
+        if (tintSvgRect) tintSvgRect.setAttribute("fill", hx);
+      }
+
+      function applyCompareTintOpacity(val) {
+        if (tint) tint.style.opacity = val;
+        if (tintSvg) tintSvg.style.opacity = val;
+      }
 
       if (card && after && handle) {
         let drag = false;
@@ -541,7 +563,7 @@
           document.querySelectorAll(".lux-tint-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           const hx = btn.getAttribute("data-tint");
-          if (tint) tint.style.background = hx;
+          applyCompareTintColor(hx);
           if (customInp) customInp.value = hx;
           if (tintLabel) tintLabel.textContent = btn.getAttribute("data-name");
         });
@@ -551,14 +573,14 @@
         customInp.addEventListener("input", () => {
           document.querySelectorAll(".lux-tint-btn").forEach((b) => b.classList.remove("active"));
           const hx = customInp.value.toUpperCase();
-          if (tint) tint.style.background = hx;
+          applyCompareTintColor(hx);
           if (tintLabel) tintLabel.textContent = hx;
         });
       }
 
-      if (strengthInp && tint) {
+      if (strengthInp) {
         strengthInp.addEventListener("input", () => {
-          tint.style.opacity = (parseInt(strengthInp.value, 10) / 100).toFixed(2);
+          applyCompareTintOpacity((parseInt(strengthInp.value, 10) / 100).toFixed(2));
         });
       }
 
@@ -574,8 +596,9 @@
           reader.onload = () => {
             origImg.src = reader.result;
             afterImg.src = reader.result;
+            if (card) card.classList.add("has-custom-photo");
             if (resetBtn) resetBtn.classList.remove("hidden");
-            if (cmpStatus) cmpStatus.textContent = `Loaded "${file.name}" privately in your browser — tap any colour above or drag the slider!`;
+            if (cmpStatus) cmpStatus.textContent = `Loaded "${file.name}" privately in your browser — quick full-photo tint shown. Open the Studio to mask individual walls!`;
             HP.showToast("Photo loaded — try colours or click Paint Individual Walls");
           };
           reader.readAsDataURL(file);
@@ -587,6 +610,7 @@
         resetBtn.addEventListener("click", () => {
           origImg.src = SAMPLE_SRC;
           afterImg.src = SAMPLE_SRC;
+          if (card) card.classList.remove("has-custom-photo");
           resetBtn.classList.add("hidden");
           if (cmpStatus) cmpStatus.textContent = "Upload any room or house photo (stays private on your device) and drag the slider to compare colours.";
         });
@@ -621,7 +645,7 @@
         return `
           <article class="lux-card fade-up delay-${idx}">
             <div class="lux-card-media">
-              <img src="${item.img}" alt="${HP.escapeHtml(item.alt)}" loading="lazy" decoding="async" />
+              <img src="${item.img}" alt="${HP.escapeHtml(item.alt)}" ${HP.imgDimAttrs(item.img)} loading="lazy" decoding="async" />
               <span class="lux-card-tag">${HP.escapeHtml(isExt ? item.category : item.roomType)}</span>
             </div>
             <div class="lux-card-body">
@@ -665,7 +689,7 @@
       document.getElementById("luxGuidesGrid").innerHTML = D.PAINTING_GUIDES.slice(0, 3).map((g, i) => `
         <article class="lux-card fade-up delay-${i}">
           <div class="lux-card-media">
-            <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" loading="lazy" decoding="async" />
+            <img src="${g.img}" alt="${HP.escapeHtml(g.title)}" ${HP.imgDimAttrs(g.img)} loading="lazy" decoding="async" />
             <span class="lux-card-tag">${HP.escapeHtml(g.category)}</span>
           </div>
           <div class="lux-card-body">
@@ -707,7 +731,7 @@
           btn.setAttribute("aria-expanded", String(willOpen));
         });
       });
-    })();
+    });
   </script>
 </body>
 </html>

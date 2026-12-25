@@ -48,7 +48,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Paint Brand and Shade Explorer</span>
+          <a href="/">Home</a> <span>›</span> <span>Paint Brand and Shade Explorer</span>
         </nav>
         <span class="eyebrow forest">8 Indian + 15 World Brands</span>
         <h1>Paint Brand &amp; Shade Explorer</h1>
@@ -110,10 +110,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const D = window.HP_DATA;
       const LS_FAV = "hp_brand_favs";
@@ -295,7 +295,7 @@
       }
       if (qSearch) search.value = qSearch;
       render();
-    })();
+    });
   </script>
 </body>
 </html>

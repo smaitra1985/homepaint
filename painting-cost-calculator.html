@@ -49,7 +49,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Painting Calculators</span> <span>›</span> <span>Painting Cost</span>
+          <a href="/">Home</a> <span>›</span> <span>Painting Calculators</span> <span>›</span> <span>Painting Cost</span>
         </nav>
         <span class="eyebrow">Painting Calculators — Simple &amp; Accurate</span>
         <h1>House Painting Cost Calculator</h1>
@@ -226,9 +226,9 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const $ = (id) => document.getElementById(id);
       const SQFT_PER_SQM = 10.7639104;
 
@@ -361,7 +361,7 @@
       if (qs.get("primer") === "0" || qs.get("primer") === "1" || qs.get("primer") === "2") $("cPrimerCoats").value = qs.get("primer");
 
       calc();
-    })();
+    });
   </script>
 </body>
 </html>

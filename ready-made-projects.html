@@ -6,7 +6,7 @@
   <title>Ready-Made Home Paint Projects | homepaintingtool.com</title>
   <meta name="description" content="14 coordinated whole-home colour sets for Indian 2BHK flats, duplexes, bungalows, kitchens, and villas with room-by-room HEX schedules." />
   <link rel="canonical" href="https://homepaintingtool.com/ready-made-projects.html" />
-  <meta property="og:title" content="Ready-Made Whole-Home Painting Projects — homepaintingtool.com" />
+  <meta property="og:title" content="Ready-Made Home Paint Projects | homepaintingtool.com" />
   <meta property="og:description" content="Coordinated palettes for living rooms, bedrooms, kitchens, and modern Indian house exteriors." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +26,37 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ready-Made Home Paint Projects | homepaintingtool.com" />
   <meta name="twitter:description" content="14 coordinated whole-home colour sets for Indian 2BHK flats, duplexes, bungalows, kitchens, and villas with room-by-room HEX schedules." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-traditional-indian.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/ind-ext-bungalow.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Ready-Made Home Painting Projects",
+    "url": "https://homepaintingtool.com/ready-made-projects.html",
+    "description": "14 coordinated whole-home colour sets for Indian 2BHK flats, duplexes, bungalows, kitchens, and villas with room-by-room HEX schedules.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 14,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Earth & Botanical 3BHK" },
+        { "@type": "ListItem", "position": 2, "name": "Monsoon Mist Minimalist Flat" },
+        { "@type": "ListItem", "position": 3, "name": "Sun-Smart Exterior & Compound" },
+        { "@type": "ListItem", "position": 4, "name": "Heritage Courtyard Home" },
+        { "@type": "ListItem", "position": 5, "name": "Timeless Greige Family Home" },
+        { "@type": "ListItem", "position": 6, "name": "Garden Villa Exterior Suite" },
+        { "@type": "ListItem", "position": 7, "name": "Warm Terracotta Dining & Study" },
+        { "@type": "ListItem", "position": 8, "name": "Bright Family & Kids Bedroom Suite" },
+        { "@type": "ListItem", "position": 9, "name": "Executive Home Office & Lounge" },
+        { "@type": "ListItem", "position": 10, "name": "Single-Floor Small House Exterior" },
+        { "@type": "ListItem", "position": 11, "name": "Typical Indian Middle-Class 2BHK Flat" },
+        { "@type": "ListItem", "position": 12, "name": "Middle-Class 2-Floor Duplex Exterior" },
+        { "@type": "ListItem", "position": 13, "name": "Classic Indian Bungalow (Kothi)" },
+        { "@type": "ListItem", "position": 14, "name": "Indian Modular Kitchen & Balcony Refresh" }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,7 +78,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Ready-Made Projects</span>
+          <a href="/">Home</a> <span>›</span> <span>Ready-Made Projects</span>
         </nav>
         <span class="eyebrow">Curated Room-by-Room Schemes</span>
         <h1>Ready-Made Home Painting Projects</h1>
@@ -58,6 +88,8 @@
 
     <section class="section-tight">
       <div class="container">
+        <div id="projectFilterChips" class="chip-scroll" role="group" aria-label="Filter ready-made projects"></div>
+        <p id="projectCount" class="help-text mb-2"></p>
         <div id="projectsGrid" class="grid grid-2"></div>
       </div>
     </section>
@@ -67,48 +99,87 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const projects = window.HP_DATA.READY_MADE_PROJECTS;
-      document.getElementById("projectsGrid").innerHTML = projects.map((p) => {
-        const link = HP.studioLink({ main: p.main, secondary: p.secondary, accent: p.accent, label: p.title, sample: p.sample });
-        const copySummary = p.rooms.map((r) => `${r.room}: ${r.color} (${r.hex}, ${r.finish})`).join(" | ");
-        return `
-          <article class="card">
-            <div class="card-media" style="aspect-ratio:16/10;">
-              <img src="${p.img}" alt="${HP.escapeHtml(p.alt)}" loading="lazy" decoding="async" />
-              <span class="card-badge">${HP.escapeHtml(p.style)}</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title" style="font-size:1.35rem;">${HP.escapeHtml(p.title)}</h2>
-              <p class="card-text">${HP.escapeHtml(p.summary)}</p>
-              <div class="table-wrap mb-2">
-                <table style="font-size:0.84rem;">
-                  <thead><tr><th>Area</th><th>Shade</th><th>HEX</th><th>Finish</th></tr></thead>
-                  <tbody>
-                    ${p.rooms.map((r) => `
-                      <tr>
-                        <td><strong>${HP.escapeHtml(r.room)}</strong></td>
-                        <td><span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:14px;height:14px;border-radius:4px;background:${r.hex};border:1px solid rgba(0,0,0,0.18);display:inline-block;"></i>${HP.escapeHtml(r.color)}</span></td>
-                        <td><button type="button" class="mono" style="background:none;border:0;padding:0;color:var(--forest);text-decoration:underline;cursor:pointer;" onclick="HomePaint.copyText('${r.hex}')">${r.hex}</button></td>
-                        <td>${HP.escapeHtml(r.finish)}</td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
+      const chipsEl = document.getElementById("projectFilterChips");
+      const countEl = document.getElementById("projectCount");
+      const gridEl = document.getElementById("projectsGrid");
+
+      const filters = ["All", "Living Room", "Bedroom", "Exterior", "Whole Home / Flat"];
+      let activeFilter = "All";
+
+      function matchesFilter(p, f) {
+        if (f === "All") return true;
+        const hay = `${p.title} ${p.style} ${p.summary} ${p.sample} ${p.rooms.map((r) => r.room).join(" ")}`.toLowerCase();
+        if (f === "Exterior") return hay.includes("exterior") || hay.includes("bungalow") || hay.includes("villa") || hay.includes("duplex") || hay.includes("elevation") || hay.includes("compound");
+        if (f === "Bedroom") return hay.includes("bedroom") || (p.sample || "").includes("bedroom");
+        if (f === "Living Room") return hay.includes("living") || hay.includes("dining") || hay.includes("lounge") || hay.includes("courtyard");
+        if (f === "Whole Home / Flat") return hay.includes("flat") || hay.includes("bhk") || hay.includes("home") || hay.includes("kitchen");
+        return true;
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = filters.map((f) => {
+          const cnt = projects.filter((p) => matchesFilter(p, f)).length;
+          return `<button type="button" class="filter-chip${activeFilter === f ? " active" : ""}" data-pf="${HP.escapeHtml(f)}">${HP.escapeHtml(f)} (${cnt})</button>`;
+        }).join("");
+        chipsEl.querySelectorAll(".filter-chip").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeFilter = b.getAttribute("data-pf");
+            renderChips();
+            render();
+          });
+        });
+      }
+
+      function render() {
+        const list = projects.filter((p) => matchesFilter(p, activeFilter));
+        countEl.textContent = `Showing ${list.length} of ${projects.length} ready-made home colour projects.`;
+        gridEl.innerHTML = list.map((p, idx) => {
+          const link = HP.studioLink({ main: p.main, secondary: p.secondary, accent: p.accent, label: p.title, sample: p.sample });
+          const copySummary = p.rooms.map((r) => `${r.room}: ${r.color} (${r.hex}, ${r.finish})`).join(" | ");
+          const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="sync"' : (idx < 4 ? 'decoding="async"' : 'loading="lazy" decoding="async"');
+          return `
+            <article class="card">
+              <div class="card-media" style="aspect-ratio:16/10;">
+                <img src="${p.img}" alt="${HP.escapeHtml(p.alt)}" ${HP.imgDimAttrs(p.img)} ${loadAttr} />
+                <span class="card-badge">${HP.escapeHtml(p.style)}</span>
               </div>
-              <div class="card-footer">
-                <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${HP.escapeHtml(copySummary)}', 'Copied room-by-room schedule')">Copy Schedule</button>
-                <a href="${link}" class="btn btn-primary btn-sm">Apply Colours To My Photo</a>
+              <div class="card-body">
+                <h2 class="card-title" style="font-size:1.35rem;">${HP.escapeHtml(p.title)}</h2>
+                <p class="card-text">${HP.escapeHtml(p.summary)}</p>
+                <div class="table-wrap mb-2">
+                  <table style="font-size:0.84rem;">
+                    <thead><tr><th>Area</th><th>Shade</th><th>HEX</th><th>Finish</th></tr></thead>
+                    <tbody>
+                      ${p.rooms.map((r) => `
+                        <tr>
+                          <td><strong>${HP.escapeHtml(r.room)}</strong></td>
+                          <td><span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:14px;height:14px;border-radius:4px;background:${r.hex};border:1px solid rgba(0,0,0,0.18);display:inline-block;"></i>${HP.escapeHtml(r.color)}</span></td>
+                          <td><button type="button" class="mono" style="background:none;border:0;padding:0;color:var(--forest);text-decoration:underline;cursor:pointer;" onclick="HomePaint.copyText('${r.hex}')">${r.hex}</button></td>
+                          <td>${HP.escapeHtml(r.finish)}</td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${HP.escapeHtml(copySummary)}', 'Copied room-by-room schedule')">Copy Schedule</button>
+                  <a href="${link}" class="btn btn-primary btn-sm">Apply Colours To My Photo</a>
+                </div>
               </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    })();
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderChips();
+      render();
+    });
   </script>
 </body>
 </html>

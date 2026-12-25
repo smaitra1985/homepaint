@@ -45,8 +45,40 @@
 
 @media (min-width: 1080px) {
   .studio-shell {
-    grid-template-columns: 270px minmax(0, 1fr) 320px;
-    gap: 18px;
+    grid-template-columns: 248px minmax(0, 1fr) 292px;
+    gap: 14px;
+    height: calc(100dvh - var(--nav-height) - 12px);
+    min-height: 600px;
+    padding: 12px 0 16px;
+    align-items: stretch;
+  }
+  .studio-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow: hidden;
+  }
+  .studio-panel-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .studio-stage-card {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .studio-stage-card .stage-viewport {
+    flex: 1;
+    min-height: 360px;
+    height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .studio-stage-card {
+    order: -1;
   }
 }
 
@@ -123,6 +155,12 @@
 @media (min-width: 1080px) {
   .tool-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .tool-grid .tool-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    min-height: 44px;
+    gap: 8px;
   }
 }
 
@@ -362,8 +400,46 @@
 .studio-range {
   width: 100%;
   accent-color: var(--forest);
-  height: 26px;
+  height: 32px;
   cursor: pointer;
+  background: transparent;
+}
+
+@media (max-width: 1079px) {
+  .studio-range {
+    height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .studio-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  .studio-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 2.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    margin-top: -9px;
+  }
+  .studio-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  .studio-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 2.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
 }
 
 /* Small Action Buttons */
@@ -482,6 +558,15 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 1079px) {
+  .layer-icon-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 0.96rem;
+    border-radius: 8px;
+  }
+}
+
 /* Center Stage */
 .studio-stage-card {
   background: var(--bg-white);
@@ -497,12 +582,75 @@
 .wall-tabs-bar {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
+  gap: 8px;
+  padding: 8px 12px;
   background: #F4EFE6;
   border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.wall-tabs-scroll-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.wall-tabs-scroll-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(244, 239, 230, 0), #F4EFE6);
+}
+
+.wall-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 24px 2px 0;
+}
+
+.wall-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.wall-tab-pill {
+  scroll-snap-align: start;
+}
+
+.quick-design-select {
+  margin-left: 0;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--forest-dark);
+  flex-shrink: 0;
+  min-height: 36px;
+}
+
+@media (max-width: 639px) {
+  .wall-tabs-bar {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+  .quick-design-select {
+    width: 100%;
+    min-height: 44px;
+  }
+  .wall-tab-add {
+    min-height: 40px;
+  }
 }
 
 .wall-tabs-label {
@@ -597,13 +745,33 @@
 
 .stage-topbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   background: var(--bg-cream);
   border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stage-topbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .stage-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stage-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .stage-export-btn {
+    flex: 1 1 auto;
+  }
 }
 
 .view-tabs {
@@ -613,16 +781,26 @@
   border-radius: 999px;
   padding: 3px;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .view-tab {
   border: 0;
   background: transparent;
-  padding: 6px 12px;
+  padding: 6px 9px;
   border-radius: 999px;
-  font-size: 0.79rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 1079px) {
+  .view-tab {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
 }
 
 .view-tab.active {
@@ -632,24 +810,41 @@
 
 .stage-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
   align-items: center;
+  flex-shrink: 0;
+}
+
+.stage-action-btn {
+  flex: 0 0 auto;
+  min-width: auto;
+  white-space: nowrap;
+  padding: 6px 8px;
+  font-size: 0.73rem;
+  min-height: 36px;
+}
+
+.stage-export-btn {
+  white-space: nowrap;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1079px) {
+  .stage-action-btn,
+  .stage-export-btn {
+    min-height: 44px;
+  }
 }
 
 .stage-viewport {
   position: relative;
   width: 100%;
-  min-height: 360px;
-  height: clamp(360px, 60vh, 660px);
-  background:
-    linear-gradient(45deg, #ECE7DE 25%, transparent 25%),
-    linear-gradient(-45deg, #ECE7DE 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #ECE7DE 75%),
-    linear-gradient(-45deg, transparent 75%, #ECE7DE 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-  background-color: #F6F2EA;
+  min-height: 340px;
+  height: clamp(340px, 56vh, 640px);
+  background-color: #EFEAE0;
   overflow: hidden;
   touch-action: none;
   user-select: none;
@@ -670,6 +865,7 @@
   width: 100%;
   height: 100%;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .brush-cursor {
@@ -776,13 +972,13 @@
 
 .sample-card span {
   display: block;
-  padding: 5px 6px;
+  padding: 6px 7px;
   font-size: 0.72rem;
   font-weight: 700;
+  line-height: 1.28;
   color: var(--text-main);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Polygon Dock Bar — COMPLETELY OUTSIDE the photo working area so every wall corner stays 100% clickable */

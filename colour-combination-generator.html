@@ -82,17 +82,31 @@
       display: block;
       font-size: 0.9rem;
     }
+    .brand-seeds-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scroll-snap-type: x proximity;
+    }
     .brand-seed-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 11px 5px 6px;
+      min-height: 44px;
+      padding: 6px 13px 6px 8px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--bg-white);
       color: var(--text-main);
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      scroll-snap-align: start;
       cursor: pointer;
       transition: border-color 0.14s ease, transform 0.14s ease;
     }
@@ -173,7 +187,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Colour Combination Generator</span>
+          <a href="/">Home</a> <span>›</span> <span>Colour Combination Generator</span>
         </nav>
         <span class="eyebrow">11 Harmony Modes · 23 Major Paint Brands</span>
         <h1>Wall Colour Combination Generator</h1>
@@ -208,26 +222,29 @@
             <div class="form-group mb-0">
               <label for="baseHex" class="form-label">Base Seed Colour</label>
               <div class="flex-wrap" style="flex-wrap:nowrap;">
-                <input type="color" id="basePicker" value="#2A4B3C" style="width:48px;height:44px;border:1px solid var(--border-strong);border-radius:8px;padding:2px;background:#fff;cursor:pointer;" aria-label="Pick base seed colour" />
+                <input type="color" id="basePicker" value="#2A4B3C" style="width:48px;min-width:48px;flex:0 0 48px;height:44px;border:1px solid var(--border-strong);border-radius:8px;padding:2px;background:#fff;cursor:pointer;" aria-label="Pick base seed colour" />
                 <input type="text" id="baseHex" class="form-control mono" value="#2A4B3C" maxlength="7" aria-label="Base seed HEX" />
               </div>
             </div>
             <div class="flex-wrap">
-              <button type="button" id="btnGenerate" class="btn btn-primary" style="flex:1;white-space:nowrap;">↻ Generate</button>
+              <button type="button" id="btnGenerate" class="btn btn-primary" style="flex:1;white-space:nowrap;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+                Generate
+              </button>
               <button type="button" id="btnRandom" class="btn btn-outline" style="white-space:nowrap;">Surprise Me</button>
             </div>
           </div>
 
-          <div class="flex-wrap mt-2" style="justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-            <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+          <div class="flex-wrap mt-2" style="justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <label class="hp-checkbox-label" style="font-size:0.86rem;">
               <input type="checkbox" id="chkSnapBrand" checked /> Match every colour to closest verified brand shade (name &amp; code)
             </label>
             <span class="help-text mb-0" style="font-size:0.78rem;">Approx. sRGB HEX only · Independent reference, not affiliated with any brand.</span>
           </div>
 
-          <div class="mt-2">
-            <span class="help-text" style="display:block;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;font-size:0.7rem;">Quick Start — Pick a Popular Brand Shade:</span>
-            <div id="brandSeeds" class="flex-wrap" style="gap:6px;"></div>
+          <div class="mt-1">
+            <span class="help-text" style="display:block;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;font-size:0.7rem;">Quick Start — Pick a Popular Brand Shade (scroll →):</span>
+            <div id="brandSeeds" class="brand-seeds-strip"></div>
           </div>
         </div>
 
@@ -271,10 +288,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const D = window.HP_DATA;
       const LS_KEY = "hp_saved_generated_palettes";
@@ -756,7 +773,7 @@
 
       render();
       renderSaved();
-    })();
+    });
   </script>
 </body>
 </html>

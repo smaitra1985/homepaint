@@ -2051,11 +2051,18 @@
 
   // ---- Tool & Control Bindings ----
   function bindUIControls() {
-    // Collapsible mobile panels
+    // Collapsible mobile panels (single-open accordion on phones <768px)
     document.querySelectorAll(".panel-toggle-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (window.innerWidth >= 1080) return;
-        btn.closest(".studio-panel").classList.toggle("collapsed");
+        const targetPanel = btn.closest(".studio-panel");
+        const willOpen = targetPanel.classList.contains("collapsed");
+        if (window.innerWidth < 768 && willOpen) {
+          document.querySelectorAll(".studio-panel").forEach((p) => {
+            if (p !== targetPanel) p.classList.add("collapsed");
+          });
+        }
+        targetPanel.classList.toggle("collapsed", !willOpen);
       });
     });
     // Start collapsed on narrow mobile phones so canvas is front & center

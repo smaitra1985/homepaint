@@ -5,7 +5,66 @@
 (function () {
   "use strict";
 
-  const BRAND_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5h16Z"/><path d="M19 8h2a1 1 0 0 1 1 1v3a2 2 0 0 1-2 2h-6a2 2 0 0 0-2 2v1"/><rect x="10" y="17" width="4" height="5" rx="1"/></svg>`;
+  // Flat vector logo: minimal paint roller icon + clean wordmark (cream, forest green, terracotta)
+  function brandLogoSvg(darkBg) {
+    const wordColor = darkBg ? "#FAF7F2" : "#1E4434";
+    const tldColor = darkBg ? "#E4A48A" : "#B86144";
+    const rollerBg = darkBg ? "#2C5945" : "#FAF7F2";
+    const rollerBorder = darkBg ? "#4E7D67" : "#D9CBB8";
+    const handleColor = darkBg ? "#E4A48A" : "#B86144";
+    const barColor = darkBg ? "#FAF7F2" : "#1E4434";
+    return `<svg class="brand-logo-svg" viewBox="0 0 250 40" width="218" height="35" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="homepaintingtool.com">
+      <rect x="1" y="3" width="34" height="34" rx="10" fill="${rollerBg}" stroke="${rollerBorder}" stroke-width="1.5"/>
+      <rect x="8" y="9.5" width="16.5" height="8" rx="2.5" fill="${handleColor}"/>
+      <path d="M24.5 13.5H27.2C28.3 13.5 29 14.3 29 15.3V18.3C29 19.3 28.3 20.1 27.2 20.1H19.8C18.7 20.1 18 20.9 18 21.9V24.5" stroke="${barColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="15.8" y="23.5" width="4.4" height="7.5" rx="1.8" fill="${barColor}"/>
+      <text x="44" y="26.5" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.03em" fill="${wordColor}">homepaintingtool<tspan fill="${tldColor}" font-weight="600">.com</tspan></text>
+    </svg>`;
+  }
+
+  // Exact natural pixel dimensions map for CLS-free dynamic <img> rendering
+  const IMG_DIMS = {
+    "assets/images/hero-exterior-indian.jpg": [1280, 720],
+    "assets/images/hero-living-room.jpg": [1280, 720],
+    "assets/images/ext-single-floor.jpg": [1152, 864],
+    "assets/images/ext-villa.jpg": [1152, 864],
+    "assets/images/ind-ext-apartment-flat.jpg": [1152, 864],
+    "assets/images/ind-ext-bungalow.jpg": [1152, 864],
+    "assets/images/ind-ext-middleclass-duplex.jpg": [1152, 864],
+    "assets/images/ind-ext-single-town.jpg": [1152, 864],
+    "assets/images/ind-flat-balcony.jpg": [1152, 864],
+    "assets/images/ind-middleclass-bedroom.jpg": [1152, 864],
+    "assets/images/ind-middleclass-hall.jpg": [1152, 864],
+    "assets/images/ind-modular-kitchen.jpg": [1152, 864],
+    "assets/images/int-dining-room.jpg": [1152, 864],
+    "assets/images/int-home-office.jpg": [1152, 864],
+    "assets/images/int-kids-bedroom.jpg": [1152, 864],
+    "assets/images/int-luxury-living.jpg": [1152, 864],
+    "assets/images/int-master-bedroom.jpg": [1152, 864],
+    "assets/images/int-small-living.jpg": [1152, 864],
+    "assets/images/int-traditional-indian.jpg": [1152, 864],
+    "assets/images/sample-bedroom.jpg": [1152, 864],
+    "assets/images/sample-living-room.jpg": [1152, 864],
+    "assets/images/ext-boundary-wall.jpg": [960, 720],
+    "assets/images/ext-bungalow-corner.jpg": [960, 720],
+    "assets/images/ext-contemporary-slate.jpg": [960, 720],
+    "assets/images/ext-duplex-porch.jpg": [960, 720],
+    "assets/images/ext-gate-entrance.jpg": [960, 720],
+    "assets/images/ext-three-floor.jpg": [960, 720],
+    "assets/images/ext-traditional-heritage.jpg": [960, 720],
+    "assets/images/int-bathroom-spa.jpg": [960, 720],
+    "assets/images/int-coastal-flat.jpg": [960, 720],
+    "assets/images/int-hallway-foyer.jpg": [960, 720],
+    "assets/images/int-modern-kitchen.jpg": [960, 720],
+    "assets/images/int-staircase-twotone.jpg": [960, 720],
+    "assets/images/int-study-nook.jpg": [960, 720]
+  };
+
+  function imgDimAttrs(src) {
+    const clean = String(src || "").split("?")[0];
+    const pair = IMG_DIMS[clean];
+    return pair ? `width="${pair[0]}" height="${pair[1]}"` : "";
+  }
 
   function currentPage() {
     const path = (window.location.pathname || "").split("/").pop();
@@ -19,17 +78,18 @@
   function renderHeader() {
     const el = document.getElementById("site-header");
     if (!el) return;
+    const isStudioPage = currentPage() === "photo-painting-studio.html";
 
     el.innerHTML = `
       <a class="skip-link" href="#main-content">Skip to main content</a>
       <header class="site-header" role="banner">
         <div class="container header-inner">
-          <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
-            <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="brand-logo-img" width="380" height="131" decoding="async" fetchpriority="high" />
+          <a href="/" class="brand" aria-label="homepaintingtool.com Home">
+            ${brandLogoSvg(false)}
           </a>
 
           <nav class="main-nav" aria-label="Primary navigation">
-            <a href="index.html" class="nav-link${isActive("index.html")}">Home</a>
+            <a href="/" class="nav-link${isActive("index.html")}">Home</a>
 
             <!-- 1. Photo Studio (all painting activities) -->
             <div class="nav-dropdown">
@@ -180,7 +240,7 @@
             </div>
           </nav>
 
-          <a href="photo-painting-studio.html" class="btn btn-primary btn-sm header-cta">Launch Studio</a>
+          ${isStudioPage ? "" : `<a href="photo-painting-studio.html" class="btn btn-primary btn-sm header-cta">Launch Studio</a>`}
 
           <button type="button" class="mobile-menu-toggle" id="mobileMenuOpen" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -191,14 +251,14 @@
       <div class="mobile-drawer-backdrop" id="mobileBackdrop"></div>
       <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-header">
-          <a href="index.html" class="brand" aria-label="homepaintingtool.com Home">
-            <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="brand-logo-img" width="380" height="131" loading="lazy" decoding="async" style="height:36px;max-width:190px;" />
+          <a href="/" class="brand" aria-label="homepaintingtool.com Home">
+            ${brandLogoSvg(false)}
           </a>
           <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
         <div class="mobile-drawer-body" style="gap:2px;">
-          <a href="photo-painting-studio.html" class="btn btn-primary btn-block mb-2" style="color:#fff;">🎨 Open Photo Painting Studio</a>
-          <a href="index.html" class="${isActive("index.html").trim()}" style="padding:12px 10px;border-bottom:1px solid var(--border);">Home</a>
+          ${isStudioPage ? "" : `<a href="photo-painting-studio.html" class="btn btn-primary btn-block mb-2" style="color:#fff;">Open Photo Painting Studio</a>`}
+          <a href="/" class="${isActive("index.html").trim()}" style="padding:12px 10px;border-bottom:1px solid var(--border);min-height:44px;display:flex;align-items:center;">Home</a>
 
           <div class="mobile-acc open">
             <button type="button" class="mobile-acc-btn" aria-expanded="true">Photo Painting Studio <span class="caret">▾</span></button>
@@ -359,8 +419,8 @@
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="index.html" class="footer-logo-wrap" aria-label="homepaintingtool.com Home">
-                <img src="assets/images/logo-homepaintingtool-nav.png" alt="homepaintingtool.com logo" class="footer-logo-img" width="380" height="131" loading="lazy" decoding="async" />
+              <a href="/" class="footer-logo-wrap footer-logo-flat" aria-label="homepaintingtool.com Home">
+                ${brandLogoSvg(true)}
               </a>
               <p class="footer-tagline">Imagine It. Paint It. Make It Home.</p>
               <p style="font-size:0.9rem;max-width:34ch;color:rgba(255,255,255,0.75);">
@@ -369,7 +429,7 @@
             </div>
 
             <div>
-              <h4>Visualizers &amp; Ideas</h4>
+              <p class="footer-heading">Visualizers &amp; Ideas</p>
               <ul class="footer-links">
                 <li><a href="photo-painting-studio.html">Photo Painting Studio</a></li>
                 <li><a href="interior-painting-ideas.html">Interior Painting Ideas</a></li>
@@ -382,7 +442,7 @@
             </div>
 
             <div>
-              <h4>Tools &amp; Guides</h4>
+              <p class="footer-heading">Tools &amp; Guides</p>
               <ul class="footer-links">
                 <li><a href="paint-calculator.html">Paint Calculator</a></li>
                 <li><a href="wall-area-calculator.html">Wall Area Calculator</a></li>
@@ -392,7 +452,7 @@
             </div>
 
             <div>
-              <h4>About &amp; Policies</h4>
+              <p class="footer-heading">About &amp; Policies</p>
               <ul class="footer-links">
                 <li><a href="about-us.html">About Us</a></li>
                 <li><a href="contact-us.html">Contact Us</a></li>
@@ -666,13 +726,15 @@
                 </div>
               </div>
               <div class="grid grid-3">
-                ${list.map((m) => {
+                ${list.map((m, mIdx) => {
                   const link = studioLink({ main: m.main, secondary: m.secondary, accent: m.accent, label: m.title, sample: m.sample });
                   const badgeBg = m.type === "Exterior" ? "var(--terracotta)" : "var(--forest)";
+                  const isEager = c.id === cols[0].id && mIdx < 3;
+                  const loadAttr = isEager ? (mIdx === 0 ? `fetchpriority="high" decoding="sync"` : `decoding="async"`) : `loading="lazy" decoding="async"`;
                   return `
                     <article class="card">
                       <div class="card-media">
-                        <img src="${m.img}" alt="${escapeHtml(m.alt)}" loading="lazy" decoding="async" />
+                        <img src="${m.img}" alt="${escapeHtml(m.alt)}" ${imgDimAttrs(m.img)} ${loadAttr} />
                         <span class="card-badge" style="background:${badgeBg};color:#fff;">${m.type}</span>
                       </div>
                       <div class="card-body">
@@ -696,8 +758,8 @@
                         </div>
                         <p style="font-size:0.78rem;color:var(--text-soft);margin-bottom:8px;"><strong>Finish:</strong> ${escapeHtml(m.finish)}</p>
                         <div class="card-footer">
-                          <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${m.main}, ${m.secondary}, ${m.accent}', 'Copied palette HEX codes')">Copy HEX</button>
-                          <a href="${link}" class="btn btn-primary btn-sm">Apply To Photo</a>
+                          <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${m.main}, ${m.secondary}, ${m.accent}', 'Copied palette HEX codes')">Copy Palette</button>
+                          <a href="${link}" class="btn btn-primary btn-sm">Apply Colours To My Photo</a>
                         </div>
                       </div>
                     </article>
@@ -732,6 +794,7 @@
     contrastText,
     studioLink,
     renderHouseCollections,
+    imgDimAttrs,
     escapeHtml
   };
 

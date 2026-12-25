@@ -6,10 +6,10 @@
   <title>Exterior House Paint Ideas (15) | homepaintingtool.com</title>
   <meta name="description" content="Modern Indian house exterior colours for duplexes, bungalows, small fronts, flats, and villas — complete with HEX codes and photo preview." />
   <link rel="canonical" href="https://homepaintingtool.com/exterior-painting-ideas.html" />
-  <meta property="og:title" content="Exterior House Painting Ideas &amp; Colour Combinations — homepaintingtool.com" />
+  <meta property="og:title" content="Exterior House Paint Ideas (15) | homepaintingtool.com" />
   <meta property="og:description" content="Modern Indian house exterior colours with HEX codes, weatherproof finishes, and direct photo preview." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://homepaintingtool.com/assets/images/ind-ext-middleclass-duplex.jpg" />
+  <meta property="og:image" content="https://homepaintingtool.com/assets/images/hero-exterior-indian.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -27,7 +27,33 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Exterior House Paint Ideas (15) | homepaintingtool.com" />
   <meta name="twitter:description" content="Modern Indian house exterior colours for duplexes, bungalows, small fronts, flats, and villas — complete with HEX codes and photo preview." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-exterior-indian.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/hero-exterior-indian.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Exterior House Painting Ideas & Colour Combinations",
+    "url": "https://homepaintingtool.com/exterior-painting-ideas.html",
+    "description": "Explore 15 house exterior colour categories including modern Indian houses, small house front elevations, duplexes, bungalows, and villas.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 15,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Modern Indian Houses", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Modern+Indian+Houses" },
+        { "@type": "ListItem", "position": 2, "name": "Small House Front Elevations", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Small+House+Front+Elevations" },
+        { "@type": "ListItem", "position": 3, "name": "Single-Floor Houses", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Single-Floor+Houses" },
+        { "@type": "ListItem", "position": 4, "name": "Double-Floor Houses", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Double-Floor+Houses" },
+        { "@type": "ListItem", "position": 5, "name": "Villas", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Villas" },
+        { "@type": "ListItem", "position": 6, "name": "Bungalows", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Bungalows" },
+        { "@type": "ListItem", "position": 7, "name": "Traditional Houses", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Traditional+Houses" },
+        { "@type": "ListItem", "position": 8, "name": "Duplexes", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Duplexes" },
+        { "@type": "ListItem", "position": 9, "name": "Boundary Walls", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Boundary+Walls" },
+        { "@type": "ListItem", "position": 10, "name": "Gates and Entrances", "url": "https://homepaintingtool.com/exterior-painting-ideas.html?cat=Gates+and+Entrances" }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -48,7 +74,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a> <span>›</span> <span>Exterior Painting Ideas</span>
+          <a href="/">Home</a> <span>›</span> <span>Exterior Painting Ideas</span>
         </nav>
         <span class="eyebrow forest">15 House Exterior Categories</span>
         <h1>Exterior Painting Ideas &amp; House Colour Combinations</h1>
@@ -108,10 +134,10 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261222c"></script>
-  <script src="assets/js/data.js?v=20261222c"></script>
+  <script src="assets/js/site.js?v=20261225b" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const HP = window.HomePaint;
       const items = window.HP_DATA.EXTERIOR_IDEAS;
       const search = document.getElementById("extSearch");
@@ -146,12 +172,13 @@
         });
         countEl.textContent = `Showing ${filtered.length} of ${items.length} exterior house colour designs. Click any swatch to copy HEX.`;
 
-        grid.innerHTML = filtered.length ? filtered.map((it) => {
+        grid.innerHTML = filtered.length ? filtered.map((it, idx) => {
           const link = HP.studioLink({ main: it.main.hex, secondary: it.secondary.hex, accent: it.accent.hex, label: it.title, sample: it.sample });
+          const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="sync"' : (idx < 4 ? 'decoding="async"' : 'loading="lazy" decoding="async"');
           return `
             <article class="card">
               <div class="card-media">
-                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" loading="lazy" decoding="async" />
+                <img src="${it.img}" alt="${HP.escapeHtml(it.alt)}" ${HP.imgDimAttrs(it.img)} ${loadAttr} />
                 <span class="card-badge">${HP.escapeHtml(it.category)}</span>
               </div>
               <div class="card-body">
@@ -179,8 +206,8 @@
                 </div>
                 <p style="font-size:0.8rem;color:var(--text-soft);margin-bottom:8px;"><strong>Recommended coating:</strong> ${HP.escapeHtml(it.finish)}</p>
                 <div class="card-footer">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${it.main.name}: ${it.main.hex}, ${it.secondary.name}: ${it.secondary.hex}, ${it.accent.name}: ${it.accent.hex}', 'Copied exterior palette')">Copy HEX</button>
-                  <a href="${link}" class="btn btn-primary btn-sm">Apply To Photo</a>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${it.main.name}: ${it.main.hex}, ${it.secondary.name}: ${it.secondary.hex}, ${it.accent.name}: ${it.accent.hex}', 'Copied exterior palette')">Copy Palette</button>
+                  <a href="${link}" class="btn btn-primary btn-sm">Apply Colours To My Photo</a>
                 </div>
               </div>
             </article>
@@ -199,7 +226,7 @@
       renderChips();
       render();
       if (HP.renderHouseCollections) HP.renderHouseCollections("houseCollections");
-    })();
+    });
   </script>
 </body>
 </html>
