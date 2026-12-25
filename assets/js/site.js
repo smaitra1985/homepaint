@@ -85,7 +85,7 @@
       <header class="site-header" role="banner">
         <div class="container header-inner">
           <a href="/" class="brand" aria-label="homepaintingtool.com Home">
-            ${brandLogoSvg(false)}
+            <img src="assets/images/logo-homepaintingtool-nav.png?v=20261225d" alt="homepaintingtool.com logo" class="brand-logo-img" width="420" height="145" decoding="async" fetchpriority="high" />
           </a>
 
           <nav class="main-nav" aria-label="Primary navigation">
@@ -252,7 +252,7 @@
       <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-header">
           <a href="/" class="brand" aria-label="homepaintingtool.com Home">
-            ${brandLogoSvg(false)}
+            <img src="assets/images/logo-homepaintingtool-nav.png?v=20261225d" alt="homepaintingtool.com logo" class="brand-logo-img" width="420" height="145" loading="lazy" decoding="async" style="height:38px;max-width:190px;" />
           </a>
           <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
@@ -419,8 +419,8 @@
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="/" class="footer-logo-wrap footer-logo-flat" aria-label="homepaintingtool.com Home">
-                ${brandLogoSvg(true)}
+              <a href="/" class="footer-logo-wrap" aria-label="homepaintingtool.com Home">
+                <img src="assets/images/logo-homepaintingtool-nav.png?v=20261225d" alt="homepaintingtool.com logo" class="footer-logo-img" width="420" height="145" loading="lazy" decoding="async" />
               </a>
               <p class="footer-tagline">Imagine It. Paint It. Make It Home.</p>
               <p style="font-size:0.9rem;max-width:34ch;color:rgba(255,255,255,0.75);">

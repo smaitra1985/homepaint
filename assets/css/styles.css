@@ -330,14 +330,14 @@ p {
 .brand-logo-img {
   height: 44px;
   width: auto;
-  max-width: min(215px, 56vw);
+  max-width: min(190px, 54vw);
   object-fit: contain;
   display: block;
 }
 
 @media (min-width: 768px) {
   .brand-logo-img {
-    height: 48px;
+    height: 52px;
     max-width: 240px;
   }
 }
