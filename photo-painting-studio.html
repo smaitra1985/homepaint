@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/studio.css" />
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261225c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,26 +84,35 @@
           <div class="studio-panel-body">
             <div class="studio-subhead">Selection Tools</div>
             <div class="tool-grid" role="toolbar" aria-label="Drawing tools">
-              <button type="button" class="tool-btn active" data-tool="brush" title="Freehand Brush">
+              <button type="button" class="tool-btn active" data-tool="brush" title="Freehand Brush (B)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a3 3 0 0 1 3 3L11 16l-4 1 1-4Z"/><path d="M4 20c2 0 3-1 3-3"/></svg>
                 Brush
               </button>
-              <button type="button" class="tool-btn" data-tool="polygon" title="Polygon corner selection">
+              <button type="button" class="tool-btn" data-tool="wand" title="Magic Wall Fill (W) — click a wall to flood-fill similar pixels">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg>
+                Magic Fill
+              </button>
+              <button type="button" class="tool-btn" data-tool="polygon" title="Polygon corner selection (P)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,4 19,6 21,18 7,20 3,12"/></svg>
                 Polygon
               </button>
-              <button type="button" class="tool-btn" data-tool="rect" title="Rectangle wall selection">
+              <button type="button" class="tool-btn" data-tool="rect" title="Rectangle wall selection (R)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
                 Rectangle
               </button>
-              <button type="button" class="tool-btn" data-tool="eraser" title="Eraser for edges, doors &amp; windows">
+              <button type="button" class="tool-btn" data-tool="eraser" title="Eraser for edges, doors &amp; windows (E)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4L15 3l6 6-12 12Z"/><path d="M22 21H7"/></svg>
                 Eraser
               </button>
-              <button type="button" class="tool-btn" data-tool="pan" title="Move zoomed photo">
+              <button type="button" class="tool-btn" data-tool="pan" title="Pan zoomed photo (Hold Space)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M7 7l-3 5 3 5M17 7l3 5-3 5"/></svg>
                 Pan
               </button>
+            </div>
+            <div id="wandToleranceRow" class="slider-row mt-2 hidden">
+              <div class="slider-label"><span>Magic Fill Tolerance</span><span id="wandToleranceVal">24</span></div>
+              <input id="wandToleranceRange" class="studio-range" type="range" min="6" max="75" value="24" aria-label="Magic Wall Fill colour tolerance" />
+              <p class="help-text mb-0" style="font-size:0.71rem;line-height:1.3;">Click or tap any contiguous wall region to fill locally. Raise tolerance to span shadows; lower it to protect trim.</p>
             </div>
 
             <div class="studio-subhead">Brush Type</div>
@@ -216,7 +225,7 @@
               <button type="button" class="view-tab" data-view="sidebyside" role="tab">Side by Side</button>
             </div>
             <div class="stage-actions">
-              <button type="button" id="btnOpenSamplesModal" class="mini-btn stage-action-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>21 Samples</span></button>
+              <button type="button" id="btnOpenSamplesModal" class="mini-btn stage-action-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Samples (21)</span></button>
               <button type="button" id="btnFullscreen" class="mini-btn stage-action-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Fullscreen</span></button>
               <button type="button" id="btnOpenExport" class="btn btn-terracotta btn-sm stage-export-btn">Download JPG</button>
             </div>
@@ -287,33 +296,33 @@
                 <div id="sampleStrip" class="sample-strip"></div>
               </div>
             </div>
-          </div>
 
-          <!-- Dedicated Polygon Control Dock (COMPLETELY OUTSIDE photo working area so zero corners are blocked) -->
-          <div id="polygonBar" class="polygon-bar hidden" role="region" aria-label="Polygon selection controls">
-            <div class="polygon-dock-info">
-              <span class="polygon-dock-badge">Polygon Tool</span>
-              <span id="polyCount">0 pts</span>
-              <span id="polyWallName" class="polygon-bar-wall">Wall: Back Wall</span>
-            </div>
-            <div class="polygon-dock-actions">
-              <select id="polyDesignSelect" aria-label="Brush design for polygon fill">
-                <option value="solid">Smooth Solid</option>
-                <option value="roller">Roller Texture</option>
-                <option value="sponge">Sponge / Cloud</option>
-                <option value="brushed">Cross-Brushed</option>
-                <option value="stripes">Vertical Stripes</option>
-                <option value="hstripes">Horizontal Stripes</option>
-                <option value="chevron">Chevron / Zigzag</option>
-                <option value="herringbone">Herringbone</option>
-                <option value="brick">Faux Brick</option>
-                <option value="stucco">Sand / Stucco</option>
-                <option value="marble">Marble Veins</option>
-                <option value="damask">Diamond Lattice</option>
-              </select>
-              <button type="button" id="polyCloseBtn">✓ Close Polygon</button>
-              <button type="button" id="polyUndoBtn" class="cancel">↶ Undo Point</button>
-              <button type="button" id="polyCancelBtn" class="cancel">✕ Cancel</button>
+            <!-- Floating Bottom-Center Polygon Pill -->
+            <div id="polygonBar" class="polygon-bar hidden" role="region" aria-label="Polygon selection controls">
+              <div class="polygon-dock-info">
+                <span class="polygon-dock-badge">Polygon</span>
+                <span id="polyCount">0 pts</span>
+                <span id="polyWallName" class="polygon-bar-wall">Wall: Back Wall</span>
+              </div>
+              <div class="polygon-dock-actions">
+                <select id="polyDesignSelect" aria-label="Brush design for polygon fill">
+                  <option value="solid">Solid</option>
+                  <option value="roller">Roller</option>
+                  <option value="sponge">Sponge</option>
+                  <option value="brushed">Brushed</option>
+                  <option value="stripes">V-Stripes</option>
+                  <option value="hstripes">H-Stripes</option>
+                  <option value="chevron">Chevron</option>
+                  <option value="herringbone">Herringbone</option>
+                  <option value="brick">Faux Brick</option>
+                  <option value="stucco">Stucco</option>
+                  <option value="marble">Marble</option>
+                  <option value="damask">Lattice</option>
+                </select>
+                <button type="button" id="polyCloseBtn">✓ Close</button>
+                <button type="button" id="polyUndoBtn" class="cancel">↶ Undo</button>
+                <button type="button" id="polyCancelBtn" class="cancel">✕ Cancel</button>
+              </div>
             </div>
           </div>
 
@@ -506,19 +515,34 @@
         <button type="button" id="btnCloseExport" class="modal-close" aria-label="Close download dialog">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
+        <div class="export-preview-wrap">
+          <canvas id="exportPreviewCanvas" aria-label="Live export preview"></canvas>
+          <span id="exportMetaInfo" class="export-meta">Dimensions: — · Est. size: —</span>
+        </div>
+
+        <label class="form-label" style="font-size:0.8rem;margin-bottom:6px;">Export Layout</label>
+        <div class="export-layout-tabs" role="group" aria-label="Choose export image layout">
+          <button type="button" class="export-layout-btn active" data-layout="painted">Painted Only</button>
+          <button type="button" class="export-layout-btn" data-layout="compare">Before / After Split</button>
+          <button type="button" class="export-layout-btn" data-layout="sidebyside">Side by Side</button>
+        </div>
+
+        <div class="form-group mb-2">
           <label for="exportProjectName" class="form-label">Project / Filename</label>
           <input id="exportProjectName" type="text" class="form-control" value="My-Design" maxlength="48" />
         </div>
-        <label class="hp-checkbox-label" style="font-size:0.9rem;margin-bottom:16px;">
+        <label class="hp-checkbox-label" style="font-size:0.9rem;margin-bottom:14px;">
           <input type="checkbox" id="chkWatermark" /> Include subtle homepaintingtool.com watermark corner badge
         </label>
 
-        <div class="grid grid-2" style="gap:12px;">
+        <div class="grid grid-2" style="gap:10px;">
           <button type="button" id="btnDownloadHQ" class="btn btn-primary btn-block">⬇ High Quality JPG</button>
           <button type="button" id="btnDownloadSmall" class="btn btn-outline btn-block">⬇ Smaller File-Size JPG</button>
         </div>
-        <button type="button" id="btnDownloadSheet" class="btn btn-terracotta btn-block mt-2">📄 Download Colour Sheet (.jpg)</button>
+        <div class="flex-wrap mt-2" style="gap:10px;">
+          <button type="button" id="btnDownloadSheet" class="btn btn-terracotta" style="flex:1;">📄 Download Colour Card (.jpg)</button>
+          <button type="button" id="btnShareExport" class="btn btn-outline hidden">↗ Share</button>
+        </div>
 
         <div class="notice info mt-3">
           <div>
@@ -540,6 +564,6 @@
   <script src="assets/js/analytics-config.js" defer></script>
   <script src="assets/js/site.js?v=20261225b" defer></script>
   <script src="assets/js/data.js?v=20261225b" defer></script>
-  <script src="assets/js/studio.js?v=20261225b" defer></script>
+  <script src="assets/js/studio.js?v=20261225c" defer></script>
 </body>
 </html>

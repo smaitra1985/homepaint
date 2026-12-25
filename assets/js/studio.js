@@ -47,15 +47,17 @@
     fileName: "My-Room",
 
     // Tool & settings
-    tool: "brush",          // brush | polygon | rect | eraser | pan
+    tool: "brush",          // brush | wand | polygon | rect | eraser | pan
     brushType: "flat",      // flat | roller | trim | round | sponge | fan
     brushSize: 42,
+    wandTolerance: 24,
     feather: 2,
     opacity: 0.92,
     finish: "matte",        // matte | eggshell | satin | gloss
     showOverlay: false,     // tinted selection overlay hint
     viewMode: "edit",       // edit | compare | sidebyside
     splitRatio: 0.5,
+    exportLayout: "painted", // painted | compare | sidebyside
 
     // Active colour picker state (HSL)
     hue: 152,
@@ -81,6 +83,7 @@
     rectStart: null,
     rectCurrent: null,
     polyPts: [],
+    polyDragIdx: -1,
     mouseImgPt: null,
     pointers: new Map(),
     pinchStart: null,
@@ -114,6 +117,7 @@
       "layersList", "btnAddLayer", "chkShowOverlay",
       "wallTabsList", "btnQuickAddWall",
       "brushSizeRange", "brushSizeVal", "opacityRange", "opacityVal",
+      "wandToleranceRow", "wandToleranceRange", "wandToleranceVal",
       "featherRange", "featherVal", "finishSelect", "wallDesignSelect", "quickDesignSelect", "patternGrid", "brushDescText",
       "svCanvas", "svDot", "hueCanvas", "hueDot", "svWrap", "hueWrap",
       "activeColourBox", "activeColourHexText", "activeColourNameText",
@@ -124,6 +128,7 @@
       "roleMainSwatch", "roleSecSwatch", "roleAccSwatch",
       "btnOpenExport", "exportModal", "btnCloseExport", "btnDownloadHQ", "btnDownloadSmall",
       "btnDownloadSheet", "chkWatermark", "exportProjectName",
+      "exportPreviewCanvas", "exportMetaInfo", "btnShareExport",
       "btnSaveProject", "savedProjectsList", "projectLabelBadge"
     ].forEach((k) => { el[k] = $(k); });
   }
@@ -877,13 +882,21 @@
       state.polyPts.forEach((p, idx) => {
         const px = dx + p.x * state.zoom;
         const py = dy + p.y * state.zoom;
+        const isCloseTarget = idx === 0 && state.polyPts.length >= 3;
         ctx.beginPath();
-        ctx.arc(px, py, idx === 0 ? 7 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = idx === 0 ? "#1E4434" : "#fff";
+        ctx.arc(px, py, isCloseTarget ? 9 : 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = isCloseTarget ? "#1E4434" : "#fff";
         ctx.fill();
-        ctx.strokeStyle = "#1E4434";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = isCloseTarget ? "#F4EFE6" : "#1E4434";
+        ctx.lineWidth = 2.2;
         ctx.stroke();
+        if (isCloseTarget) {
+          ctx.beginPath();
+          ctx.arc(px, py, 13, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(184, 97, 68, 0.78)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
       });
       ctx.restore();
     }
@@ -1128,6 +1141,109 @@
     ctx.restore();
   }
 
+  // ---- Client-side Magic Wall Fill (Perceptual weighted-RGB BFS flood fill + edge feathering) ----
+  function magicWallFill(imgX, imgY) {
+    if (!state.imgLoaded || !state.origPixels) return;
+    const al = getActiveLayer();
+    if (!al) return;
+
+    const w = state.imgW;
+    const h = state.imgH;
+    const sx = Math.max(0, Math.min(w - 1, Math.round(imgX)));
+    const sy = Math.max(0, Math.min(h - 1, Math.round(imgY)));
+    const pixels = state.origPixels;
+    const seedOff = (sy * w + sx) * 4;
+    const sr = pixels[seedOff];
+    const sg = pixels[seedOff + 1];
+    const sb = pixels[seedOff + 2];
+
+    // Map tolerance slider (6..75) to weighted-RGB (redmean) distance threshold
+    const maxDist = state.wandTolerance * 2.1;
+    const maxDistSq = maxDist * maxDist;
+
+    const total = w * h;
+    const visited = new Uint8Array(total);
+    const filled = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let qHead = 0, qTail = 0;
+
+    const seedIdx = sy * w + sx;
+    visited[seedIdx] = 1;
+    queue[qTail++] = seedIdx;
+    let count = 0;
+
+    while (qHead < qTail) {
+      const idx = queue[qHead++];
+      filled[idx] = 1;
+      count++;
+
+      const x = idx % w;
+      const y = (idx - x) / w;
+
+      // 4-connected neighbors
+      const nCount = 4;
+      const nxArr = [x - 1, x + 1, x, x];
+      const nyArr = [y, y, y - 1, y + 1];
+      for (let k = 0; k < nCount; k++) {
+        const nx = nxArr[k], ny = nyArr[k];
+        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+        const nIdx = ny * w + nx;
+        if (visited[nIdx]) continue;
+        visited[nIdx] = 1;
+
+        const pOff = nIdx * 4;
+        const dr = pixels[pOff] - sr;
+        const dg = pixels[pOff + 1] - sg;
+        const db = pixels[pOff + 2] - sb;
+        const rMean = (pixels[pOff] + sr) * 0.5;
+        const distSq = (2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db;
+        if (distSq <= maxDistSq) {
+          queue[qTail++] = nIdx;
+        }
+      }
+    }
+
+    if (count < 16) {
+      HP.showToast("Small region detected — try increasing Magic Fill Tolerance.");
+      return;
+    }
+
+    pushUndoSnapshot();
+
+    // Build feathered mask stamp on a temp canvas
+    const tmp = document.createElement("canvas");
+    tmp.width = w;
+    tmp.height = h;
+    const tctx = tmp.getContext("2d");
+    const imgData = tctx.createImageData(w, h);
+    const d = imgData.data;
+    for (let i = 0; i < total; i++) {
+      if (filled[i]) {
+        const o = i * 4;
+        d[o] = 30;
+        d[o + 1] = 68;
+        d[o + 2] = 52;
+        d[o + 3] = 255;
+      }
+    }
+    tctx.putImageData(imgData, 0, 0);
+
+    const mctx = al.maskCtx;
+    mctx.save();
+    if (state.feather > 0) {
+      mctx.filter = `blur(${Math.min(3, state.feather * 0.7)}px)`;
+    }
+    mctx.drawImage(tmp, 0, 0);
+    mctx.restore();
+
+    al.hasPaint = true;
+    state.compDirty = true;
+    renderLayers();
+    scheduleRender();
+    const pct = Math.max(1, Math.round((count / total) * 100));
+    HP.showToast(`Magic filled ~${pct}% of photo on ${al.name} (Tolerance ${state.wandTolerance})`);
+  }
+
   function closePolygonSelection() {
     if (state.polyPts.length < 3) {
       HP.showToast("Tap at least 3 corners before closing polygon");
@@ -1201,13 +1317,22 @@
 
       const pt = clientToImg(e.clientX, e.clientY);
 
+      if (state.tool === "wand") {
+        magicWallFill(pt.x, pt.y);
+        return;
+      }
+
       if (state.tool === "polygon") {
-        // Click close to first vertex closes polygon
-        if (state.polyPts.length >= 3) {
-          const first = state.polyPts[0];
-          const distScreen = Math.hypot((pt.x - first.x) * state.zoom, (pt.y - first.y) * state.zoom);
-          if (distScreen < 18) {
-            closePolygonSelection();
+        // Check if user grabbed an existing draggable vertex
+        for (let i = 0; i < state.polyPts.length; i++) {
+          const v = state.polyPts[i];
+          const distScreen = Math.hypot((pt.x - v.x) * state.zoom, (pt.y - v.y) * state.zoom);
+          if (distScreen < 16) {
+            if (i === 0 && state.polyPts.length >= 3) {
+              closePolygonSelection();
+              return;
+            }
+            state.polyDragIdx = i;
             return;
           }
         }
@@ -1290,6 +1415,15 @@
       const pt = clientToImg(e.clientX, e.clientY);
       state.mouseImgPt = pt;
 
+      if (state.tool === "polygon" && state.polyDragIdx >= 0) {
+        state.polyPts[state.polyDragIdx] = {
+          x: Math.max(0, Math.min(state.imgW, pt.x)),
+          y: Math.max(0, Math.min(state.imgH, pt.y))
+        };
+        scheduleRender();
+        return;
+      }
+
       if (state.tool === "polygon" && state.polyPts.length) {
         scheduleRender();
         return;
@@ -1316,6 +1450,7 @@
       state.pointers.delete(e.pointerId);
       if (state.pointers.size < 2) state.pinchStart = null;
       if (state.panStart) { state.panStart = null; return; }
+      if (state.polyDragIdx >= 0) { state.polyDragIdx = -1; return; }
 
       if (state.isDrawing && state.tool === "rect" && state.rectStart && state.rectCurrent) {
         const x = Math.min(state.rectStart.x, state.rectCurrent.x);
@@ -1797,46 +1932,174 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
+  function findBrandShadeMatch(hex) {
+    const n = HP.normalizeHex(hex);
+    if (!n || !DATA || !Array.isArray(DATA.BRAND_SHADES)) return null;
+    const exact = DATA.BRAND_SHADES.find((s) => s.hex.toUpperCase() === n);
+    return exact || null;
+  }
+
+  function applyWatermarkBadge(ctx, w, h) {
+    const fontSize = Math.max(13, Math.round(w * 0.017));
+    ctx.save();
+    ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    const text = "homepaintingtool.com · Imagine It. Paint It. Make It Home.";
+    const tw = ctx.measureText(text).width;
+    const padX = Math.round(fontSize * 0.85);
+    const padY = Math.round(fontSize * 0.55);
+    const bx = w - tw - padX * 2 - 14;
+    const by = h - fontSize - padY * 2 - 14;
+    ctx.fillStyle = "rgba(21, 49, 37, 0.76)";
+    roundRect(ctx, bx, by, tw + padX * 2, fontSize + padY * 2, 999);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textBaseline = "top";
+    ctx.fillText(text, bx + padX, by + padY);
+    ctx.restore();
+  }
+
+  function buildExportCanvas(compact, maxCapW) {
+    if (!state.imgLoaded) return null;
+    if (state.compDirty) recomputeComposite();
+
+    const layout = state.exportLayout || "painted";
+    const addWatermark = el.chkWatermark && el.chkWatermark.checked;
+    const cap = maxCapW || (compact ? 1400 : state.imgW);
+    const singleScale = Math.min(1, cap / state.imgW);
+    const sw = Math.max(1, Math.round(state.imgW * singleScale));
+    const sh = Math.max(1, Math.round(state.imgH * singleScale));
+
+    const out = document.createElement("canvas");
+    const ctx = out.getContext("2d");
+
+    if (layout === "sidebyside") {
+      const gap = Math.max(8, Math.round(sw * 0.015));
+      out.width = sw * 2 + gap;
+      out.height = sh;
+      ctx.fillStyle = "#FAF7F2";
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(state.origCanvas, 0, 0, sw, sh);
+      ctx.drawImage(state.compCanvas, sw + gap, 0, sw, sh);
+
+      const fs = Math.max(14, Math.round(sw * 0.024));
+      ctx.font = `700 ${fs}px -apple-system, sans-serif`;
+      ctx.textBaseline = "top";
+      [["Original", 12], ["Painted", sw + gap + 12]].forEach(([lbl, lx]) => {
+        const lw = ctx.measureText(lbl).width;
+        ctx.fillStyle = "rgba(21, 49, 37, 0.78)";
+        roundRect(ctx, lx, 12, lw + 20, fs + 12, 999);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.fillText(lbl, lx + 10, 18);
+      });
+    } else if (layout === "compare") {
+      out.width = sw;
+      out.height = sh;
+      const splitX = Math.round(sw * Math.max(0.15, Math.min(0.85, state.splitRatio || 0.5)));
+      ctx.drawImage(state.compCanvas, 0, 0, sw, sh);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, splitX, sh);
+      ctx.clip();
+      ctx.drawImage(state.origCanvas, 0, 0, sw, sh);
+      ctx.restore();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(splitX - 2, 0, 4, sh);
+
+      const fs = Math.max(14, Math.round(sw * 0.022));
+      ctx.font = `700 ${fs}px -apple-system, sans-serif`;
+      ctx.textBaseline = "top";
+      const lblO = "Original", lblP = "Painted";
+      const wO = ctx.measureText(lblO).width, wP = ctx.measureText(lblP).width;
+      ctx.fillStyle = "rgba(21, 49, 37, 0.78)";
+      roundRect(ctx, 12, 12, wO + 20, fs + 12, 999);
+      ctx.fill();
+      roundRect(ctx, sw - wP - 32, 12, wP + 20, fs + 12, 999);
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.fillText(lblO, 22, 18);
+      ctx.fillText(lblP, sw - wP - 22, 18);
+    } else {
+      out.width = sw;
+      out.height = sh;
+      ctx.drawImage(state.compCanvas, 0, 0, sw, sh);
+    }
+
+    if (addWatermark) applyWatermarkBadge(ctx, out.width, out.height);
+    return out;
+  }
+
+  let previewSeq = 0;
+  function updateExportPreview() {
+    if (!el.exportPreviewCanvas || !state.imgLoaded) return;
+    const seq = ++previewSeq;
+    const full = buildExportCanvas(false);
+    if (!full) return;
+
+    // Render crisp downscaled preview on #exportPreviewCanvas
+    const maxPrevW = 540;
+    const pScale = Math.min(1, maxPrevW / full.width);
+    const pw = Math.max(1, Math.round(full.width * pScale));
+    const ph = Math.max(1, Math.round(full.height * pScale));
+    el.exportPreviewCanvas.width = pw;
+    el.exportPreviewCanvas.height = ph;
+    el.exportPreviewCanvas.getContext("2d").drawImage(full, 0, 0, pw, ph);
+
+    if (el.exportMetaInfo) {
+      el.exportMetaInfo.textContent = `${full.width} × ${full.height} px · Estimating size…`;
+      if (full.toBlob) {
+        full.toBlob((blob) => {
+          if (seq !== previewSeq || !blob || !el.exportMetaInfo) return;
+          const kb = Math.round(blob.size / 1024);
+          el.exportMetaInfo.textContent = `${full.width} × ${full.height} px · Est. HQ: ~${kb} KB`;
+        }, "image/jpeg", 0.94);
+      }
+    }
+  }
+
+  function canShareFiles() {
+    try {
+      if (!navigator.canShare || !navigator.share) return false;
+      const probe = new File(["ok"], "probe.jpg", { type: "image/jpeg" });
+      return navigator.canShare({ files: [probe] });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function shareExportJpg() {
+    const out = buildExportCanvas(false);
+    if (!out) {
+      HP.showToast("Please upload a photo or choose a sample first.");
+      return;
+    }
+    const rawName = (el.exportProjectName.value || state.fileName || "My-Design").trim().replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 48) || "My-Design";
+    const fname = `HomePaint-${rawName}.jpg`;
+    out.toBlob(async (blob) => {
+      if (!blob) return;
+      try {
+        const file = new File([blob], fname, { type: "image/jpeg" });
+        await navigator.share({
+          title: `HomePaint — ${rawName}`,
+          text: "Check out my wall colour preview made with homepaintingtool.com",
+          files: [file]
+        });
+      } catch (_) {}
+    }, "image/jpeg", 0.92);
+  }
+
   function exportPhotoJpg(compact) {
     if (!state.imgLoaded) {
       HP.showToast("Please upload a photo or choose a sample first.");
       return;
     }
-    if (state.compDirty) recomputeComposite();
+    const out = buildExportCanvas(compact);
+    if (!out) return;
 
-    const addWatermark = el.chkWatermark.checked;
     const rawName = (el.exportProjectName.value || state.fileName || "My-Design").trim().replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 48) || "My-Design";
-
-    const maxW = compact ? 1400 : state.imgW;
-    const scale = Math.min(1, maxW / state.imgW);
-    const w = Math.round(state.imgW * scale);
-    const h = Math.round(state.imgH * scale);
-
-    const out = document.createElement("canvas");
-    out.width = w;
-    out.height = h;
-    const ctx = out.getContext("2d");
-    ctx.drawImage(state.compCanvas, 0, 0, w, h);
-
-    if (addWatermark) {
-      const fontSize = Math.max(13, Math.round(w * 0.017));
-      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-      const text = "homepaintingtool.com · Imagine It. Paint It. Make It Home.";
-      const tw = ctx.measureText(text).width;
-      const padX = Math.round(fontSize * 0.85);
-      const padY = Math.round(fontSize * 0.55);
-      const bx = w - tw - padX * 2 - 14;
-      const by = h - fontSize - padY * 2 - 14;
-      ctx.fillStyle = "rgba(21, 49, 37, 0.72)";
-      roundRect(ctx, bx, by, tw + padX * 2, fontSize + padY * 2, 999);
-      ctx.fill();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.textBaseline = "top";
-      ctx.fillText(text, bx + padX, by + padY);
-    }
-
+    const layoutSuffix = state.exportLayout === "compare" ? "-Split" : state.exportLayout === "sidebyside" ? "-SideBySide" : "";
     const quality = compact ? 0.76 : 0.94;
-    const fname = compact ? `homepaintingtool-${rawName}-Small.jpg` : `homepaintingtool-${rawName}.jpg`;
+    const fname = compact ? `HomePaint-${rawName}${layoutSuffix}-Small.jpg` : `HomePaint-${rawName}${layoutSuffix}.jpg`;
 
     if (out.toBlob) {
       out.toBlob((blob) => {
@@ -1846,7 +2109,7 @@
         }
         triggerBlobDownload(blob, fname);
         const kb = Math.round(blob.size / 1024);
-        HP.showToast(`Downloaded ${fname} (${kb} KB)`);
+        HP.showToast(`Saved ${fname} (${kb} KB)`);
       }, "image/jpeg", quality);
     } else {
       const url = out.toDataURL("image/jpeg", quality);
@@ -1854,24 +2117,30 @@
       a.href = url;
       a.download = fname;
       a.click();
-      HP.showToast(`Downloaded ${fname}`);
+      HP.showToast(`Saved ${fname}`);
     }
   }
 
   function exportColourInfoSheet() {
+    if (state.imgLoaded && state.compDirty) recomputeComposite();
     const rawName = (el.exportProjectName.value || state.fileName || "My-Design").trim();
     const w = 1200;
-    const rowH = 92;
-    const items = state.layers.map((l) => ({
-      name: l.name,
-      hex: l.hex,
-      cname: findColourName(l.hex),
-      rgb: HP.hexToRgb(l.hex),
-      finish: l.finish,
-      pattern: l.pattern || "solid",
-      opacity: Math.round(l.opacity * 100) + "%"
-    }));
-    const h = 340 + items.length * rowH + 100;
+    const rowH = 98;
+    const items = state.layers.map((l) => {
+      const brandMatch = findBrandShadeMatch(l.hex);
+      return {
+        name: l.name,
+        hex: l.hex,
+        cname: findColourName(l.hex),
+        brandText: brandMatch ? `${brandMatch.brand} · ${brandMatch.code}` : "Custom shade",
+        rgb: HP.hexToRgb(l.hex),
+        finish: l.finish,
+        pattern: l.pattern || "solid",
+        opacity: Math.round(l.opacity * 100) + "%"
+      };
+    });
+    const thumbBandH = state.imgLoaded ? 310 : 0;
+    const h = 290 + thumbBandH + items.length * rowH + 110;
 
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -1883,53 +2152,92 @@
 
     // Header band
     ctx.fillStyle = "#1E4434";
-    ctx.fillRect(0, 0, w, 150);
+    ctx.fillRect(0, 0, w, 136);
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = '700 40px Georgia, serif';
-    ctx.fillText("homepaintingtool.com Colour Sheet", 56, 70);
+    ctx.font = '700 38px Georgia, serif';
+    ctx.fillText("homepaintingtool.com Colour Card", 56, 62);
     ctx.fillStyle = "#E6B49F";
-    ctx.font = '600 20px -apple-system, sans-serif';
-    ctx.fillText("Imagine It. Paint It. Make It Home.", 56, 108);
+    ctx.font = '600 19px -apple-system, sans-serif';
+    ctx.fillText("Imagine It. Paint It. Make It Home.", 56, 98);
 
     // Project meta
     ctx.fillStyle = "#1F2421";
     ctx.font = '700 28px Georgia, serif';
-    ctx.fillText(`Project: ${rawName}`, 56, 210);
+    ctx.fillText(`Project: ${rawName}`, 56, 188);
     ctx.fillStyle = "#525B55";
-    ctx.font = '500 18px -apple-system, sans-serif';
-    ctx.fillText(`Created: ${new Date().toLocaleDateString()}   ·   Photo size: ${state.imgW || "—"}×${state.imgH || "—"} px`, 56, 244);
+    ctx.font = '500 17px -apple-system, sans-serif';
+    ctx.fillText(`Created: ${new Date().toLocaleDateString()}   ·   Photo size: ${state.imgW || "—"}×${state.imgH || "—"} px`, 56, 218);
+
+    let y = 248;
+    // Painted room thumbnail preview
+    if (state.imgLoaded && state.compCanvas) {
+      const boxW = 420;
+      const boxH = 264;
+      const scale = Math.min(boxW / state.compCanvas.width, boxH / state.compCanvas.height);
+      const dw = Math.round(state.compCanvas.width * scale);
+      const dh = Math.round(state.compCanvas.height * scale);
+      ctx.fillStyle = "#FFFFFF";
+      roundRect(ctx, 56, y, boxW, boxH, 14);
+      ctx.fill();
+      ctx.strokeStyle = "#E2DACB";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.drawImage(state.compCanvas, 56 + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh);
+
+      // Summary swatch strip beside thumbnail
+      ctx.fillStyle = "#1E4434";
+      ctx.font = '700 20px Georgia, serif';
+      ctx.fillText("Applied Wall Palette", 510, y + 36);
+      const maxSw = Math.min(5, items.length);
+      items.slice(0, maxSw).forEach((it, idx) => {
+        const sy = y + 58 + idx * 40;
+        ctx.fillStyle = it.hex;
+        roundRect(ctx, 510, sy, 30, 26, 6);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,0.18)";
+        ctx.stroke();
+        ctx.fillStyle = "#1F2421";
+        ctx.font = '600 16px -apple-system, sans-serif';
+        ctx.fillText(`${it.name} — ${it.hex} (${it.finish})`, 554, sy + 19);
+      });
+      y += thumbBandH;
+    }
 
     // Table header
-    let y = 290;
     ctx.fillStyle = "#EAE2D3";
     ctx.fillRect(56, y, w - 112, 42);
     ctx.fillStyle = "#1F2421";
-    ctx.font = '700 15px -apple-system, sans-serif';
+    ctx.font = '700 14px -apple-system, sans-serif';
     ctx.fillText("SWATCH", 76, y + 27);
-    ctx.fillText("WALL REGION", 180, y + 27);
-    ctx.fillText("COLOUR NAME", 440, y + 27);
+    ctx.fillText("WALL REGION", 176, y + 27);
+    ctx.fillText("COLOUR / BRAND SHADE", 410, y + 27);
     ctx.fillText("HEX / RGB", 730, y + 27);
-    ctx.fillText("FINISH & STRENGTH", 940, y + 27);
+    ctx.fillText("FINISH · PATTERN", 940, y + 27);
     y += 42;
 
     items.forEach((it) => {
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(56, y + 8, w - 112, rowH - 12);
       ctx.strokeStyle = "#E2DACB";
+      ctx.lineWidth = 1;
       ctx.strokeRect(56, y + 8, w - 112, rowH - 12);
 
       ctx.fillStyle = it.hex;
-      ctx.fillRect(76, y + 20, 76, 56);
+      ctx.fillRect(76, y + 21, 74, 58);
       ctx.strokeStyle = "rgba(0,0,0,0.18)";
-      ctx.strokeRect(76, y + 20, 76, 56);
+      ctx.strokeRect(76, y + 21, 74, 58);
 
       ctx.fillStyle = "#1F2421";
-      ctx.font = '700 20px -apple-system, sans-serif';
-      ctx.fillText(it.name, 180, y + 54);
+      ctx.font = '700 19px -apple-system, sans-serif';
+      ctx.fillText(it.name, 176, y + 56);
 
-      ctx.font = '600 18px -apple-system, sans-serif';
-      ctx.fillText(it.cname, 440, y + 54);
+      ctx.font = '700 17px -apple-system, sans-serif';
+      ctx.fillText(it.cname.slice(0, 26), 410, y + 46);
+      ctx.fillStyle = "#525B55";
+      ctx.font = '500 14px -apple-system, sans-serif';
+      ctx.fillText(it.brandText, 410, y + 68);
 
+      ctx.fillStyle = "#1F2421";
       ctx.font = '600 17px monospace';
       ctx.fillText(it.hex, 730, y + 46);
       ctx.fillStyle = "#525B55";
@@ -1937,8 +2245,11 @@
       ctx.fillText(`rgb(${it.rgb.r}, ${it.rgb.g}, ${it.rgb.b})`, 730, y + 68);
 
       ctx.fillStyle = "#1F2421";
-      ctx.font = '600 16px -apple-system, sans-serif';
-      ctx.fillText(`${it.finish} · ${it.pattern} · ${it.opacity}`, 920, y + 54);
+      ctx.font = '600 15px -apple-system, sans-serif';
+      ctx.fillText(`${it.finish} · ${it.pattern}`, 940, y + 46);
+      ctx.fillStyle = "#525B55";
+      ctx.font = '500 14px -apple-system, sans-serif';
+      ctx.fillText(`Strength: ${it.opacity}`, 940, y + 68);
 
       y += rowH;
     });
@@ -1946,13 +2257,13 @@
     // Disclaimer footer
     ctx.fillStyle = "#6C756F";
     ctx.font = '500 15px -apple-system, sans-serif';
-    ctx.fillText("Note: Digital HEX values are approximate. Always verify with a physical paint shade card & test patch in real room lighting.", 56, h - 42);
+    ctx.fillText("Note: Digital HEX values are approximate sRGB previews. Verify with a physical shade fan deck & test patch in real room lighting.", 56, h - 42);
 
-    const fname = `homepaintingtool-Colour-Sheet-${rawName.replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "Design"}.jpg`;
+    const fname = `HomePaint-Colour-Card-${rawName.replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "Design"}.jpg`;
     c.toBlob((blob) => {
       if (blob) {
         triggerBlobDownload(blob, fname);
-        HP.showToast(`Downloaded ${fname}`);
+        HP.showToast(`Saved ${fname}`);
       }
     }, "image/jpeg", 0.92);
   }
@@ -2106,23 +2417,38 @@
       });
     });
 
-    // Tools
-    document.querySelectorAll(".tool-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.tool = btn.getAttribute("data-tool");
-        state.polyPts = [];
-        updatePolyBar();
-        el.studioCanvas.style.cursor = state.tool === "pan" ? "grab" : "crosshair";
-        if (state.tool === "polygon") setStatus("Polygon tool: tap wall corners, then click the first dot or tap Close Polygon.");
-        else if (state.tool === "rect") setStatus("Rectangle tool: drag across a wall section to fill it.");
-        else if (state.tool === "eraser") setStatus("Eraser tool: drag over edges, windows, or furniture to restore the original photo.");
-        else if (state.tool === "pan") setStatus("Pan tool: drag to move around a zoomed photograph.");
-        else setStatus("Brush tool: paint directly over the wall area you want to recolour.");
-        scheduleRender();
+    // Tools (shared helper for buttons + keyboard shortcuts)
+    function selectTool(toolName) {
+      state.tool = toolName;
+      state.polyPts = [];
+      state.polyDragIdx = -1;
+      document.querySelectorAll(".tool-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tool") === toolName);
       });
+      if (el.wandToleranceRow) {
+        el.wandToleranceRow.classList.toggle("hidden", toolName !== "wand");
+      }
+      updatePolyBar();
+      el.studioCanvas.style.cursor = toolName === "pan" ? "grab" : (toolName === "wand" ? "cell" : "crosshair");
+      if (toolName === "wand") setStatus("Magic Fill (W): click or tap any wall to fill similar contiguous pixels locally. Adjust Tolerance if needed.");
+      else if (toolName === "polygon") setStatus("Polygon tool (P): tap wall corners, drag dots to fine-tune, click the first dot or tap Close.");
+      else if (toolName === "rect") setStatus("Rectangle tool (R): drag across a wall section to fill it.");
+      else if (toolName === "eraser") setStatus("Eraser tool (E): drag over edges, windows, or furniture to restore the original photo.");
+      else if (toolName === "pan") setStatus("Pan tool (hold Space): drag to move around a zoomed photograph.");
+      else setStatus("Brush tool (B): paint directly over the wall area you want to recolour.");
+      scheduleRender();
+    }
+
+    document.querySelectorAll(".tool-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectTool(btn.getAttribute("data-tool")));
     });
+
+    if (el.wandToleranceRange) {
+      el.wandToleranceRange.addEventListener("input", () => {
+        state.wandTolerance = parseInt(el.wandToleranceRange.value, 10) || 24;
+        if (el.wandToleranceVal) el.wandToleranceVal.textContent = String(state.wandTolerance);
+      });
+    }
 
     // Polygon buttons
     el.polyCloseBtn.addEventListener("click", closePolygonSelection);
@@ -2254,14 +2580,27 @@
       setTimeout(fitToScreen, 60);
     });
 
-    // Export modal
+    // Export modal with live preview, layout switcher & Web Share
+    if (el.btnShareExport) {
+      el.btnShareExport.classList.toggle("hidden", !canShareFiles());
+      el.btnShareExport.addEventListener("click", shareExportJpg);
+    }
     el.btnOpenExport.addEventListener("click", () => {
       el.exportProjectName.value = state.fileName || "My-Design";
       el.exportModal.classList.add("open");
+      updateExportPreview();
     });
     el.btnCloseExport.addEventListener("click", () => el.exportModal.classList.remove("open"));
     el.exportModal.addEventListener("click", (e) => {
       if (e.target === el.exportModal) el.exportModal.classList.remove("open");
+    });
+    el.chkWatermark.addEventListener("change", updateExportPreview);
+    document.querySelectorAll(".export-layout-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.exportLayout = btn.getAttribute("data-layout") || "painted";
+        document.querySelectorAll(".export-layout-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        updateExportPreview();
+      });
     });
     el.btnDownloadHQ.addEventListener("click", () => exportPhotoJpg(false));
     el.btnDownloadSmall.addEventListener("click", () => exportPhotoJpg(true));
@@ -2285,18 +2624,45 @@
       }
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (ignored when typing inside inputs/selects/textareas)
     document.addEventListener("keydown", (e) => {
-      if (e.target.matches("input, textarea, select")) return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+      if (e.target && e.target.matches && e.target.matches("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === "z") {
         e.preventDefault();
         if (e.shiftKey) redo(); else undo();
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+      } else if ((e.ctrlKey || e.metaKey) && k === "y") {
         e.preventDefault();
         redo();
       } else if (e.key === " ") {
         state.spaceDown = true;
+      } else if (k === "b" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        selectTool("brush");
+      } else if (k === "w" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        selectTool("wand");
+      } else if (k === "p" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        selectTool("polygon");
+      } else if (k === "r" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        selectTool("rect");
+      } else if (k === "e" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        selectTool("eraser");
+      } else if (e.key === "[") {
+        state.brushSize = Math.max(6, state.brushSize - 6);
+        el.brushSizeRange.value = String(state.brushSize);
+        el.brushSizeVal.textContent = state.brushSize + " px";
+      } else if (e.key === "]") {
+        state.brushSize = Math.min(160, state.brushSize + 6);
+        el.brushSizeRange.value = String(state.brushSize);
+        el.brushSizeVal.textContent = state.brushSize + " px";
       } else if (e.key === "Escape") {
+        if (state.polyPts.length) {
+          state.polyPts = [];
+          state.polyDragIdx = -1;
+          updatePolyBar();
+          scheduleRender();
+          HP.showToast("Polygon cancelled");
+          return;
+        }
         el.exportModal.classList.remove("open");
         if (el.samplesModal) el.samplesModal.classList.remove("open");
         if (el.studioViewport.classList.contains("fullscreen")) {

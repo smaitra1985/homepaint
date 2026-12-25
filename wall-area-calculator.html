@@ -6,8 +6,8 @@
   <title>Wall Area Calculator (sq ft/m) | homepaintingtool.com</title>
   <meta name="description" content="Measure net paintable wall area across multiple rooms in feet, inches, or metres with automatic door and window deductions." />
   <link rel="canonical" href="https://homepaintingtool.com/wall-area-calculator.html" />
-  <meta property="og:title" content="Free Wall Area Calculator — homepaintingtool.com" />
-  <meta property="og:description" content="Add rooms, deduct doors and windows, and calculate accurate net wall area in sq ft and sq m." />
+  <meta property="og:title" content="Wall Area Calculator (sq ft/m) | homepaintingtool.com" />
+  <meta property="og:description" content="Measure net paintable wall area across multiple rooms in feet, inches, or metres with automatic door and window deductions." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +27,18 @@
   <meta name="twitter:title" content="Wall Area Calculator (sq ft/m) | homepaintingtool.com" />
   <meta name="twitter:description" content="Measure net paintable wall area across multiple rooms in feet, inches, or metres with automatic door and window deductions." />
   <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/sample-bedroom.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "homepaintingtool.com Multi-Room Wall Area Calculator",
+    "url": "https://homepaintingtool.com/wall-area-calculator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any modern web browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Measure net paintable wall area across multiple rooms in feet, inches, or metres with automatic door and window deductions."
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,7 +101,7 @@
 
             <div class="flex-wrap mb-2" style="justify-content:space-between;">
               <h2 style="font-size:1.28rem;margin:0;">Rooms List</h2>
-              <button type="button" id="btnAddRoom" class="btn btn-primary btn-sm">+ Add Another Room</button>
+              <button type="button" id="btnAddRoom" class="btn btn-primary btn-sm" style="min-height:44px;">+ Add Another Room</button>
             </div>
             <div id="roomsWrap" style="display:grid;gap:14px;"></div>
           </div>
@@ -185,7 +197,7 @@
               <input type="text" class="form-control" data-i="${i}" data-f="name" value="${window.HomePaint.escapeHtml(r.name)}" style="max-width:220px;font-weight:700;" aria-label="Room name" />
               <div class="flex-wrap">
                 <span class="mono" style="font-size:0.82rem;color:var(--forest-dark);font-weight:700;" id="room-net-${i}"></span>
-                ${rooms.length > 1 ? `<button type="button" class="mini-btn danger" data-del="${i}" style="flex:0;">Remove</button>` : ""}
+                ${rooms.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-del="${i}" style="min-height:44px;color:var(--danger);border-color:rgba(166,52,41,0.35);">Remove</button>` : ""}
               </div>
             </div>
             <div class="form-row cols-3">
@@ -206,14 +218,14 @@
             </div>
             <div class="flex-wrap mt-2" style="gap:16px;font-size:0.84rem;">
               <label>Walls:
-                <select data-i="${i}" data-f="walls" style="margin-left:4px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;">
+                <select data-i="${i}" data-f="walls" style="margin-left:6px;min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;">
                   <option value="4"${r.walls === 4 ? " selected" : ""}>All 4</option>
                   <option value="3"${r.walls === 3 ? " selected" : ""}>3 (2L+1W)</option>
                   <option value="2"${r.walls === 2 ? " selected" : ""}>2 (1L+1W)</option>
                   <option value="1"${r.walls === 1 ? " selected" : ""}>1 (Accent)</option>
                 </select>
               </label>
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <label class="hp-checkbox-label" style="font-size:0.86rem;">
                 <input type="checkbox" data-i="${i}" data-f="ceiling"${r.ceiling ? " checked" : ""} /> Include ceiling
               </label>
             </div>

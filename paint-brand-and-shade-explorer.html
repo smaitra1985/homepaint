@@ -6,8 +6,8 @@
   <title>23 Paint Brands &amp; Shade Codes | homepaintingtool.com</title>
   <meta name="description" content="Search 290 verified shades across Asian Paints, Berger, Nerolac, Dulux, SW, Benjamin Moore, Behr, Farrow &amp; Ball, Jotun, and more." />
   <link rel="canonical" href="https://homepaintingtool.com/paint-brand-and-shade-explorer.html" />
-  <meta property="og:title" content="Paint Brand &amp; Shade Explorer — homepaintingtool.com" />
-  <meta property="og:description" content="Verified official shade names &amp; codes with approximate HEX previews, similar shades, favourites, and photo visualizer links." />
+  <meta property="og:title" content="23 Paint Brands &amp; Shade Codes | homepaintingtool.com" />
+  <meta property="og:description" content="Search 290 verified shades across Asian Paints, Berger, Nerolac, Dulux, SW, Benjamin Moore, Behr, Farrow &amp; Ball, Jotun, and more." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,39 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="23 Paint Brands &amp; Shade Codes | homepaintingtool.com" />
   <meta name="twitter:description" content="Search 290 verified shades across Asian Paints, Berger, Nerolac, Dulux, SW, Benjamin Moore, Behr, Farrow &amp; Ball, Jotun, and more." />
-  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-master-bedroom.jpg" />  <script type="application/ld+json">
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-master-bedroom.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "23 Paint Brands & Verified Shade Codes Explorer",
+    "url": "https://homepaintingtool.com/paint-brand-and-shade-explorer.html",
+    "description": "Search 290 verified shades across Asian Paints, Berger, Nerolac, Dulux, SW, Benjamin Moore, Behr, Farrow & Ball, Jotun, and more.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 23,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Asian Paints" },
+        { "@type": "ListItem", "position": 2, "name": "Berger Paints" },
+        { "@type": "ListItem", "position": 3, "name": "Kansai Nerolac" },
+        { "@type": "ListItem", "position": 4, "name": "Dulux" },
+        { "@type": "ListItem", "position": 5, "name": "Indigo Paints" },
+        { "@type": "ListItem", "position": 6, "name": "Birla Opus" },
+        { "@type": "ListItem", "position": 7, "name": "JSW Paints" },
+        { "@type": "ListItem", "position": 8, "name": "Shalimar Paints" },
+        { "@type": "ListItem", "position": 9, "name": "Sherwin-Williams" },
+        { "@type": "ListItem", "position": 10, "name": "Benjamin Moore" },
+        { "@type": "ListItem", "position": 11, "name": "Behr" },
+        { "@type": "ListItem", "position": 12, "name": "Farrow & Ball" },
+        { "@type": "ListItem", "position": 13, "name": "Little Greene" },
+        { "@type": "ListItem", "position": 14, "name": "Jotun" },
+        { "@type": "ListItem", "position": 15, "name": "Nippon Paint" },
+        { "@type": "ListItem", "position": 16, "name": "PPG Paints" }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -65,7 +97,7 @@
         </div>
 
         <div class="filter-bar cols-3">
-          <input id="shadeSearch" type="search" class="form-control" placeholder="Search shade name, code, or brand (e.g., Alabaster, 7892, Hague Blue, Jotun)..." aria-label="Search paint shades" />
+          <input id="shadeSearch" type="search" class="form-control" placeholder="Search shade name, code, or brand..." aria-label="Search paint shades" />
           <select id="brandFilter" class="form-control" aria-label="Filter by brand"></select>
           <select id="familyFilter" class="form-control" aria-label="Filter by colour family"></select>
         </div>
@@ -78,7 +110,7 @@
 
         <div class="flex-wrap mb-2" style="justify-content:space-between;">
           <p id="shadeCount" class="help-text mb-0"></p>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+          <label class="hp-checkbox-label" style="font-size:0.86rem;">
             <input type="checkbox" id="chkOnlyFav" /> Show favourites only
           </label>
         </div>
@@ -139,16 +171,37 @@
 
       let activeRegion = "All";
 
-      brandSel.innerHTML = `<option value="All">All 23 Brands</option>` +
-        `<optgroup label="Indian Brands (8)">` + D.PAINT_BRANDS.filter((b) => b.region === "India").map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>` +
-        `<optgroup label="World / International Brands (15)">` + D.PAINT_BRANDS.filter((b) => b.region === "International").map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>`;
+      function rebuildBrandDropdown(keepValue) {
+        const india = D.PAINT_BRANDS.filter((b) => b.region === "India");
+        const intl = D.PAINT_BRANDS.filter((b) => b.region === "International");
+        let html = "";
+        if (activeRegion === "India") {
+          html = `<option value="All">All ${india.length} Brands in India</option>` +
+            india.map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("");
+        } else if (activeRegion === "International") {
+          html = `<option value="All">All ${intl.length} World Brands</option>` +
+            intl.map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("");
+        } else {
+          html = `<option value="All">All ${D.PAINT_BRANDS.length} Brands</option>` +
+            `<optgroup label="Indian Brands (${india.length})">` + india.map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>` +
+            `<optgroup label="World / International Brands (${intl.length})">` + intl.map((b) => `<option value="${HP.escapeHtml(b.name)}">${HP.escapeHtml(b.name)}</option>`).join("") + `</optgroup>`;
+        }
+        brandSel.innerHTML = html;
+        if (keepValue && Array.from(brandSel.options).some((o) => o.value === keepValue)) {
+          brandSel.value = keepValue;
+        } else {
+          brandSel.value = "All";
+        }
+      }
+
+      rebuildBrandDropdown("All");
 
       document.querySelectorAll("#regionChips .filter-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           document.querySelectorAll("#regionChips .filter-chip").forEach((c) => c.classList.remove("active"));
           chip.classList.add("active");
           activeRegion = chip.getAttribute("data-region");
-          brandSel.value = "All";
+          rebuildBrandDropdown("All");
           render();
         });
       });
@@ -234,7 +287,27 @@
         countEl.textContent = `Showing ${filtered.length} verified reference shade${filtered.length === 1 ? "" : "s"} (out of ${D.BRAND_SHADES.length} curated verified codes).`;
 
         if (!filtered.length) {
-          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>No verified shades match this filter</h3><p class="mb-0">${brand === "Shalimar Paints" ? "We intentionally avoid inventing Shalimar shade codes without verified public sRGB swatches. Check your local Shalimar Colorspace fan deck for official codes." : "Try clearing your search or unchecking favourites."}</p></div>`;
+          const scopeBits = [];
+          if (activeRegion !== "All") scopeBits.push(`Region: ${activeRegion === "India" ? "India" : "World / International"}`);
+          if (brand !== "All") scopeBits.push(`Brand: ${brand}`);
+          if (fam !== "All") scopeBits.push(`Family: ${fam}`);
+          if (onlyFav) scopeBits.push("Favourites only");
+          const activeMsg = scopeBits.length ? ` Active filters: ${scopeBits.join(" · ")}.` : "";
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;"><h3>No verified shades match this filter</h3><p class="mb-3">${brand === "Shalimar Paints" ? "We intentionally avoid inventing Shalimar shade codes without verified public sRGB swatches. Check your local Shalimar Colorspace fan deck for official codes." : "Try adjusting your search query or clearing your active filters." + HP.escapeHtml(activeMsg)}</p><button type="button" id="btnResetShadeFilters" class="btn btn-primary btn-sm">Reset All Filters</button></div>`;
+          const resetBtn = document.getElementById("btnResetShadeFilters");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              search.value = "";
+              activeRegion = "All";
+              famSel.value = "All";
+              chkFav.checked = false;
+              document.querySelectorAll("#regionChips .filter-chip").forEach((c) => {
+                c.classList.toggle("active", c.getAttribute("data-region") === "All");
+              });
+              rebuildBrandDropdown("All");
+              render();
+            });
+          }
           return;
         }
 
@@ -246,18 +319,18 @@
             <article class="card">
               <div style="height:126px;background:${s.hex};position:relative;border-bottom:1px solid var(--border);">
                 <span class="card-badge">${HP.escapeHtml(s.brand)}</span>
-                <button type="button" data-fav="${HP.escapeHtml(key)}" aria-label="Toggle favourite" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,0.12);background:rgba(255,255,255,0.92);font-size:1rem;display:grid;place-items:center;">${isFav ? "♥" : "♡"}</button>
+                <button type="button" class="shade-fav-btn" data-fav="${HP.escapeHtml(key)}" aria-label="Toggle favourite">${isFav ? "♥" : "♡"}</button>
               </div>
               <div class="card-body">
                 <div class="card-meta">${HP.escapeHtml(s.family)} · ${HP.escapeHtml(s.region)}</div>
-                <h2 class="card-title" style="font-size:1.18rem;">${HP.escapeHtml(s.name)}</h2>
+                <p class="shade-title">${HP.escapeHtml(s.name)}</p>
                 <p class="mono mb-2" style="font-size:0.86rem;color:var(--text-main);">
                   Code: <strong>${HP.escapeHtml(s.code)}</strong> · Approx: <strong>${s.hex}</strong>
                 </p>
-                <div class="flex-wrap" style="gap:6px;margin-top:auto;">
-                  <button type="button" class="mini-btn" onclick="HomePaint.copyText('${s.hex}')">Copy HEX</button>
-                  <button type="button" class="mini-btn" data-sim="${HP.escapeHtml(key)}">Similar</button>
-                  <a href="${link}" class="mini-btn primary">Apply To Photo</a>
+                <div class="shade-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${s.hex}')">Copy HEX</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-sim="${HP.escapeHtml(key)}">Similar</button>
+                  <a href="${link}" class="btn btn-primary btn-sm" style="flex:1;">Apply To Photo</a>
                 </div>
               </div>
             </article>
@@ -289,9 +362,10 @@
         document.querySelectorAll("#regionChips .filter-chip").forEach((c) => {
           c.classList.toggle("active", c.getAttribute("data-region") === qRegion);
         });
+        rebuildBrandDropdown("All");
       }
       if (qBrand && D.PAINT_BRANDS.some((b) => b.name === qBrand)) {
-        brandSel.value = qBrand;
+        rebuildBrandDropdown(qBrand);
       }
       if (qSearch) search.value = qSearch;
       render();

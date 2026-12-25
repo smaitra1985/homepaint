@@ -45,9 +45,10 @@
 
 @media (min-width: 1080px) {
   .studio-shell {
+    --header-h: var(--nav-height);
     grid-template-columns: 248px minmax(0, 1fr) 292px;
     gap: 14px;
-    height: calc(100dvh - var(--nav-height) - 12px);
+    height: calc(100dvh - var(--header-h) - 12px);
     min-height: 600px;
     padding: 12px 0 16px;
     align-items: stretch;
@@ -155,12 +156,6 @@
 @media (min-width: 1080px) {
   .tool-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .tool-grid .tool-btn:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    min-height: 44px;
-    gap: 8px;
   }
 }
 
@@ -844,7 +839,7 @@
   width: 100%;
   min-height: 340px;
   height: clamp(340px, 56vh, 640px);
-  background-color: #EFEAE0;
+  background-color: #E8E4DC;
   overflow: hidden;
   touch-action: none;
   user-select: none;
@@ -981,29 +976,98 @@
   overflow-wrap: break-word;
 }
 
-/* Polygon Dock Bar — COMPLETELY OUTSIDE the photo working area so every wall corner stays 100% clickable */
+/* Polygon Control Pill — Floating bottom-center inside stage viewport */
 .polygon-bar {
-  position: static;
-  transform: none;
-  width: 100%;
-  background: linear-gradient(90deg, #163326 0%, #1E4434 100%);
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 20px), 660px);
+  z-index: 26;
+  background: rgba(22, 51, 38, 0.94);
+  backdrop-filter: blur(8px);
   color: #fff;
-  padding: 10px 14px;
-  border-top: 2px solid #B86144;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(230, 180, 159, 0.5);
+  box-shadow: 0 12px 30px rgba(10, 26, 19, 0.35);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 0.82rem;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
   font-weight: 600;
-  animation: polyDockIn 0.2s ease-out;
+  animation: polyDockIn 0.18s ease-out;
+}
+
+@media (max-width: 639px) {
+  .polygon-bar {
+    border-radius: 16px;
+    padding: 8px 10px;
+    bottom: 8px;
+  }
 }
 
 @keyframes polyDockIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Export Preview & Layout Controls */
+.export-preview-wrap {
+  background: #E8E4DC;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+#exportPreviewCanvas {
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.export-meta {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.export-layout-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.export-layout-btn {
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.export-layout-btn.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
 }
 
 .polygon-dock-info {

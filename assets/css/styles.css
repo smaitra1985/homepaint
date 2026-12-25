@@ -2195,6 +2195,70 @@ input[type="checkbox"] {
   overflow: hidden;
 }
 
+/* Shade Explorer & Calculator Mobile Touch Ergonomics */
+.shade-title {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.26;
+  margin: 0 0 6px;
+  color: var(--text-main);
+}
+
+.shade-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.shade-fav-btn:hover {
+  transform: scale(1.06);
+}
+
+.shade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  align-items: center;
+}
+
+.shade-actions .btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.79rem;
+}
+
+.calc-preset-btn {
+  min-height: 44px;
+}
+
+@media (max-width: 767px) {
+  .shade-fav-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .shade-actions .btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  #regionChips .filter-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
 .brush-card:hover,
 .brush-card.is-active {
   transform: translateY(-6px);
