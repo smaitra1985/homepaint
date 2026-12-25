@@ -1598,7 +1598,7 @@ window.HP_DATA = (function () {
     },
     {
       q: "Does homepaintingtool.com use AI wall detection?",
-      a: "No. homepaintingtool.com does not use AI wall detection, paid AI APIs, or AI image credits. Instead, it gives you a fast, honest manual wall painting studio right in your browser. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
+      a: "No. homepaintingtool.com is 100% Free · Works Privately in Your Browser, with no AI wall detection, subscriptions, or image credits. Using the freehand brush, polygon tool, rectangle tool, and eraser, you manually choose the exact walls to paint while keeping windows, doors, and furniture untouched."
     },
     {
       q: "Are my personal room and house photographs uploaded to any server?",

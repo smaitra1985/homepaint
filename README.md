@@ -5,7 +5,7 @@
 A free, browser-based **manual wall paint visualizer**, home painting ideas gallery, colour combination generator, verified paint brand & shade explorer, painting calculator suite, and homeowner painting guides — built with pure HTML5, CSS3, Vanilla JavaScript, and HTML5 Canvas.
 
 - **No login required** for core features
-- **No paid AI APIs** or automatic AI wall detection — 100% transparent manual control
+- **100% Free · Works Privately in Your Browser** — no automatic AI wall detection, 100% transparent manual control
 - **Local-only photo processing** — uploaded photos never leave your browser
 - **Real JPG exports** via native `canvas.toBlob("image/jpeg", quality)`
 - **Mobile-first** — works smoothly on Android Chrome, iPhone Safari, iPad & desktop browsers

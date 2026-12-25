@@ -164,7 +164,7 @@
               </div>
             </div>
 
-            <div class="form-row cols-3">
+            <div class="form-row cols-2">
               <div class="form-group">
                 <label for="doors" class="form-label">Doors <small style="font-weight:500;color:var(--text-soft);">(~21 sq ft)</small></label>
                 <input id="doors" type="number" min="0" step="1" value="1" class="form-control" />
@@ -173,17 +173,17 @@
                 <label for="windows" class="form-label">Windows <small style="font-weight:500;color:var(--text-soft);">(~15 sq ft)</small></label>
                 <input id="windows" type="number" min="0" step="1" value="2" class="form-control" />
               </div>
+            </div>
+
+            <div class="form-row cols-2">
               <div class="form-group">
                 <label for="surfaceCondition" class="form-label">Wall Condition</label>
                 <select id="surfaceCondition" class="form-control">
                   <option value="repaint">Repaint (Smooth wall)</option>
-                  <option value="fresh" selected>Fresh / Rough (Needs putty)</option>
+                  <option value="fresh" selected>Fresh / Rough (With putty)</option>
                 </select>
               </div>
-            </div>
-
-            <div class="form-row cols-2">
-              <div class="form-group mb-0">
+              <div class="form-group">
                 <label for="coats" class="form-label">Topcoats of Paint</label>
                 <select id="coats" class="form-control">
                   <option value="1">1 Coat (same shade refresh)</option>
@@ -191,9 +191,10 @@
                   <option value="3">3 Coats (dark → light change)</option>
                 </select>
               </div>
-              <div class="form-group mb-0" style="justify-content:end;">
-                <button type="button" id="btnRecalc" class="btn btn-primary btn-block">Calculate Now</button>
-              </div>
+            </div>
+
+            <div class="form-group mb-0">
+              <button type="button" id="btnRecalc" class="btn btn-primary btn-block">Calculate Now</button>
             </div>
 
             <div id="deductWarn" class="calc-warn hidden" role="alert"></div>
@@ -306,9 +307,16 @@
         return v;
       }
 
+      function roundDisplayed1(val) {
+        return Number(Math.max(0, Number(val) || 0).toFixed(1));
+      }
+
       function formatPackHint(litres) {
-        if (litres <= 0) return "0 L";
-        let rem = Math.ceil(litres);
+        // Derive packs from the exact 1-decimal displayed liter requirement so
+        // displayed "4.0 L" always suggests "1×4L" (never "1×4L + 1×1L" from float noise).
+        const displayL = roundDisplayed1(litres);
+        if (displayL <= 0) return "0 L";
+        let rem = Math.ceil(displayL);
         const parts = [];
         [20, 10, 4, 1].forEach((sz) => {
           const cnt = Math.floor(rem / sz);
@@ -321,8 +329,9 @@
       }
 
       function formatPuttyBags(kg) {
-        if (kg <= 0) return "Not needed (repaint)";
-        let rem = Math.ceil(kg);
+        const displayKg = roundDisplayed1(kg);
+        if (displayKg <= 0) return "Not needed (repaint)";
+        let rem = Math.ceil(displayKg);
         let b40 = Math.floor(rem / 40);
         rem -= b40 * 40;
         let b20 = 0, b5 = 0;
@@ -339,6 +348,8 @@
         if (b5 > 0) parts.push(`${b5}×5kg`);
         return parts.join(" + ");
       }
+
+      window.HP_PAINT_PACK = { roundDisplayed1, formatPackHint, formatPuttyBags };
 
       function toggleMode() {
         const isRoom = $("inputMode").value === "room";
@@ -397,17 +408,20 @@
         const paintL = (netSqft * coats / pCov) * waste;
         const primerL = primerCoats > 0 ? (netSqft * primerCoats / prCov) * waste : 0;
         const puttyKg = isFresh ? (netSqft / ptCov) * waste : 0;
+        const dispPaintL = roundDisplayed1(paintL);
+        const dispPrimerL = roundDisplayed1(primerL);
+        const dispPuttyKg = roundDisplayed1(puttyKg);
 
         $("outSummarySub").textContent = `Includes ${wastePct}% wastage buffer · ${coats} topcoat${coats > 1 ? "s" : ""} · ${primerCoats} primer coat${primerCoats === 1 ? "" : "s"}.`;
         $("outNetSqft").textContent = `${Math.round(netSqft).toLocaleString()} sq ft`;
         $("outNetSqm").textContent = `${netSqm.toFixed(1)} sq m`;
-        $("outPaintL").textContent = `${paintL.toFixed(1)} L`;
-        $("outPrimerL").textContent = `${primerL.toFixed(1)} L`;
-        $("outPuttyKg").textContent = isFresh ? `${puttyKg.toFixed(1)} kg` : "0 kg (repaint)";
+        $("outPaintL").textContent = `${dispPaintL.toFixed(1)} L`;
+        $("outPrimerL").textContent = `${dispPrimerL.toFixed(1)} L`;
+        $("outPuttyKg").textContent = isFresh ? `${dispPuttyKg.toFixed(1)} kg` : "0 kg (repaint)";
         $("outGross").textContent = `${Math.round(grossSqft).toLocaleString()} sq ft`;
         $("outDeduct").textContent = `−${Math.round(deductSqft).toLocaleString()} sq ft`;
-        $("outPack").textContent = formatPackHint(paintL);
-        $("outPuttyPack").textContent = formatPuttyBags(puttyKg);
+        $("outPack").textContent = formatPackHint(dispPaintL);
+        $("outPuttyPack").textContent = formatPuttyBags(dispPuttyKg);
 
         const pType = $("paintType").value;
         const costHref = `painting-cost-calculator.html?area=${Math.round(netSqft)}&type=${pType}&coats=${coats}&putty=${isFresh ? "yes" : "no"}&primer=${primerCoats}`;
@@ -418,9 +432,9 @@
           `homepaintingtool.com Paint Estimate\n` +
           `Type: ${pType === "exterior" ? "Exterior" : "Interior"} (${isFresh ? "Fresh wall with putty" : "Smooth repaint"})\n` +
           `Net Area: ${Math.round(netSqft)} sq ft (${netSqm.toFixed(1)} sq m)\n` +
-          `Paint (${coats} coats): ${paintL.toFixed(1)} L — Pack: ${formatPackHint(paintL)}\n` +
-          `Primer (${primerCoats} coat): ${primerL.toFixed(1)} L\n` +
-          `Wall Putty (2 coats): ${puttyKg.toFixed(1)} kg — ${formatPuttyBags(puttyKg)}`;
+          `Paint (${coats} coats): ${dispPaintL.toFixed(1)} L — Pack: ${formatPackHint(dispPaintL)}\n` +
+          `Primer (${primerCoats} coat): ${dispPrimerL.toFixed(1)} L\n` +
+          `Wall Putty (2 coats): ${dispPuttyKg.toFixed(1)} kg — ${formatPuttyBags(dispPuttyKg)}`;
       }
 
       $("paintType").addEventListener("change", () => {

@@ -11,14 +11,14 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Redirect www to canonical non-www apex directly (single 301 hop)
+  RewriteCond %{HTTP_HOST} ^www\.homepaintingtool\.com$ [NC]
+  RewriteRule ^ https://homepaintingtool.com%{REQUEST_URI} [L,R=301]
+
   # Force HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-  # Redirect www to canonical non-www
-  RewriteCond %{HTTP_HOST} ^www\.homepaintingtool\.com$ [NC]
-  RewriteRule ^ https://homepaintingtool.com%{REQUEST_URI} [L,R=301]
 
   # Redirect /index.html to /
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]

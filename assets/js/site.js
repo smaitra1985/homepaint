@@ -364,7 +364,7 @@
               </a>
               <p class="footer-tagline">Imagine It. Paint It. Make It Home.</p>
               <p style="font-size:0.9rem;max-width:34ch;color:rgba(255,255,255,0.75);">
-                A free, browser-based manual wall paint visualizer, colour combination planner, painting calculator suite and practical home painting guide. No login required. No paid AI APIs. Your photos stay on your device.
+                A free, browser-based manual wall paint visualizer, colour combination planner, painting calculator suite and practical home painting guide. No login required. 100% Free · Works Privately in Your Browser.
               </p>
             </div>
 

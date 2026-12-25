@@ -1,0 +1,5 @@
+# Netlify / Cloudflare Pages canonical 301 redirects (apex domain)
+https://www.homepaintingtool.com/*  https://homepaintingtool.com/:splat  301!
+http://www.homepaintingtool.com/*   https://homepaintingtool.com/:splat  301!
+http://homepaintingtool.com/*       https://homepaintingtool.com/:splat  301!
+/index.html                         /                                    301!
