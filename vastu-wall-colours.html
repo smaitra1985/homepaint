@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com</title>
+  <meta name="description" content="Find the best Vastu wall colours by room and direction (North, East, South, West, Ishan, Agni, Vayu, Nairutya) with verified Indian paint shades and live photo preview." />
+  <link rel="canonical" href="https://homepaintingtool.com/vastu-wall-colours.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="homepaintingtool.com" />
+  <meta name="theme-color" content="#1E4434" />
+  <meta name="keywords" content="vastu wall colours, vastu colours for living room, master bedroom vastu colour, kitchen vastu colour, north facing house colour vastu, exterior house colour as per vastu" />
+  <meta property="og:title" content="Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com" />
+  <meta property="og:description" content="Interactive Vastu room and direction colour finder with live sample preview, closest Indian paint brand shades, and room-by-room painting tips." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="homepaintingtool.com" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://homepaintingtool.com/vastu-wall-colours.html" />
+  <meta property="og:image" content="https://homepaintingtool.com/assets/images/int-traditional-indian.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com" />
+  <meta name="twitter:description" content="Find the best Vastu wall colours by room and direction with verified Indian paint shades and live photo preview." />
+  <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/int-traditional-indian.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .vastu-finder-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 768px) {
+      .vastu-finder-card { padding: 28px; }
+    }
+    .vastu-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 680px) {
+      .vastu-controls { grid-template-columns: 1fr 1fr; }
+    }
+    .vastu-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .vastu-stage-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 30px;
+      }
+    }
+    .vastu-preview-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #E8E4DC;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .vastu-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vastu-tint-layer {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transition: background-color 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .vastu-preview-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(21, 49, 37, 0.86);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+    .vastu-tint-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+    .vastu-strength-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+    .vastu-strength-wrap input[type="range"] {
+      width: 84px;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+    .vastu-swatch-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .vastu-swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      text-align: left;
+      cursor: pointer;
+      min-height: 64px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .vastu-swatch-btn:hover {
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+    .vastu-swatch-btn.active {
+      border-color: var(--forest);
+      background: var(--forest-tint);
+      box-shadow: 0 0 0 1px var(--forest);
+    }
+    .vastu-sw-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+    .vastu-sw-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .vastu-sw-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .vastu-sw-brand {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .vastu-sw-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      flex-shrink: 0;
+    }
+    .vastu-reason-box {
+      background: var(--bg-cream);
+      border-left: 3.5px solid var(--forest);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    .vastu-avoid-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 20px;
+    }
+    .vastu-avoid-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #FCECEA;
+      border: 1px solid #EDC9C4;
+      color: #8D2B21;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .vastu-faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .vastu-faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .vastu-faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 52px;
+    }
+    .vastu-faq-ans {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .vastu-faq-item.open .vastu-faq-ans { display: block; }
+    .vastu-faq-item.open .vastu-faq-icon { transform: rotate(45deg); }
+    .vastu-faq-icon {
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    @media (max-width: 767px) {
+      .vastu-controls select { min-height: 44px; }
+      .vastu-tip-btn { min-height: 44px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homepaintingtool.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Vastu Wall Colours", "item": "https://homepaintingtool.com/vastu-wall-colours.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best wall colour for a north-facing house as per Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Light, fresh colours such as soft green, mint, pistachio, warm white, and pale blue are traditionally recommended for north-facing rooms and exteriors because the north zone is linked with calm clarity and gentle daylight. Avoid heavy dark reds or very dark greys on north walls." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which colours are best for a master bedroom as per Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Soft earthy and calming shades such as warm beige, muted terracotta, dusty rose, soft peach, light cream, and gentle lavender work well for a master bedroom—especially in the South-West (Nairutya) zone—supporting rest, stability, and warmth." }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the best exterior house colours as per Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Warm cream, ivory, pale yellow, soft peach, light beige, and gentle sage green are popular Vastu-friendly exterior house colours in India. East-facing homes suit white, cream, or soft orange accents; north-facing homes suit light green or off-white; south and west facades balance well with warm earthy tones." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which colour is best for a Pooja room according to Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Light yellow, cream, ivory, soft sandalwood beige, and pale white are preferred for Pooja rooms (ideally in the North-East / Ishan corner). They reflect natural light softly and create a peaceful, uncluttered atmosphere." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which wall colours should be avoided in a kitchen as per Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Very dark black, charcoal, and heavy dark blue walls are generally avoided in kitchens because the South-East (Agni) zone is associated with warmth and fire. Warm cream, soft saffron-peach, pale yellow, and gentle terracotta accents feel balanced and inviting." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I preview Vastu paint colours on my own room photo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open the free manual Photo Painting Studio with the selected Vastu shade pre-loaded—no login required." }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="assets/images/logo-homepaintingtool.png" />
+  <link rel="apple-touch-icon" href="assets/images/logo-homepaintingtool.png" />
+  <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>›</span> <span>Ideas &amp; Designs</span> <span>›</span> <span>Vastu Wall Colours</span>
+        </nav>
+        <span class="eyebrow">Interactive Room &amp; Direction Finder</span>
+        <h1>Vastu Wall Colours for Indian Homes</h1>
+        <p class="lead mb-0">Pick your room and wall direction to discover 3 harmonious Vastu wall shades matched to verified Indian paint brands, preview them live on a room or exterior photo, and test them on your own walls for free.</p>
+      </div>
+    </section>
+
+    <!-- 1. INTERACTIVE VASTU ROOM & DIRECTION FINDER -->
+    <section class="section-tight" id="vastu-finder">
+      <div class="container">
+        <div class="vastu-finder-card">
+          <div class="vastu-controls">
+            <div class="form-group mb-0">
+              <label for="vastuRoomSelect" class="form-label">1. Select Room / Space</label>
+              <select id="vastuRoomSelect" class="form-control" aria-label="Select room type">
+                <option value="living">Living Room</option>
+                <option value="master">Master Bedroom</option>
+                <option value="kids">Kids Room</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="pooja">Pooja Room</option>
+                <option value="study">Study / Home Office</option>
+                <option value="dining">Dining Room</option>
+                <option value="exterior">Main Entrance / House Exterior</option>
+              </select>
+            </div>
+            <div class="form-group mb-0">
+              <label for="vastuDirSelect" class="form-label">2. Select Wall / Facing Direction</label>
+              <select id="vastuDirSelect" class="form-control" aria-label="Select direction">
+                <option value="north">North (Kuber · Water)</option>
+                <option value="south">South (Earth · Stability)</option>
+                <option value="east">East (Sun · Morning Light)</option>
+                <option value="west">West (Evening · Calm)</option>
+                <option value="ne">North-East (Ishan)</option>
+                <option value="se">South-East (Agni)</option>
+                <option value="nw">North-West (Vayu)</option>
+                <option value="sw">South-West (Nairutya)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vastu-stage-grid">
+            <!-- Left: Live Sample Room / House Preview -->
+            <div>
+              <div class="vastu-preview-wrap" id="vastuPreviewWrap">
+                <img id="vastuPreviewImg" src="assets/images/sample-living-room.jpg" width="1152" height="864" alt="Sample living room wall preview for Vastu colour selection" decoding="sync" fetchpriority="high" />
+                <div class="vastu-tint-layer" id="vastuTintLayer" aria-hidden="true"></div>
+                <span class="vastu-preview-badge" id="vastuPreviewBadge">Living Room · North</span>
+              </div>
+              <div class="vastu-tint-pill">
+                <span id="vastuActivePreviewText"><strong>Tap a swatch →</strong> to preview on this photo</span>
+                <div class="vastu-strength-wrap">
+                  <label for="vastuTintRange">Strength</label>
+                  <input type="range" id="vastuTintRange" min="15" max="75" value="40" />
+                  <button type="button" id="vastuResetTint" class="mini-btn" style="flex:0 0 auto;min-width:auto;min-height:36px;padding:4px 10px;font-size:0.74rem;">Reset</button>
+                </div>
+              </div>
+              <p class="help-text mt-2 mb-0" style="font-size:0.8rem;">Preview tint helps compare warm vs cool moods quickly. Click the button on the right to mask individual walls accurately on your own photo. Traditional Vastu guidance is shared for design inspiration.</p>
+            </div>
+
+            <!-- Right: 3 Recommended Colours + Brand Matches + Reason + Avoid + Studio CTA -->
+            <div>
+              <span class="eyebrow forest mb-1" id="vastuIdealTag">Ideal Zone: North · East · North-East</span>
+              <h2 id="vastuResultTitle" style="font-size:1.5rem;margin:6px 0 4px;">Living Room — North</h2>
+              <p class="help-text mb-2" style="font-size:0.84rem;">Click any recommended shade below to tint the photo &amp; select it for the studio:</p>
+
+              <div id="vastuSwatches" class="vastu-swatch-list" role="radiogroup" aria-label="Recommended Vastu wall colours"></div>
+
+              <div class="vastu-reason-box">
+                <strong style="display:block;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--forest-dark);margin-bottom:4px;">Why This Works (Vastu Harmony)</strong>
+                <span id="vastuReasonText"></span>
+              </div>
+
+              <div>
+                <strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#8D2B21;">Colours to Avoid</strong>
+                <div id="vastuAvoidList" class="vastu-avoid-list"></div>
+              </div>
+
+              <a id="vastuTryStudioBtn" href="photo-painting-studio.html" class="btn btn-primary btn-block" style="min-height:48px;">Try This Vastu Colour on My Photo →</a>
+              <p class="help-text mt-2 mb-0" style="font-size:0.75rem;text-align:center;">Digital HEX &amp; closest Indian brand shade matches are approximate sRGB references. Not affiliated with any paint brand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISUAL ROOM-BY-ROOM VASTU PAINTING TIPS GALLERY (ALL 8 SPACES) -->
+    <section class="section-tight" id="room-by-room-vastu" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-3">
+          <span class="eyebrow forest">Visual Vastu Painting Guide</span>
+          <h2>Room-by-Room Vastu Painting Tips</h2>
+          <p class="lead mb-0">Explore all 8 key home spaces with real sample room and Indian house photos, ideal directions, 3 harmonious paint swatches, quick Vastu tips, and shades to skip.</p>
+        </div>
+        <div id="vastuGalleryGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 3. FAQ SECTION -->
+    <section class="section-tight" id="vastu-faq" style="background:var(--bg-cream);border-top:1px solid var(--border);">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header mb-3">
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Frequently Asked Questions on Vastu Wall Colours</h2>
+        </div>
+        <div class="vastu-faq-list" id="vastuFaqList"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Test Vastu Shades on Your Real Walls?</h2>
+            <p>Upload your room or house front photo and paint each wall separately with zero login — 100% private in your browser.</p>
+          </div>
+          <a href="photo-painting-studio.html" class="btn btn-terracotta">Open Photo Painting Studio →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/ads-config.js" defer></script>
+  <script src="assets/js/analytics-config.js" defer></script>
+  <script src="assets/js/site.js?v=20261225e" defer></script>
+  <script src="assets/js/data.js?v=20261225b" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const HP = window.HomePaint;
+      const D = window.HP_DATA;
+      const INDIA_SHADES = (D.BRAND_SHADES || []).filter((s) => s.region === "India");
+
+      function closestIndianShade(hex, labelHint) {
+        if (!INDIA_SHADES.length) return null;
+        const isNeutralLabel = /white|ivory|cream|linen|pearl|alabaster|cotton|oat/i.test(labelHint || "");
+        const pool = isNeutralLabel
+          ? INDIA_SHADES.filter((s) => ["White", "Cream", "Neutral", "Beige"].includes(s.family))
+          : INDIA_SHADES;
+        const activePool = pool.length ? pool : INDIA_SHADES;
+        let best = activePool[0];
+        let bestDist = Infinity;
+        for (const s of activePool) {
+          const d = HP.colourDistance(hex, s.hex);
+          if (d < bestDist) { bestDist = d; best = s; }
+        }
+        return best;
+      }
+
+      const DIRECTIONS = {
+        north: { label: "North", note: "Associated with clarity, fresh air, and steady daylight — lighter greens, soft creams, and pale blues keep energy open and calm." },
+        south: { label: "South", note: "Associated with warmth and grounding — gentle terracotta, warm beige, soft peach, and sand tones balance strong afternoon sunlight." },
+        east:  { label: "East", note: "Associated with morning sun and new beginnings — airy whites, soft yellows, pale cream, and fresh sage welcome gentle dawn light." },
+        west:  { label: "West", note: "Associated with stability and calm evenings — soft slate grey, warm off-white, muted beige, and gentle sky blue soften harsh sunset glare." },
+        ne:    { label: "North-East (Ishan)", note: "Considered the calmest, brightest corner — pure ivory, pale cream, soft sandalwood, and whisper-light blue promote peace and focus." },
+        se:    { label: "South-East (Agni)", note: "Linked to warmth and vitality — soft peach, warm butter yellow, light terracotta, and creamy white pair comfortably without feeling heavy." },
+        nw:    { label: "North-West (Vayu)", note: "Linked to gentle movement and airiness — crisp white, light dove grey, soft cream, and pale mint keep rooms feeling breezy." },
+        sw:    { label: "South-West (Nairutya)", note: "Linked to grounded stability — warm earthy beige, muted terracotta, soft taupe, and pale almond anchor the space calmly." }
+      };
+
+      const ROOMS = {
+        living: {
+          title: "Living Room",
+          shortTitle: "Living Room",
+          img: "assets/images/sample-living-room.jpg",
+          alt: "Modern living room with soft off-white walls ideal for Vastu colour preview",
+          sample: "living",
+          idealDirs: "North, East & North-East",
+          defaultDir: "north",
+          tip: "Keep seating walls bright and welcoming with warm cream, soft sage, or pale green so conversations feel relaxed and airy.",
+          avoid: ["Pure Black", "Dark Crimson", "Heavy Charcoal"],
+          palettes: {
+            north: [
+              { name: "Soft Mint Cream", hex: "#E6EFE7" },
+              { name: "Pistachio Mist", hex: "#CFE0CE" },
+              { name: "Warm Ivory", hex: "#F4EFE4" }
+            ],
+            east: [
+              { name: "Morning Alabaster", hex: "#F4F0E6" },
+              { name: "Soft Sage", hex: "#B9C9B8" },
+              { name: "Pale Sunbeam", hex: "#F2E6BE" }
+            ],
+            south: [
+              { name: "Warm Sandstone", hex: "#E7DAC6" },
+              { name: "Muted Terracotta", hex: "#C47D61" },
+              { name: "Soft Almond", hex: "#EFE4D3" }
+            ],
+            west: [
+              { name: "Light Warm White", hex: "#F2EFE9" },
+              { name: "Calm Pebble Grey", hex: "#D4D2CC" },
+              { name: "Soft Powder Blue", hex: "#CDDCE5" }
+            ],
+            default: [
+              { name: "Warm Cream", hex: "#F2ECE1" },
+              { name: "Sage Mist", hex: "#A8B9A6" },
+              { name: "Soft Ochre", hex: "#DFC394" }
+            ]
+          },
+          reason: "A living room brings family and guests together. Light, uplifting tones reflect natural daylight and keep the space feeling open, welcoming, and balanced."
+        },
+        master: {
+          title: "Master Bedroom",
+          shortTitle: "Master Bedroom",
+          img: "assets/images/int-master-bedroom.jpg",
+          alt: "Serene master bedroom with warm neutral walls for restful sleep",
+          sample: "master-bedroom",
+          idealDirs: "South-West (Nairutya)",
+          defaultDir: "sw",
+          tip: "Soft earthy neutrals, dusty rose, or gentle taupe behind the headboard create warmth and steady comfort without visual harshness.",
+          avoid: ["Neon Red", "Jet Black", "Harsh Bright Yellow"],
+          palettes: {
+            sw: [
+              { name: "Warm Taupe Beige", hex: "#D7C6B3" },
+              { name: "Muted Terracotta Blush", hex: "#CF967E" },
+              { name: "Soft Cream Silk", hex: "#F3EDE2" }
+            ],
+            south: [
+              { name: "Soft Apricot", hex: "#EBCBB4" },
+              { name: "Earthy Sand", hex: "#D9C7B2" },
+              { name: "Ivory White", hex: "#F5F1E8" }
+            ],
+            nw: [
+              { name: "Dove Linen", hex: "#E3DFD8" },
+              { name: "Misty Lavender", hex: "#D8D1E0" },
+              { name: "Warm Off-White", hex: "#F2EFEA" }
+            ],
+            default: [
+              { name: "Calming Almond", hex: "#E6DAC8" },
+              { name: "Dusty Rose Clay", hex: "#CCA093" },
+              { name: "Soft Sage", hex: "#BAC8B9" }
+            ]
+          },
+          reason: "Master bedrooms benefit from calm, grounded colours that slow the mind down at night and support restful sleep and emotional stability."
+        },
+        kids: {
+          title: "Kids Room",
+          shortTitle: "Kids Room",
+          img: "assets/images/int-kids-bedroom.jpg",
+          alt: "Bright children's bedroom with gentle pastel painted walls",
+          sample: "kids-bedroom",
+          idealDirs: "West, North-West & North",
+          defaultDir: "west",
+          tip: "Choose light pastel greens, sky blues, or soft butter cream to encourage curiosity and calm study without over-stimulating bedtime energy.",
+          avoid: ["Dark Black", "Blood Red", "Deep Neon Orange"],
+          palettes: {
+            west: [
+              { name: "Soft Sky Blue", hex: "#C8DDE9" },
+              { name: "Warm Cotton White", hex: "#F4F1EA" },
+              { name: "Gentle Peach", hex: "#F0D1BC" }
+            ],
+            north: [
+              { name: "Fresh Mint Leaf", hex: "#D0E5D5" },
+              { name: "Pale Pastel Aqua", hex: "#CCE4E3" },
+              { name: "Crisp Cream", hex: "#F5F1E6" }
+            ],
+            nw: [
+              { name: "Airy Cloud White", hex: "#F2F0EC" },
+              { name: "Soft Lilac Mist", hex: "#DCD5E7" },
+              { name: "Pale Blue Breeze", hex: "#D1E0EA" }
+            ],
+            default: [
+              { name: "Pastel Sage", hex: "#CDE0CF" },
+              { name: "Butter Cream", hex: "#F4E8C3" },
+              { name: "Soft Sky", hex: "#CBE0EB" }
+            ]
+          },
+          reason: "Pastel greens, light blues, and soft creams feel playful during the day while keeping the room peaceful enough for homework and sound sleep."
+        },
+        kitchen: {
+          title: "Kitchen",
+          shortTitle: "Kitchen",
+          img: "assets/images/ind-modular-kitchen.jpg",
+          alt: "Modern Indian modular kitchen with clean bright painted walls",
+          sample: "indian-kitchen",
+          idealDirs: "South-East (Agni)",
+          defaultDir: "se",
+          tip: "Pair warm cream or pale butter-yellow walls with soft peach or light terracotta accents to balance the warmth of cooking.",
+          avoid: ["Pure Black", "Dark Navy Blue", "Heavy Dark Grey"],
+          palettes: {
+            se: [
+              { name: "Warm Saffron Cream", hex: "#F5E2C3" },
+              { name: "Soft Peach Glow", hex: "#EFC8B1" },
+              { name: "Crisp Ivory", hex: "#F6F2E9" }
+            ],
+            nw: [
+              { name: "Warm White", hex: "#F4F1EA" },
+              { name: "Light Greige", hex: "#DDD7CC" },
+              { name: "Soft Terracotta Accent", hex: "#CE8A6E" }
+            ],
+            default: [
+              { name: "Butter Cream", hex: "#F4E7C6" },
+              { name: "Soft Apricot", hex: "#ECC7B0" },
+              { name: "Warm Alabaster", hex: "#F5F1E8" }
+            ]
+          },
+          reason: "The kitchen represents warmth and nourishment. Gentle warm hues feel clean, appetizing, and bright without making a busy cooking area feel dark."
+        },
+        pooja: {
+          title: "Pooja Room",
+          shortTitle: "Pooja Room",
+          img: "assets/images/int-traditional-indian.jpg",
+          alt: "Traditional Indian home interior with warm serene cream and wood tones",
+          sample: "traditional-indian",
+          idealDirs: "North-East (Ishan)",
+          defaultDir: "ne",
+          tip: "Keep Pooja walls luminous and simple with ivory, soft sandalwood cream, or pale turmeric yellow to enhance morning light.",
+          avoid: ["Dark Black", "Dark Blue", "Heavy Maroon"],
+          palettes: {
+            ne: [
+              { name: "Sacred Ivory", hex: "#F7F3E7" },
+              { name: "Pale Sandalwood", hex: "#EFE0C3" },
+              { name: "Soft Turmeric Glow", hex: "#F3DF9E" }
+            ],
+            east: [
+              { name: "Temple Cream", hex: "#F5EEDB" },
+              { name: "Soft Golden Mist", hex: "#F0DAA0" },
+              { name: "Warm White", hex: "#F8F5EE" }
+            ],
+            default: [
+              { name: "Warm Ivory", hex: "#F6F1E4" },
+              { name: "Soft Sandal Beige", hex: "#EBDCC1" },
+              { name: "Pale Lemon Cream", hex: "#F5E5AF" }
+            ]
+          },
+          reason: "Light ivory, sandalwood, and pale yellow reflect lamp and natural light softly, helping the prayer corner feel calm, pure, and uncluttered."
+        },
+        study: {
+          title: "Study / Home Office",
+          shortTitle: "Study Room",
+          img: "assets/images/int-home-office.jpg",
+          alt: "Calm sunlit home office and study room with balanced neutral walls",
+          sample: "home-office",
+          idealDirs: "North, East & North-East",
+          defaultDir: "ne",
+          tip: "Soft sage green, muted cream, or gentle dusty blue behind your desk helps reduce eye strain and keeps concentration steady.",
+          avoid: ["Very Dark Brown", "Bright Red", "Pitch Black"],
+          palettes: {
+            ne: [
+              { name: "Focus Sage", hex: "#C8D7C8" },
+              { name: "Quiet Cream", hex: "#F3EFE5" },
+              { name: "Pale Sky Slate", hex: "#CCD9E2" }
+            ],
+            north: [
+              { name: "Clear Mint Grey", hex: "#D2DED5" },
+              { name: "Crisp Linen White", hex: "#F3F1EB" },
+              { name: "Soft Eucalyptus", hex: "#B2C4B5" }
+            ],
+            east: [
+              { name: "Pale Sunlit Cream", hex: "#F3EBD3" },
+              { name: "Gentle Olive Sage", hex: "#BFCAB4" },
+              { name: "Warm Ivory", hex: "#F6F3EB" }
+            ],
+            default: [
+              { name: "Calm Sage Mist", hex: "#C2D2C3" },
+              { name: "Warm Neutral Cream", hex: "#F1ECE1" },
+              { name: "Muted Blue Grey", hex: "#C3D0D8" }
+            ]
+          },
+          reason: "Soft greens, light creams, and muted blues keep visual distractions low, support focus during long work hours, and pair comfortably with daylight."
+        },
+        dining: {
+          title: "Dining Room",
+          shortTitle: "Dining Room",
+          img: "assets/images/int-dining-room.jpg",
+          alt: "Warm inviting dining room interior with balanced cream and earthy walls",
+          sample: "dining-room",
+          idealDirs: "West, East & North-West",
+          defaultDir: "east",
+          tip: "Use welcoming tones like soft peach, warm beige, or pale sage green to create a relaxed mood for family meals.",
+          avoid: ["Cold Pure Black", "Stark Industrial Grey", "Harsh Neon Pink"],
+          palettes: {
+            east: [
+              { name: "Soft Peach Cream", hex: "#EED0BA" },
+              { name: "Warm Ivory Linen", hex: "#F4EFE4" },
+              { name: "Fresh Sage Accent", hex: "#B9C9B6" }
+            ],
+            west: [
+              { name: "Warm Biscuit Beige", hex: "#E4D5C1" },
+              { name: "Soft Cream", hex: "#F3EEE4" },
+              { name: "Muted Clay", hex: "#C88970" }
+            ],
+            nw: [
+              { name: "Light Oat White", hex: "#F2EDE4" },
+              { name: "Gentle Green Mist", hex: "#CFE0D1" },
+              { name: "Warm Sand", hex: "#DFCEBA" }
+            ],
+            default: [
+              { name: "Warm Cream", hex: "#F3ECE0" },
+              { name: "Soft Terracotta Peach", hex: "#E4BEA5" },
+              { name: "Olive Mist", hex: "#BFCAB7" }
+            ]
+          },
+          reason: "Dining rooms thrive on cozy, uplifting colours that soften lighting during evening dinners and encourage cheerful family conversation."
+        },
+        exterior: {
+          title: "Main Entrance / House Exterior",
+          shortTitle: "Indian House Exterior / Entrance",
+          img: "assets/images/ind-ext-middleclass-duplex.jpg",
+          alt: "Modern Indian middle-class duplex house exterior painted in warm cream and earthy accents",
+          sample: "exterior-duplex",
+          idealDirs: "North, East & North-East",
+          defaultDir: "north",
+          tip: "Warm cream, ivory, pale yellow, or soft sage exterior walls resist heat and dust well while keeping the front elevation bright and welcoming.",
+          avoid: ["All-Black Facade", "Dark Blood Red", "Very Dark Purple"],
+          palettes: {
+            north: [
+              { name: "Bright Off-White", hex: "#F3F0E8" },
+              { name: "Soft Pistachio Stone", hex: "#CBD8C6" },
+              { name: "Calm Sage Band", hex: "#8DA18F" }
+            ],
+            east: [
+              { name: "Sunlit Ivory", hex: "#F5F0E3" },
+              { name: "Warm Sandstone", hex: "#E2D1B8" },
+              { name: "Muted Terracotta Trim", hex: "#BA6F52" }
+            ],
+            south: [
+              { name: "Warm Cream Stucco", hex: "#EFE7D8" },
+              { name: "Earthy Clay Beige", hex: "#D6BE9F" },
+              { name: "Deep Terracotta Band", hex: "#B25E44" }
+            ],
+            west: [
+              { name: "Soft Pearl White", hex: "#F2EFEA" },
+              { name: "Cool Pebble Grey", hex: "#C8C6C0" },
+              { name: "Warm Slate Trim", hex: "#6F7370" }
+            ],
+            default: [
+              { name: "Warm Exterior Ivory", hex: "#F3ECE0" },
+              { name: "Sand Beige", hex: "#DAC8AE" },
+              { name: "Terracotta Accent", hex: "#B86B4E" }
+            ]
+          },
+          reason: "Light, heat-reflecting exterior colours keep Indian homes cooler in summer, look dignified from the street, and create a welcoming first impression at the entrance."
+        }
+      };
+
+      const roomSel = document.getElementById("vastuRoomSelect");
+      const dirSel = document.getElementById("vastuDirSelect");
+      const prevImg = document.getElementById("vastuPreviewImg");
+      const tintLayer = document.getElementById("vastuTintLayer");
+      const prevBadge = document.getElementById("vastuPreviewBadge");
+      const activePrevText = document.getElementById("vastuActivePreviewText");
+      const tintRange = document.getElementById("vastuTintRange");
+      const resetTintBtn = document.getElementById("vastuResetTint");
+      const idealTag = document.getElementById("vastuIdealTag");
+      const resTitle = document.getElementById("vastuResultTitle");
+      const swatchesWrap = document.getElementById("vastuSwatches");
+      const reasonEl = document.getElementById("vastuReasonText");
+      const avoidEl = document.getElementById("vastuAvoidList");
+      const tryBtn = document.getElementById("vastuTryStudioBtn");
+
+      let selectedSwatchIdx = 0;
+      let tintActive = false;
+
+      function getPalette(roomObj, dirKey) {
+        return roomObj.palettes[dirKey] || roomObj.palettes.default;
+      }
+
+      function applyTint(swatch) {
+        if (!swatch) {
+          tintLayer.style.opacity = "0";
+          tintLayer.style.backgroundColor = "transparent";
+          activePrevText.innerHTML = "<strong>Tap a swatch →</strong> to preview on this photo";
+          tintActive = false;
+          return;
+        }
+        tintActive = true;
+        tintLayer.style.backgroundColor = swatch.hex;
+        tintLayer.style.opacity = (parseInt(tintRange.value, 10) / 100).toFixed(2);
+        activePrevText.innerHTML = `Previewing: <strong>${HP.escapeHtml(swatch.name)}</strong> <code class="mono">${swatch.hex}</code>`;
+      }
+
+      function updateFinder() {
+        const roomKey = roomSel.value;
+        const dirKey = dirSel.value;
+        const room = ROOMS[roomKey];
+        const dir = DIRECTIONS[dirKey];
+        const palette = getPalette(room, dirKey);
+
+        prevImg.src = room.img;
+        prevImg.alt = room.alt;
+        prevBadge.textContent = `${room.shortTitle} · ${dir.label}`;
+        idealTag.textContent = `Ideal Zone: ${room.idealDirs}`;
+        resTitle.textContent = `${room.title} — ${dir.label}`;
+        reasonEl.textContent = `${room.reason} ${dir.note}`;
+
+        avoidEl.innerHTML = room.avoid.map((c) => `<span class="vastu-avoid-badge">✕ ${HP.escapeHtml(c)}</span>`).join("");
+
+        swatchesWrap.innerHTML = palette.map((sw, idx) => {
+          const match = closestIndianShade(sw.hex, sw.name);
+          const brandLine = match ? `Closest Indian shade: ${HP.escapeHtml(match.brand)} · ${HP.escapeHtml(match.name)} (${HP.escapeHtml(match.code)})` : "Verified neutral tone";
+          return `
+            <button type="button" class="vastu-swatch-btn${idx === selectedSwatchIdx ? " active" : ""}" data-sw-idx="${idx}" role="radio" aria-checked="${idx === selectedSwatchIdx}">
+              <span class="vastu-sw-chip" style="background:${sw.hex};"></span>
+              <span class="vastu-sw-info">
+                <span class="vastu-sw-name">${HP.escapeHtml(sw.name)}</span>
+                <span class="vastu-sw-brand">${brandLine}</span>
+              </span>
+              <span class="vastu-sw-hex">${sw.hex}</span>
+            </button>
+          `;
+        }).join("");
+
+        swatchesWrap.querySelectorAll(".vastu-swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedSwatchIdx = parseInt(btn.getAttribute("data-sw-idx"), 10) || 0;
+            swatchesWrap.querySelectorAll(".vastu-swatch-btn").forEach((b, i) => {
+              const on = i === selectedSwatchIdx;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-checked", String(on));
+            });
+            applyTint(palette[selectedSwatchIdx]);
+            updateStudioLink(room, dir, palette, selectedSwatchIdx);
+          });
+        });
+
+        // Show subtle default preview of first colour
+        applyTint(palette[selectedSwatchIdx] || palette[0]);
+        updateStudioLink(room, dir, palette, selectedSwatchIdx);
+      }
+
+      function updateStudioLink(room, dir, palette, idx) {
+        const chosen = palette[idx] || palette[0];
+        const others = palette.filter((_, i) => i !== idx);
+        tryBtn.href = HP.studioLink({
+          main: chosen.hex,
+          secondary: others[0] ? others[0].hex : palette[0].hex,
+          accent: others[1] ? others[1].hex : palette[palette.length - 1].hex,
+          label: `Vastu ${room.shortTitle} (${dir.label})`,
+          sample: room.sample
+        });
+        tryBtn.textContent = `Try ${chosen.name} on My Photo →`;
+      }
+
+      roomSel.addEventListener("change", () => { selectedSwatchIdx = 0; updateFinder(); });
+      dirSel.addEventListener("change", () => { selectedSwatchIdx = 0; updateFinder(); });
+      tintRange.addEventListener("input", () => {
+        if (tintActive) {
+          tintLayer.style.opacity = (parseInt(tintRange.value, 10) / 100).toFixed(2);
+        }
+      });
+      resetTintBtn.addEventListener("click", () => applyTint(null));
+
+      // Populate 8-Space Visual Tip Gallery
+      const galleryOrder = ["living", "master", "kids", "kitchen", "pooja", "study", "dining", "exterior"];
+      document.getElementById("vastuGalleryGrid").innerHTML = galleryOrder.map((key, idx) => {
+        const r = ROOMS[key];
+        const pal = getPalette(r, r.defaultDir);
+        const link = HP.studioLink({
+          main: pal[0].hex,
+          secondary: pal[1].hex,
+          accent: pal[2].hex,
+          label: `Vastu ${r.shortTitle}`,
+          sample: r.sample
+        });
+        const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="sync"' : (idx < 3 ? 'decoding="async"' : 'loading="lazy" decoding="async"');
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${r.img}" alt="${HP.escapeHtml(r.alt)}" ${HP.imgDimAttrs(r.img)} ${loadAttr} />
+              <span class="card-badge">${HP.escapeHtml(r.idealDirs)}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" style="font-size:1.18rem;">${HP.escapeHtml(r.title)}</h3>
+              <p class="card-text">${HP.escapeHtml(r.tip)}</p>
+              <div class="swatch-row">
+                ${pal.map((sw) => `
+                  <button type="button" class="swatch-chip" onclick="HomePaint.copyText('${sw.hex}', 'Copied ${HP.escapeHtml(sw.name)} (${sw.hex})')">
+                    <div class="swatch-color" style="background:${sw.hex};"></div>
+                    <span class="swatch-name">${HP.escapeHtml(sw.name)}</span>
+                    <span class="swatch-hex">${sw.hex}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <p style="font-size:0.78rem;color:#8D2B21;margin:0 0 12px;"><strong>Avoid:</strong> ${HP.escapeHtml(r.avoid.join(", "))}</p>
+              <div class="card-footer">
+                <button type="button" class="btn btn-outline btn-sm vastu-tip-btn" onclick="HomePaint.copyText('${pal.map((x) => x.name + ': ' + x.hex).join(', ')}', 'Copied Vastu palette')">Copy Palette</button>
+                <a href="${link}" class="btn btn-primary btn-sm vastu-tip-btn">Try in Studio</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Populate FAQ Accordion
+      const faqs = [
+        { q: "What is the best wall colour for a north-facing house as per Vastu?", a: "Light, fresh colours such as soft green, mint, pistachio, warm white, and pale blue are traditionally recommended for north-facing rooms and exteriors because the north zone is linked with calm clarity and gentle daylight. Avoid heavy dark reds or very dark greys on north walls." },
+        { q: "Which colours are best for a master bedroom as per Vastu?", a: "Soft earthy and calming shades such as warm beige, muted terracotta, dusty rose, soft peach, light cream, and gentle lavender work well for a master bedroom — especially in the South-West (Nairutya) zone — supporting rest, stability, and warmth." },
+        { q: "What are the best exterior house colours as per Vastu?", a: "Warm cream, ivory, pale yellow, soft peach, light beige, and gentle sage green are popular Vastu-friendly exterior house colours in India. East-facing homes suit white, cream, or soft orange accents; north-facing homes suit light green or off-white; south and west facades balance well with warm earthy tones." },
+        { q: "Which colour is best for a Pooja room according to Vastu?", a: "Light yellow, cream, ivory, soft sandalwood beige, and pale white are preferred for Pooja rooms (ideally in the North-East / Ishan corner). They reflect natural light softly and create a peaceful, uncluttered atmosphere." },
+        { q: "Which wall colours should be avoided in a kitchen as per Vastu?", a: "Very dark black, charcoal, and heavy dark blue walls are generally avoided in kitchens because the South-East (Agni) zone is associated with warmth and fire. Warm cream, soft saffron-peach, pale yellow, and gentle terracotta accents feel balanced and inviting." },
+        { q: "Can I preview Vastu paint colours on my own room photo?", a: "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open our free manual Photo Painting Studio with the selected Vastu shade pre-loaded — no login required." }
+      ];
+      const faqWrap = document.getElementById("vastuFaqList");
+      faqWrap.innerHTML = faqs.map((f, i) => `
+        <div class="vastu-faq-item${i === 0 ? " open" : ""}">
+          <button type="button" class="vastu-faq-btn" aria-expanded="${i === 0}">
+            <span>${HP.escapeHtml(f.q)}</span>
+            <span class="vastu-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="vastu-faq-ans">${HP.escapeHtml(f.a)}</div>
+        </div>
+      `).join("");
+      faqWrap.querySelectorAll(".vastu-faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".vastu-faq-item");
+          const willOpen = !item.classList.contains("open");
+          faqWrap.querySelectorAll(".vastu-faq-item.open").forEach((o) => {
+            o.classList.remove("open");
+            o.querySelector(".vastu-faq-btn").setAttribute("aria-expanded", "false");
+          });
+          item.classList.toggle("open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      // Initialize finder
+      updateFinder();
+    });
+  </script>
+</body>
+</html>

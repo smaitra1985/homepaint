@@ -158,9 +158,13 @@
                   <a href="exterior-painting-ideas.html?cat=Boundary+Walls" role="menuitem">Boundary Walls, Balconies &amp; Gates</a>
                   <div class="nav-mega-heading" style="margin-top:8px;">Predefined Designs</div>
                   <a href="ready-made-projects.html" role="menuitem">14 Ready-Made Projects<span>Flats, duplexes, bungalows &amp; whole homes</span></a>
+                  <a href="vastu-wall-colours.html" role="menuitem">Vastu Wall Colours Finder<span>Room &amp; direction guide + live preview</span></a>
                 </div>
               </div>
             </div>
+
+            <!-- Vastu Wall Colours Direct Top-Level Link -->
+            <a href="vastu-wall-colours.html" class="nav-link${isActive("vastu-wall-colours.html")}">Vastu Colours</a>
 
             <!-- 4. Brands, Shades & Colour Generator -->
             <div class="nav-dropdown">
@@ -301,6 +305,7 @@
               <a href="exterior-painting-ideas.html?cat=Villas">Villas &amp; Bungalows</a>
               <div class="mobile-acc-sublabel">Predefined Designs</div>
               <a href="ready-made-projects.html">14 Ready-Made Whole-Home Sets</a>
+              <a href="vastu-wall-colours.html">Vastu Wall Colours Finder</a>
             </div>
           </div>
 
@@ -435,6 +440,7 @@
                 <li><a href="interior-painting-ideas.html">Interior Painting Ideas</a></li>
                 <li><a href="exterior-painting-ideas.html">Exterior Painting Ideas</a></li>
                 <li><a href="ready-made-projects.html">Ready-Made Projects</a></li>
+                <li><a href="vastu-wall-colours.html">Vastu Wall Colours</a></li>
                 <li><a href="painting-brushes-and-tools.html">Brushes &amp; Rollers Guide</a></li>
                 <li><a href="colour-combination-generator.html">Colour Combination Generator</a></li>
                 <li><a href="paint-brand-and-shade-explorer.html">Brand &amp; Shade Explorer</a></li>
