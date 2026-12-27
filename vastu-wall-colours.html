@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com</title>
-  <meta name="description" content="Find the best Vastu wall colours by room and direction (North, East, South, West, Ishan, Agni, Vayu, Nairutya) with verified Indian paint shades and live photo preview." />
+  <title>Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com</title>
+  <meta name="description" content="Interactive Vastu wall colour finder, 9-room painting tips, plot shape &amp; slope rules, front/rear layout, 9-zone room grid, corner placement guide, and FAQs." />
   <link rel="canonical" href="https://homepaintingtool.com/vastu-wall-colours.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="homepaintingtool.com" />
   <meta name="theme-color" content="#1E4434" />
-  <meta name="keywords" content="vastu wall colours, vastu colours for living room, master bedroom vastu colour, kitchen vastu colour, north facing house colour vastu, exterior house colour as per vastu" />
-  <meta property="og:title" content="Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com" />
-  <meta property="og:description" content="Interactive Vastu room and direction colour finder with live sample preview, closest Indian paint brand shades, and room-by-room painting tips." />
+  <meta name="keywords" content="vastu wall colours, indian vastu shastra guide for homes, vastu plot shape slope, 9 zone vastu grid, vastu room placement, corner placement vastu, vastu colours for living room, balcony vastu colours, exterior house colour as per vastu" />
+  <meta property="og:title" content="Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com" />
+  <meta property="og:description" content="Interactive Vastu room &amp; direction colour finder plus a complete 5-part Indian Vastu Shastra guide covering plot shape, front &amp; rear layout, 9-zone room grid, corner placement, and directional wall colours." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="homepaintingtool.com" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://homepaintingtool.com/vastu-wall-colours.html" />
   <meta property="og:image" content="https://homepaintingtool.com/assets/images/vastu-pooja-room.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vastu Wall Colours Finder &amp; Guide | homepaintingtool.com" />
-  <meta name="twitter:description" content="Find the best Vastu wall colours by room and direction with verified Indian paint shades and live photo preview." />
+  <meta name="twitter:title" content="Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com" />
+  <meta name="twitter:description" content="Interactive Vastu wall colour finder, 9-room painting tips, plot shape rules, 9-zone room grid, corner placement guide, and FAQs." />
   <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/vastu-pooja-room.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -257,6 +257,237 @@
       .vastu-controls select { min-height: 44px; }
       .vastu-tip-btn { min-height: 44px; }
     }
+    /* Complete Indian Vastu Shastra Guide Tabs & Layouts */
+    .vastu-guide-shell {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 768px) {
+      .vastu-guide-shell { padding: 28px; }
+    }
+    .vastu-guide-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--border);
+      scrollbar-width: thin;
+    }
+    @media (min-width: 960px) {
+      .vastu-guide-tabs { flex-wrap: wrap; overflow-x: visible; }
+    }
+    .vastu-guide-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .vastu-guide-tab:hover {
+      border-color: var(--forest);
+      color: var(--forest-dark);
+      background: var(--forest-tint);
+    }
+    .vastu-guide-tab.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 68, 52, 0.22);
+    }
+    .vastu-guide-panel {
+      display: none;
+    }
+    .vastu-guide-panel.active {
+      display: block;
+      animation: vastuPanelFade 0.22s ease;
+    }
+    @keyframes vastuPanelFade {
+      from { opacity: 0.2; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vastu-info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .vastu-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    .vastu-info-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .vastu-info-card.highlight-green {
+      border-left: 4px solid var(--forest);
+    }
+    .vastu-info-card.highlight-terra {
+      border-left: 4px solid var(--terracotta);
+    }
+    .vastu-info-card.highlight-warn {
+      border-left: 4px solid #A63429;
+      background: #FDF7F6;
+    }
+    .vastu-info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+      color: var(--forest-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .vastu-info-card p {
+      font-size: 0.9rem;
+      margin: 0 0 8px;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+    .vastu-info-card p:last-child,
+    .vastu-info-card ul:last-child { margin-bottom: 0; }
+    .vastu-info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+    .vastu-info-card li { margin-bottom: 5px; }
+    .vastu-chip-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .vastu-chip-tag.good { background: var(--forest-tint); color: var(--forest-dark); border: 1px solid #C2D8C8; }
+    .vastu-chip-tag.note { background: var(--terracotta-tint); color: var(--terracotta-dark); border: 1px solid #E4C1B2; }
+    .vastu-chip-tag.avoid { background: #FCECEA; color: #8D2B21; border: 1px solid #EDC9C4; }
+    /* 3x3 Directional Vastu Grid */
+    .vastu-zone-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .vastu-zone-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+    .vastu-zone-cell {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vastu-zone-cell.zone-center {
+      background: linear-gradient(135deg, #FAF5EA 0%, #F2E9D8 100%);
+      border-color: var(--terracotta);
+      box-shadow: inset 0 0 0 1px rgba(184, 97, 68, 0.22);
+    }
+    .vastu-zone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vastu-zone-dir {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--forest-dark);
+    }
+    .vastu-zone-sanskrit {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .vastu-zone-cell p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    /* Directional Panchabhuta Colour Cards */
+    .vastu-dir-colour-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .vastu-dir-colour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .vastu-dir-colour-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .vastu-dir-colour-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vastu-mini-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 30px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .vastu-dir-colour-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin: 0;
+      color: var(--forest-dark);
+    }
+    .vastu-dir-colour-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+    .vastu-disclaimer-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--terracotta);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -302,6 +533,21 @@
         "@type": "Question",
         "name": "Can I preview Vastu paint colours on my own room photo?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open the free manual Photo Painting Studio with the selected Vastu shade pre-loaded—no login required." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which plot shape is best for a house according to Vastu Shastra?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Square (Chaturasra) and rectangular (Ayatakar, ideally up to a 1:2 length-to-width ratio) plots are considered best in Vastu Shastra because they promote balance, stability, and easy room zoning. Gau-Mukhi (narrower front, wider back) plots are also auspicious for residences, especially when facing North or East. Triangular, L-shaped, circular, or plots with missing North-East or South-West corners are generally avoided or balanced using light colours, mirrors, or plants." }
+      },
+      {
+        "@type": "Question",
+        "name": "What should be placed in the front and rear of a house as per Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Keep the front of the house (ideally facing North, East, or North-East) clean, bright, and welcoming with more open setback, warm entrance lighting, a clear nameplate, and auspicious plants like Tulsi, marigold, jasmine, or money plant—avoiding thorny plants, electric poles, trash bins, or shoe clutter right at the gate. Keep the rear South and West sides structurally heavier with higher boundary walls and taller shade trees (like neem, mango, or coconut) to soften harsh afternoon heat." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which corner is best for water tank, kitchen, and cash locker in Vastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Place underground water tanks, borewells, or indoor fountains in the North-East (Ishan) corner, and overhead water tanks in the South-West or West. Locate the kitchen and electrical appliances in the South-East (Agni) corner with the cook facing East. Position your cash locker or valuables almirah against the South or South-West wall so its door opens toward the North (Kuber direction)." }
       }
     ]
   }
@@ -403,26 +649,243 @@
       </div>
     </section>
 
-    <!-- 2. VISUAL ROOM-BY-ROOM VASTU PAINTING TIPS GALLERY (ALL 8 SPACES) -->
+    <!-- 2. VISUAL ROOM-BY-ROOM VASTU PAINTING TIPS GALLERY (ALL 9 SPACES — BALANCED 3x3 GRID) -->
     <section class="section-tight" id="room-by-room-vastu" style="border-top:1px solid var(--border);">
       <div class="container">
         <div class="section-header mb-3">
           <span class="eyebrow forest">Visual Vastu Painting Guide</span>
           <h2>Room-by-Room Vastu Painting Tips</h2>
-          <p class="lead mb-0">Explore all 8 key home spaces with real sample room and Indian house photos, ideal directions, 3 harmonious paint swatches, quick Vastu tips, and shades to skip.</p>
+          <p class="lead mb-0">Explore all 9 key home spaces with real sample room and Indian house photos, ideal directions, 3 harmonious paint swatches, quick Vastu tips, and shades to skip.</p>
         </div>
         <div id="vastuGalleryGrid" class="grid grid-3"></div>
       </div>
     </section>
 
-    <!-- 3. FAQ SECTION -->
-    <section class="section-tight" id="vastu-faq" style="background:var(--bg-cream);border-top:1px solid var(--border);">
+    <!-- 3. COMPLETE INDIAN VASTU SHASTRA GUIDE FOR HOMES (5-TAB INTERACTIVE GUIDE) -->
+    <section class="section-tight" id="complete-vastu-guide" style="background:var(--bg-cream);border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-3">
+          <span class="eyebrow">Plots, Layout &amp; Placement</span>
+          <h2>Complete Indian Vastu Shastra Guide for Homes</h2>
+          <p class="lead mb-0">Switch between the 5 tabs below to explore traditional Indian Vastu principles covering plot shapes and slopes, front and rear exteriors, the 9-zone room grid, corner-by-corner placement, and Panchabhuta wall colours.</p>
+        </div>
+
+        <div class="vastu-guide-shell">
+          <div class="vastu-guide-tabs" role="tablist" aria-label="Complete Indian Vastu Shastra Guide sections">
+            <button type="button" class="vastu-guide-tab active" role="tab" aria-selected="true" aria-controls="vtab-plot" id="vtab-btn-plot" data-vtab="plot">1. Plot Shape &amp; Slope</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-frontrear" id="vtab-btn-frontrear" data-vtab="frontrear">2. Front &amp; Rear</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-zones" id="vtab-btn-zones" data-vtab="zones">3. 9-Zone Room Grid</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-corners" id="vtab-btn-corners" data-vtab="corners">4. Corner Placement</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-colours" id="vtab-btn-colours" data-vtab="colours">5. Panchabhuta Colours</button>
+          </div>
+
+          <!-- TAB 1: PLOT / LAND SHAPE & SLOPE -->
+          <div class="vastu-guide-panel active" role="tabpanel" id="vtab-plot" aria-labelledby="vtab-btn-plot">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>Square (Chaturasra) &amp; Rectangle (Ayatakar) <span class="vastu-chip-tag good">Best Shapes</span></h3>
+                <p>Equal-sided square plots and balanced rectangular plots (with an ideal length-to-width ratio up to <strong>1:2</strong>) are the most auspicious in Vastu Shastra. They encourage structural stability, easy room planning, balanced natural light, and long-term prosperity.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>Gau-Mukhi Plot (Cow-Shaped) <span class="vastu-chip-tag good">Auspicious for Homes</span></h3>
+                <p>Narrower at the front and wider at the back. Considered especially favourable for residential Indian homes when facing <strong>North or East</strong>, as it gently expands living space toward the quieter rear section.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>Sher-Mukhi Plot (Lion-Shaped) <span class="vastu-chip-tag note">Best for Commercial</span></h3>
+                <p>Wider at the front and narrower at the back. Traditionally recommended for shops, offices, and commercial showrooms rather than family residences.</p>
+              </div>
+              <div class="vastu-info-card highlight-warn">
+                <h3>Shapes to Avoid &amp; Simple Remedies <span class="vastu-chip-tag avoid">Balance Carefully</span></h3>
+                <p>Triangular, L-shaped, circular, or irregular plots — and plots with missing <strong>North-East</strong> or <strong>South-West</strong> corners — are traditionally avoided for new construction.</p>
+                <ul>
+                  <li><strong>Existing homes:</strong> Balance missing or cut corners visually using bright light-coloured paint (ivory/mint), tasteful mirrors on North/East walls, soft lighting, or lush green plants.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-green" style="grid-column:1 / -1;">
+                <h3>Plot Slope &amp; Ground Levels <span class="vastu-chip-tag good">Natural Drainage</span></h3>
+                <p>Land sloping gently down toward the <strong>North, East, or North-East</strong> is considered auspicious — it welcomes morning sunlight and smooth rainwater drainage away from the home. Keep the <strong>South and West</strong> sides slightly higher, firmer, and structurally heavier.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: FRONT & REAR OF THE HOUSE -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-frontrear" aria-labelledby="vtab-btn-frontrear">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>Front of the House (Entrance &amp; Exterior) <span class="vastu-chip-tag good">Welcoming Zone</span></h3>
+                <ul>
+                  <li><strong>Ideal main entrance:</strong> North, East, or North-East — keep the doorway bright, well-lit, freshly painted, and uncluttered.</li>
+                  <li><strong>Open setbacks:</strong> Leave more open setback, lawn, or veranda space in the front when facing North or East for daylight and ventilation.</li>
+                  <li><strong>Auspicious front items:</strong> Tulsi plant (in North, East, or NE), money plant, marigold/jasmine flowers, a clean readable nameplate, warm entrance lights, and traditional <em>Toran</em>, <em>Swastik</em>, or fresh <em>Rangoli</em>.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-warn">
+                <h3>Obstructions to Avoid (Vedha) <span class="vastu-chip-tag avoid">Keep Clear</span></h3>
+                <ul>
+                  <li>Avoid placing <strong>thorny plants (like cactus)</strong>, dead trees, trash bins, or overflowing shoe clutter directly in front of the main door.</li>
+                  <li>Watch out for exterior door obstructions such as an <strong>electric pole</strong>, large pillar blocking the gate, or a <strong>T-junction road</strong> pointing straight at the main entrance.</li>
+                  <li>Fix squeaky hinges, peeling paint, or dim entryway bulbs promptly so the threshold stays inviting.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-terra" style="grid-column:1 / -1;">
+                <h3>Rear of the House (South &amp; West Strength) <span class="vastu-chip-tag note">Heavy &amp; Grounded</span></h3>
+                <ul>
+                  <li><strong>Structure &amp; boundary:</strong> Keep the South and West rear sections structurally heavier with slightly higher, thicker compound walls for privacy and balance.</li>
+                  <li><strong>Shade trees:</strong> Plant taller, dense shade trees such as <strong>neem, mango, or coconut</strong> on the South or West side to naturally cool rooms from harsh afternoon sun.</li>
+                  <li><strong>Practical uses:</strong> Ideal for utility areas, heavy household storage, inverter/generator enclosures, or a shaded rear courtyard.</li>
+                  <li><strong>Avoid at South-West rear:</strong> Never place an <strong>underground water tank or septic tank</strong> in the South-West (Nairutya) corner.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: 9-ZONE VASTU ROOM GRID -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-zones" aria-labelledby="vtab-btn-zones">
+            <p class="help-text mb-3" style="font-size:0.9rem;">Traditional <strong>3×3 Vastu Purusha Directional Grid</strong> — North sits at the top, East on the right, South at the bottom, and West on the left:</p>
+            <div class="vastu-zone-grid" role="region" aria-label="9-zone Vastu directional room grid">
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">North-West (NW)</span><span class="vastu-chip-tag note">Air · Vayu</span></div>
+                <p>Guest bedroom, septic tank, garage / parking, utility &amp; finished goods storage.</p>
+              </div>
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">North (N)</span><span class="vastu-chip-tag good">Water · Kuber</span></div>
+                <p>Living room, treasury / cash safe opening toward North, open balcony, home office.</p>
+              </div>
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">North-East (NE)</span><span class="vastu-chip-tag good">Water · Ishan</span></div>
+                <p>Pooja room, meditation space, main entrance, underground water tank, bright living area.</p>
+              </div>
+
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">West (W)</span><span class="vastu-chip-tag note">Water/Space · Varuna</span></div>
+                <p>Dining room, kids bedroom, study room, overhead water tank.</p>
+              </div>
+              <div class="vastu-zone-cell zone-center">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">Center</span><span class="vastu-chip-tag note">Space · Brahmasthan</span></div>
+                <p>Keep open, bright, airy, and free of heavy pillars, toilets, kitchens, or staircases.</p>
+              </div>
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">East (E)</span><span class="vastu-chip-tag good">Air/Sun · Indra</span></div>
+                <p>Main entrance, veranda / balcony, study desk, guest or living seating space.</p>
+              </div>
+
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">South-West (SW)</span><span class="vastu-chip-tag avoid">Earth · Nairutya</span></div>
+                <p>Master bedroom, heavy wardrobes &amp; furniture, overhead water tank, home locker.</p>
+              </div>
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">South (S)</span><span class="vastu-chip-tag note">Earth · Yama</span></div>
+                <p>Bedroom, heavy storage rooms, clockwise ascending staircase.</p>
+              </div>
+              <div class="vastu-zone-cell">
+                <div class="vastu-zone-top"><span class="vastu-zone-dir">South-East (SE)</span><span class="vastu-chip-tag avoid">Fire · Agni</span></div>
+                <p>Kitchen, main electrical panels, inverter, microwave &amp; cooking appliances.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: CORNER-BY-CORNER PLACEMENT -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-corners" aria-labelledby="vtab-btn-corners">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>💧 Water &amp; Liquids</h3>
+                <p>Place underground water tanks, borewells, aquariums, or small indoor water fountains in the <strong>North-East (Ishan)</strong> — never in South-West or South-East. Place <strong>overhead water tanks</strong> in the <strong>South-West or West</strong>.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🔥 Fire &amp; Electricals</h3>
+                <p>Position the gas stove (cook facing <strong>East</strong>), microwave, oven, geyser, main electrical meter, and inverter in the <strong>South-East (Agni)</strong> corner.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>💰 Wealth &amp; Valuables</h3>
+                <p>Anchor your cash locker or valuables almirah against the <strong>South or South-West wall</strong> so that its door opens toward the <strong>North</strong> (the Kuber direction of prosperity).</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🛏️ Heavy Furniture &amp; Storage</h3>
+                <p>Place beds, heavy wardrobes, and main sofas along the <strong>South or West walls</strong>. For restful sleep, position your head toward the <strong>South or East</strong> (avoid sleeping with head toward North).</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🪞 Mirrors &amp; Wall Clocks</h3>
+                <p>Hang mirrors and working wall clocks on the <strong>North or East walls</strong>. Avoid mirrors directly facing the bed or the main entrance door.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🌿 Plants &amp; Sacred Items</h3>
+                <p>Keep <strong>Tulsi</strong>, lucky bamboo, money plant, and small green pots in the <strong>North, East, or North-East</strong>. Plant tall, heavy shade trees strictly in the <strong>South or West</strong>.</p>
+              </div>
+              <div class="vastu-info-card highlight-warn">
+                <h3>🧹 Utility &amp; Clutter Items</h3>
+                <p>Store shoe racks, brooms, mops, and closed dustbins neatly hidden in the <strong>West, North-West, or South-West</strong> — never in the sacred North-East or blocking the front doorway.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🪜 Staircase Placement</h3>
+                <p>Build stairs rising <strong>clockwise</strong> in the <strong>South, West, or South-West</strong> zone. Avoid staircases in the exact Center (Brahmasthan) or North-East corner.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: DIRECTIONAL WALL & EXTERIOR COLOURS (PANCHABHUTA GUIDE) -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-colours" aria-labelledby="vtab-btn-colours">
+            <p class="help-text mb-3" style="font-size:0.9rem;">Quick reference pairing each compass direction with its Panchabhuta element and harmonious interior/exterior wall hues:</p>
+            <div class="vastu-dir-colour-grid">
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#D0E5D5;"></span><span style="background:#8DA18F;"></span><span style="background:#F4EFE4;"></span></div>
+                <h3>North (Water · Kuber)</h3>
+                <p><strong>Mint · Green · Ivory.</strong> Keeps daylight fresh and inviting for living rooms, study zones, and north facades.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#F8F6F0;"></span><span style="background:#F3EDE2;"></span><span style="background:#F3DF9E;"></span></div>
+                <h3>North-East (Water · Ishan)</h3>
+                <p><strong>White · Cream · Pale Yellow.</strong> Calm luminous tones for Pooja rooms, meditation corners, and entries.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#F4F1EA;"></span><span style="background:#CBDCE5;"></span><span style="background:#CFE0CE;"></span></div>
+                <h3>East (Air/Sun · Indra)</h3>
+                <p><strong>Off-White · Soft Sky Blue · Pastel Green.</strong> Welcomes morning sun cleanly across halls, verandas, and study walls.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#EFC8B1;"></span><span style="background:#F5E2C3;"></span><span style="background:#DC966A;"></span></div>
+                <h3>South-East (Fire · Agni)</h3>
+                <p><strong>Peach · Saffron Cream · Warm Orange.</strong> Appetizing, lively hues balanced for kitchens without heavy darkness.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#C47D61;"></span><span style="background:#E7DAC6;"></span><span style="background:#DF9F89;"></span></div>
+                <h3>South (Earth · Yama)</h3>
+                <p><strong>Soft Terracotta · Warm Beige · Coral.</strong> Warm, grounded tones that handle strong afternoon sun gracefully.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#D9C6AE;"></span><span style="background:#B8A795;"></span><span style="background:#CF967E;"></span></div>
+                <h3>South-West (Earth · Nairutya)</h3>
+                <p><strong>Earthy Beige · Taupe · Muted Terracotta.</strong> Anchoring calm palette ideal for master bedrooms and heavy walls.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#C8DDE9;"></span><span style="background:#F2EFE9;"></span><span style="background:#D3CFC8;"></span></div>
+                <h3>West (Water/Space · Varuna)</h3>
+                <p><strong>Soft Blue · Warm White · Grey-Beige.</strong> Cools evening glare smoothly in dining rooms and kids bedrooms.</p>
+              </div>
+              <div class="vastu-dir-colour-card">
+                <div class="vastu-mini-bars"><span style="background:#F3EDE2;"></span><span style="background:#F5F3EE;"></span><span style="background:#D8D8D4;"></span></div>
+                <h3>North-West (Air · Vayu)</h3>
+                <p><strong>Cream · Off-White · Light Grey.</strong> Airy, clean neutrals suited to guest bedrooms and utility spaces.</p>
+              </div>
+            </div>
+            <div class="text-center mt-3">
+              <a href="#vastu-finder" id="btnJumpToFinder" class="btn btn-primary" style="min-height:46px;">Test These Colours in the Room Finder ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ SECTION -->
+    <section class="section-tight" id="vastu-faq" style="border-top:1px solid var(--border);">
       <div class="container" style="max-width:860px;">
         <div class="section-header mb-3">
           <span class="eyebrow">Quick Answers</span>
-          <h2>Frequently Asked Questions on Vastu Wall Colours</h2>
+          <h2>Frequently Asked Questions on Vastu Wall Colours &amp; Layout</h2>
         </div>
         <div class="vastu-faq-list" id="vastuFaqList"></div>
+        <div class="vastu-disclaimer-box" role="note">
+          <strong>Cultural Note &amp; Practical Adaptation:</strong> Vastu Shastra principles shared on this page are traditional Indian architectural and design guidelines provided for inspiration and cultural reference. Modern urban plots, multi-storey apartments, and structural walls may not always allow every ideal placement — adapt these ideas practically alongside daylight, ventilation, and your family's comfort.
+        </div>
       </div>
     </section>
 
@@ -750,6 +1213,30 @@
             ]
           },
           reason: "Light, heat-reflecting exterior colours keep Indian homes cooler in summer, look dignified from the street, and create a welcoming first impression at the entrance."
+        },
+        balcony: {
+          title: "Balcony & Veranda",
+          shortTitle: "Balcony & Veranda",
+          img: "assets/images/ind-flat-balcony.jpg",
+          alt: "Sunlit Indian flat balcony and veranda painted in soft ivory, pale mint, and light terracotta accents with potted plants",
+          sample: "indian-balcony",
+          idealDirs: "North, East & North-East",
+          defaultDir: "east",
+          tip: "Keep balconies open, bright, and breezy with Soft Ivory, Pale Mint, or Light Terracotta pots and trim so morning sunlight flows inside naturally.",
+          avoid: ["Pure Black", "Heavy Dark Grey"],
+          palettes: {
+            east: [
+              { name: "Soft Ivory", hex: "#F5F0E4" },
+              { name: "Pale Mint", hex: "#D3E4D6" },
+              { name: "Light Terracotta", hex: "#CF8D72" }
+            ],
+            default: [
+              { name: "Soft Ivory", hex: "#F5F0E4" },
+              { name: "Pale Mint", hex: "#D3E4D6" },
+              { name: "Light Terracotta", hex: "#CF8D72" }
+            ]
+          },
+          reason: "Balconies bridge indoor rooms with sunlight and fresh air. Gentle bright tones and natural plants keep the threshold joyful and uplifting."
         }
       };
 
@@ -860,8 +1347,8 @@
       });
       resetTintBtn.addEventListener("click", () => applyTint(null));
 
-      // Populate 8-Space Visual Tip Gallery
-      const galleryOrder = ["living", "master", "kids", "kitchen", "pooja", "study", "dining", "exterior"];
+      // Populate 9-Space Visual Tip Gallery (balanced 3x3 grid)
+      const galleryOrder = ["living", "master", "kids", "kitchen", "pooja", "study", "dining", "exterior", "balcony"];
       document.getElementById("vastuGalleryGrid").innerHTML = galleryOrder.map((key, idx) => {
         const r = ROOMS[key];
         const pal = getPalette(r, r.defaultDir);
@@ -908,7 +1395,10 @@
         { q: "What are the best exterior house colours as per Vastu?", a: "Warm cream, ivory, pale yellow, soft peach, light beige, and gentle sage green are popular Vastu-friendly exterior house colours in India. East-facing homes suit white, cream, or soft orange accents; north-facing homes suit light green or off-white; south and west facades balance well with warm earthy tones." },
         { q: "Which colour is best for a Pooja room according to Vastu?", a: "Light yellow, cream, ivory, soft sandalwood beige, and pale white are preferred for Pooja rooms (ideally in the North-East / Ishan corner). They reflect natural light softly and create a peaceful, uncluttered atmosphere." },
         { q: "Which wall colours should be avoided in a kitchen as per Vastu?", a: "Very dark black, charcoal, and heavy dark blue walls are generally avoided in kitchens because the South-East (Agni) zone is associated with warmth and fire. Warm cream, soft saffron-peach, pale yellow, and gentle terracotta accents feel balanced and inviting." },
-        { q: "Can I preview Vastu paint colours on my own room photo?", a: "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open our free manual Photo Painting Studio with the selected Vastu shade pre-loaded — no login required." }
+        { q: "Can I preview Vastu paint colours on my own room photo?", a: "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open our free manual Photo Painting Studio with the selected Vastu shade pre-loaded — no login required." },
+        { q: "Which plot shape is best for a house according to Vastu Shastra?", a: "Square (Chaturasra) and rectangular (Ayatakar, ideally up to a 1:2 length-to-width ratio) plots are considered best in Vastu Shastra because they promote balance, stability, and easy room zoning. Gau-Mukhi (narrower front, wider back) plots are also auspicious for residences, especially when facing North or East. Triangular, L-shaped, circular, or plots with missing North-East or South-West corners are generally avoided or balanced using light colours, mirrors, or plants." },
+        { q: "What should be placed in the front and rear of a house as per Vastu?", a: "Keep the front of the house (ideally facing North, East, or North-East) clean, bright, and welcoming with more open setback, warm entrance lighting, a clear nameplate, and auspicious plants like Tulsi, marigold, jasmine, or money plant — avoiding thorny plants, electric poles, trash bins, or shoe clutter right at the gate. Keep the rear South and West sides structurally heavier with higher boundary walls and taller shade trees (like neem, mango, or coconut) to soften harsh afternoon heat." },
+        { q: "Which corner is best for water tank, kitchen, and cash locker in Vastu?", a: "Place underground water tanks, borewells, or indoor fountains in the North-East (Ishan) corner, and overhead water tanks in the South-West or West. Locate the kitchen and electrical appliances in the South-East (Agni) corner with the cook facing East. Position your cash locker or valuables almirah against the South or South-West wall so its door opens toward the North (Kuber direction)." }
       ];
       const faqWrap = document.getElementById("vastuFaqList");
       faqWrap.innerHTML = faqs.map((f, i) => `
@@ -932,6 +1422,40 @@
           btn.setAttribute("aria-expanded", String(willOpen));
         });
       });
+
+      // 5-Tab Complete Indian Vastu Shastra Guide interactions
+      const vTabs = Array.from(document.querySelectorAll(".vastu-guide-tab"));
+      const vPanels = Array.from(document.querySelectorAll(".vastu-guide-panel"));
+      function activateVastuTab(tabKey) {
+        vTabs.forEach((btn) => {
+          const on = btn.getAttribute("data-vtab") === tabKey;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-selected", String(on));
+        });
+        vPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "vtab-" + tabKey);
+        });
+      }
+      vTabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateVastuTab(btn.getAttribute("data-vtab")));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const next = vTabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + vTabs.length) % vTabs.length];
+            next.focus();
+            activateVastuTab(next.getAttribute("data-vtab"));
+          }
+        });
+      });
+
+      const jumpBtn = document.getElementById("btnJumpToFinder");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const finder = document.getElementById("vastu-finder");
+          if (finder) finder.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
 
       // Initialize finder
       updateFinder();
