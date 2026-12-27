@@ -636,23 +636,52 @@ p {
   color: var(--forest-dark);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1200px) {
+  .header-inner {
+    gap: 10px;
+  }
   .main-nav {
-    gap: 1px;
+    gap: 0;
+  }
+  .nav-link,
+  .nav-dropdown-btn {
+    padding: 6px 5px;
+    font-size: 0.77rem;
+    white-space: nowrap;
+  }
+  .header-cta {
+    padding: 8px 12px;
+    font-size: 0.79rem;
+    white-space: nowrap;
+  }
+  .brand-logo-img {
+    height: 40px;
+  }
+  .header-social-link {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (min-width: 1240px) {
+  .header-inner {
+    gap: 12px;
   }
   .nav-link,
   .nav-dropdown-btn {
     padding: 7px 7px;
-    font-size: 0.79rem;
-    white-space: nowrap;
+    font-size: 0.8rem;
   }
   .header-cta {
     padding: 9px 14px;
     font-size: 0.82rem;
-    white-space: nowrap;
   }
   .brand-logo-img {
-    height: 46px;
+    height: 44px;
+  }
+  .header-social-link {
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -666,12 +695,69 @@ p {
     font-size: 0.84rem;
   }
   .brand-logo-img {
-    height: 52px;
+    height: 50px;
   }
+}
+
+.header-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-social-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--forest-dark);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.header-social-link:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.header-social-link.yt:hover {
+  background: #D92020;
+  border-color: #D92020;
+}
+
+.header-social-link.fb:hover {
+  background: #1877F2;
+  border-color: #1877F2;
 }
 
 .header-cta {
   display: none;
+}
+
+.mobile-social-section {
+  margin-top: 14px;
+  padding: 14px 10px 6px;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-social-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 6px;
 }
 
 .mobile-menu-toggle {
@@ -685,9 +771,12 @@ p {
   color: var(--forest-dark);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1200px) {
   .main-nav {
     display: flex;
+  }
+  .header-actions {
+    display: inline-flex;
   }
   .header-cta {
     display: inline-flex;
