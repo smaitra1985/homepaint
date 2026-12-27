@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com</title>
+  <title>Vaastu Shastra Home Guide &amp; 90 Wall Colours | homepaintingtool.com</title>
   <meta name="description" content="Interactive Vastu wall colour finder, 9-room painting tips, plot shape &amp; slope rules, front/rear layout, 9-zone room grid, corner placement guide, and FAQs." />
   <link rel="canonical" href="https://homepaintingtool.com/vastu-wall-colours.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="homepaintingtool.com" />
   <meta name="theme-color" content="#1E4434" />
   <meta name="keywords" content="vastu wall colours, indian vastu shastra guide for homes, vastu plot shape slope, 9 zone vastu grid, vastu room placement, corner placement vastu, vastu colours for living room, balcony vastu colours, exterior house colour as per vastu" />
-  <meta property="og:title" content="Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com" />
+  <meta property="og:title" content="Vaastu Shastra Home Guide &amp; 90 Wall Colours | homepaintingtool.com" />
   <meta property="og:description" content="Interactive Vastu room &amp; direction colour finder plus a complete 5-part Indian Vastu Shastra guide covering plot shape, front &amp; rear layout, 9-zone room grid, corner placement, and directional wall colours." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="homepaintingtool.com" />
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://homepaintingtool.com/vastu-wall-colours.html" />
   <meta property="og:image" content="https://homepaintingtool.com/assets/images/vastu-pooja-room.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vastu Wall Colours &amp; Complete Home Guide | homepaintingtool.com" />
+  <meta name="twitter:title" content="Vaastu Shastra Home Guide &amp; 90 Wall Colours | homepaintingtool.com" />
   <meta name="twitter:description" content="Interactive Vastu wall colour finder, 9-room painting tips, plot shape rules, 9-zone room grid, corner placement guide, and FAQs." />
   <meta name="twitter:image" content="https://homepaintingtool.com/assets/images/vastu-pooja-room.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +27,7 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261225f" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261227a" />
   <style>
     .vastu-finder-card {
       background: var(--bg-white);
@@ -488,6 +488,166 @@
       color: var(--text-muted);
       line-height: 1.6;
     }
+    /* 10 Colour Combinations per Room Showcase */
+    .vastu-combo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .vastu-combo-strength {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .vastu-combo-strength input[type="range"] {
+      width: 110px;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+    .vastu-combo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .vastu-combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .vastu-combo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .vastu-combo-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 380px;
+    }
+    .vastu-combo-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E8E4DC;
+    }
+    .vastu-combo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vastu-combo-tint {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: var(--combo-tint-op, 0.34);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .vastu-combo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(21, 49, 37, 0.88);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .vastu-combo-dir {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--forest-dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .vastu-combo-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .vastu-combo-title {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .vastu-combo-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .vastu-combo-sw {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: 8px;
+      padding: 5px 6px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .vastu-combo-sw i {
+      display: block;
+      height: 22px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .vastu-combo-sw span {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+    .vastu-combo-sw code {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .vastu-combo-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .vastu-combo-footer .btn {
+      flex: 1;
+      min-height: 40px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    @media (max-width: 767px) {
+      .vastu-combo-footer .btn { min-height: 44px; }
+      .vastu-combo-sw { min-height: 44px; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -495,7 +655,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homepaintingtool.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Vastu Wall Colours", "item": "https://homepaintingtool.com/vastu-wall-colours.html" }
+      { "@type": "ListItem", "position": 2, "name": "Vaastu Shastra Home Guide", "item": "https://homepaintingtool.com/vastu-wall-colours.html" }
     ]
   }
   </script>
@@ -563,106 +723,16 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a> <span>›</span> <span>Ideas &amp; Designs</span> <span>›</span> <span>Vastu Wall Colours</span>
+          <a href="/">Home</a> <span>›</span> <span>Ideas &amp; Designs</span> <span>›</span> <span>Vaastu Shastra Home Guide</span>
         </nav>
-        <span class="eyebrow">Interactive Room &amp; Direction Finder</span>
-        <h1>Vastu Wall Colours for Indian Homes</h1>
-        <p class="lead mb-0">Pick your room and wall direction to discover 3 harmonious Vastu wall shades matched to verified Indian paint brands, preview them live on a room or exterior photo, and test them on your own walls for free.</p>
-      </div>
-    </section>
-
-    <!-- 1. INTERACTIVE VASTU ROOM & DIRECTION FINDER -->
-    <section class="section-tight" id="vastu-finder">
-      <div class="container">
-        <div class="vastu-finder-card">
-          <div class="vastu-controls">
-            <div class="form-group mb-0">
-              <label for="vastuRoomSelect" class="form-label">1. Select Room / Space</label>
-              <select id="vastuRoomSelect" class="form-control" aria-label="Select room type">
-                <option value="living">Living Room</option>
-                <option value="master">Master Bedroom</option>
-                <option value="kids">Kids Room</option>
-                <option value="kitchen">Kitchen</option>
-                <option value="pooja">Pooja Room</option>
-                <option value="study">Study / Home Office</option>
-                <option value="dining">Dining Room</option>
-                <option value="exterior">Main Entrance / House Exterior</option>
-              </select>
-            </div>
-            <div class="form-group mb-0">
-              <label for="vastuDirSelect" class="form-label">2. Select Wall / Facing Direction</label>
-              <select id="vastuDirSelect" class="form-control" aria-label="Select direction">
-                <option value="north">North (Kuber · Water)</option>
-                <option value="south">South (Earth · Stability)</option>
-                <option value="east">East (Sun · Morning Light)</option>
-                <option value="west">West (Evening · Calm)</option>
-                <option value="ne">North-East (Ishan)</option>
-                <option value="se">South-East (Agni)</option>
-                <option value="nw">North-West (Vayu)</option>
-                <option value="sw">South-West (Nairutya)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="vastu-stage-grid">
-            <!-- Left: Live Sample Room / House Preview -->
-            <div>
-              <div class="vastu-preview-wrap" id="vastuPreviewWrap">
-                <img id="vastuPreviewImg" src="assets/images/vastu-living-room.jpg" width="1080" height="810" alt="North/East-facing Vastu Indian living room in soft mint cream and pistachio mist walls" decoding="sync" fetchpriority="high" />
-                <div class="vastu-tint-layer" id="vastuTintLayer" aria-hidden="true"></div>
-                <span class="vastu-preview-badge" id="vastuPreviewBadge">Living Room · North</span>
-              </div>
-              <div class="vastu-tint-pill">
-                <span id="vastuActivePreviewText"><strong>Tap a swatch →</strong> to preview on this photo</span>
-                <div class="vastu-strength-wrap">
-                  <label for="vastuTintRange">Strength</label>
-                  <input type="range" id="vastuTintRange" min="15" max="75" value="40" />
-                  <button type="button" id="vastuResetTint" class="mini-btn" style="flex:0 0 auto;min-width:auto;min-height:36px;padding:4px 10px;font-size:0.74rem;">Reset</button>
-                </div>
-              </div>
-              <p class="help-text mt-2 mb-0" style="font-size:0.8rem;">Preview tint helps compare warm vs cool moods quickly. Click the button on the right to mask individual walls accurately on your own photo. Traditional Vastu guidance is shared for design inspiration.</p>
-            </div>
-
-            <!-- Right: 3 Recommended Colours + Brand Matches + Reason + Avoid + Studio CTA -->
-            <div>
-              <span class="eyebrow forest mb-1" id="vastuIdealTag">Ideal Zone: North · East · North-East</span>
-              <h2 id="vastuResultTitle" style="font-size:1.5rem;margin:6px 0 4px;">Living Room — North</h2>
-              <p class="help-text mb-2" style="font-size:0.84rem;">Click any recommended shade below to tint the photo &amp; select it for the studio:</p>
-
-              <div id="vastuSwatches" class="vastu-swatch-list" role="radiogroup" aria-label="Recommended Vastu wall colours"></div>
-
-              <div class="vastu-reason-box">
-                <strong style="display:block;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--forest-dark);margin-bottom:4px;">Why This Works (Vastu Harmony)</strong>
-                <span id="vastuReasonText"></span>
-              </div>
-
-              <div>
-                <strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#8D2B21;">Colours to Avoid</strong>
-                <div id="vastuAvoidList" class="vastu-avoid-list"></div>
-              </div>
-
-              <a id="vastuTryStudioBtn" href="photo-painting-studio.html" class="btn btn-primary btn-block" style="min-height:48px;">Try This Vastu Colour on My Photo →</a>
-              <p class="help-text mt-2 mb-0" style="font-size:0.75rem;text-align:center;">Digital HEX &amp; closest Indian brand shade matches are approximate sRGB references. Not affiliated with any paint brand.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. VISUAL ROOM-BY-ROOM VASTU PAINTING TIPS GALLERY (ALL 9 SPACES — BALANCED 3x3 GRID) -->
-    <section class="section-tight" id="room-by-room-vastu" style="border-top:1px solid var(--border);">
-      <div class="container">
-        <div class="section-header mb-3">
-          <span class="eyebrow forest">Visual Vastu Painting Guide</span>
-          <h2>Room-by-Room Vastu Painting Tips</h2>
-          <p class="lead mb-0">Explore all 9 key home spaces with real sample room and Indian house photos, ideal directions, 3 harmonious paint swatches, quick Vastu tips, and shades to skip.</p>
-        </div>
-        <div id="vastuGalleryGrid" class="grid grid-3"></div>
+        <span class="eyebrow">Plots · Room Positions · 90 Vaastu Colour Combos</span>
+        <h1>Vaastu Shastra Home Guide</h1>
+        <p class="lead mb-0">Complete Indian Vaastu Shastra guidance covering plot shape and slope, front &amp; rear layout, the 9-zone room grid, corner-by-corner placement, interactive room colour finder, and 10 Vaastu colour-combination photo previews for every room.</p>
       </div>
     </section>
 
     <!-- 3. COMPLETE INDIAN VASTU SHASTRA GUIDE FOR HOMES (5-TAB INTERACTIVE GUIDE) -->
-    <section class="section-tight" id="complete-vastu-guide" style="background:var(--bg-cream);border-top:1px solid var(--border);">
+    <section class="section-tight" id="complete-vastu-guide" style="border-bottom:1px solid var(--border);">
       <div class="container">
         <div class="section-header mb-3">
           <span class="eyebrow">Plots, Layout &amp; Placement</span>
@@ -868,13 +938,126 @@
               </div>
             </div>
             <div class="text-center mt-3">
-              <a href="#vastu-finder" id="btnJumpToFinder" class="btn btn-primary" style="min-height:46px;">Test These Colours in the Room Finder ↑</a>
+              <a href="#vastu-finder" id="btnJumpToFinder" class="btn btn-primary" style="min-height:46px;">Test These Colours in the Room Finder ↓</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 1. INTERACTIVE VASTU ROOM & DIRECTION FINDER -->
+    <section class="section-tight" id="vastu-finder" style="background:var(--bg-cream);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="vastu-finder-card">
+          <div class="vastu-controls">
+            <div class="form-group mb-0">
+              <label for="vastuRoomSelect" class="form-label">1. Select Room / Space</label>
+              <select id="vastuRoomSelect" class="form-control" aria-label="Select room type">
+                <option value="living">Living Room</option>
+                <option value="master">Master Bedroom</option>
+                <option value="kids">Kids Room</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="pooja">Pooja Room</option>
+                <option value="study">Study / Home Office</option>
+                <option value="dining">Dining Room</option>
+                <option value="exterior">Main Entrance / House Exterior</option>
+              </select>
+            </div>
+            <div class="form-group mb-0">
+              <label for="vastuDirSelect" class="form-label">2. Select Wall / Facing Direction</label>
+              <select id="vastuDirSelect" class="form-control" aria-label="Select direction">
+                <option value="north">North (Kuber · Water)</option>
+                <option value="south">South (Earth · Stability)</option>
+                <option value="east">East (Sun · Morning Light)</option>
+                <option value="west">West (Evening · Calm)</option>
+                <option value="ne">North-East (Ishan)</option>
+                <option value="se">South-East (Agni)</option>
+                <option value="nw">North-West (Vayu)</option>
+                <option value="sw">South-West (Nairutya)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vastu-stage-grid">
+            <!-- Left: Live Sample Room / House Preview -->
+            <div>
+              <div class="vastu-preview-wrap" id="vastuPreviewWrap">
+                <img id="vastuPreviewImg" src="assets/images/vastu-living-room.jpg" width="1080" height="810" alt="North/East-facing Vastu Indian living room in soft mint cream and pistachio mist walls" decoding="sync" fetchpriority="high" />
+                <div class="vastu-tint-layer" id="vastuTintLayer" aria-hidden="true"></div>
+                <span class="vastu-preview-badge" id="vastuPreviewBadge">Living Room · North</span>
+              </div>
+              <div class="vastu-tint-pill">
+                <span id="vastuActivePreviewText"><strong>Tap a swatch →</strong> to preview on this photo</span>
+                <div class="vastu-strength-wrap">
+                  <label for="vastuTintRange">Strength</label>
+                  <input type="range" id="vastuTintRange" min="15" max="75" value="40" />
+                  <button type="button" id="vastuResetTint" class="mini-btn" style="flex:0 0 auto;min-width:auto;min-height:36px;padding:4px 10px;font-size:0.74rem;">Reset</button>
+                </div>
+              </div>
+              <p class="help-text mt-2 mb-0" style="font-size:0.8rem;">Preview tint helps compare warm vs cool moods quickly. Click the button on the right to mask individual walls accurately on your own photo. Traditional Vastu guidance is shared for design inspiration.</p>
+            </div>
+
+            <!-- Right: 3 Recommended Colours + Brand Matches + Reason + Avoid + Studio CTA -->
+            <div>
+              <span class="eyebrow forest mb-1" id="vastuIdealTag">Ideal Zone: North · East · North-East</span>
+              <h2 id="vastuResultTitle" style="font-size:1.5rem;margin:6px 0 4px;">Living Room — North</h2>
+              <p class="help-text mb-2" style="font-size:0.84rem;">Click any recommended shade below to tint the photo &amp; select it for the studio:</p>
+
+              <div id="vastuSwatches" class="vastu-swatch-list" role="radiogroup" aria-label="Recommended Vastu wall colours"></div>
+
+              <div class="vastu-reason-box">
+                <strong style="display:block;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--forest-dark);margin-bottom:4px;">Why This Works (Vastu Harmony)</strong>
+                <span id="vastuReasonText"></span>
+              </div>
+
+              <div>
+                <strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#8D2B21;">Colours to Avoid</strong>
+                <div id="vastuAvoidList" class="vastu-avoid-list"></div>
+              </div>
+
+              <a id="vastuTryStudioBtn" href="photo-painting-studio.html" class="btn btn-primary btn-block" style="min-height:48px;">Try This Vastu Colour on My Photo →</a>
+              <p class="help-text mt-2 mb-0" style="font-size:0.75rem;text-align:center;">Digital HEX &amp; closest Indian brand shade matches are approximate sRGB references. Not affiliated with any paint brand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISUAL ROOM-BY-ROOM VASTU PAINTING TIPS GALLERY (ALL 9 SPACES — BALANCED 3x3 GRID) -->
+    <section class="section-tight" id="room-by-room-vastu" style="border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-3">
+          <span class="eyebrow forest">Visual Vastu Painting Guide</span>
+          <h2>Room-by-Room Vastu Painting Tips</h2>
+          <p class="lead mb-0">Explore all 9 key home spaces with real Vaastu photos, ideal directions, 3 harmonious swatches, and tap <strong>View 10 Combos</strong> to browse 10 colour-combination previews for any room.</p>
+        </div>
+        <div id="vastuGalleryGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. 10 VAASTU COLOUR COMBINATION PHOTOS UNDER EACH ROOM (90 TOTAL COMBINATIONS) -->
+    <section class="section-tight" id="room-combos-gallery" style="background:var(--bg-cream);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header mb-3">
+          <span class="eyebrow forest">90 Photo Previews · 10 Per Room</span>
+          <h2>10 Vaastu Colour Combinations Under Each Room</h2>
+          <p class="lead mb-0">Select any room below to view <strong>10 distinct Vaastu Shastra colour-combination photo previews</strong> — every palette pairs harmonious Main, Secondary, and Accent tones suited to Indian daylight and traditional directional energy.</p>
+        </div>
+
+        <div class="vastu-guide-tabs" id="comboRoomTabs" role="tablist" aria-label="Choose room to see 10 Vaastu colour combinations"></div>
+
+        <div class="vastu-combo-toolbar">
+          <span id="comboActiveSummary" style="font-weight:700;font-size:0.9rem;color:var(--forest-dark);">Showing 10 Vaastu colour combinations</span>
+          <div class="vastu-combo-strength">
+            <label for="comboTintStrength">Preview Tint</label>
+            <input type="range" id="comboTintStrength" min="15" max="60" value="34" />
+            <button type="button" id="comboToggleOrig" class="mini-btn" style="flex:0 0 auto;min-width:auto;min-height:36px;padding:4px 10px;font-size:0.76rem;">Show Original</button>
+          </div>
+        </div>
+
+        <div id="vastuComboGrid" class="vastu-combo-grid" aria-live="polite"></div>
+      </div>
+    </section>
     <!-- 4. FAQ SECTION -->
     <section class="section-tight" id="vastu-faq" style="border-top:1px solid var(--border);">
       <div class="container" style="max-width:860px;">
@@ -906,7 +1089,7 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261225g" defer></script>
+  <script src="assets/js/site.js?v=20261227b" defer></script>
   <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -1380,7 +1563,7 @@
               </div>
               <p style="font-size:0.78rem;color:#8D2B21;margin:0 0 12px;"><strong>Avoid:</strong> ${HP.escapeHtml(r.avoid.join(", "))}</p>
               <div class="card-footer">
-                <button type="button" class="btn btn-outline btn-sm vastu-tip-btn" onclick="HomePaint.copyText('${pal.map((x) => x.name + ': ' + x.hex).join(', ')}', 'Copied Vastu palette')">Copy Palette</button>
+                <button type="button" class="btn btn-outline btn-sm vastu-tip-btn" data-jump-room="${key}">View 10 Combos</button>
                 <a href="${link}" class="btn btn-primary btn-sm vastu-tip-btn">Try in Studio</a>
               </div>
             </div>
@@ -1456,6 +1639,215 @@
           if (finder) finder.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
+
+      // =========================================================================
+      // 10 VAASTU COLOUR COMBINATIONS PER ROOM (9 rooms x 10 = 90 photo previews)
+      // Strictly harmonious, zero black/dark-crimson in calm/sacred/kitchen zones
+      // =========================================================================
+      const VASTU_ROOM_COMBOS = {
+        living: [
+          { name: "Mint & Ivory Serenity", dir: "North", c: [["Soft Mint", "#DCEBE0"], ["Warm Ivory", "#F4EFE4"], ["Sage Trim", "#97AE99"]] },
+          { name: "Pistachio Daylight", dir: "North", c: [["Pistachio Mist", "#CFE0CE"], ["Alabaster", "#F6F3EB"], ["Soft Olive", "#A4B297"]] },
+          { name: "Morning Cream & Gold", dir: "East", c: [["Cream Silk", "#F4EEDB"], ["Pale Sunbeam", "#F2E4B5"], ["Teak Sand", "#D6BE9B"]] },
+          { name: "Sky Breeze Lounge", dir: "East", c: [["Soft Sky", "#CFE0EA"], ["Cotton White", "#F5F3EE"], ["Warm Oat", "#E6DAC6"]] },
+          { name: "Eucalyptus & Linen", dir: "North-East", c: [["Eucalyptus", "#C4D6C7"], ["Sacred Ivory", "#F7F3E7"], ["Pearl Grey", "#DDDAD2"]] },
+          { name: "Warm Sandstone Harmony", dir: "South", c: [["Sandstone", "#E6D7C0"], ["Soft Terracotta", "#C98569"], ["Cream", "#F4EFE6"]] },
+          { name: "Pearl & Pebble Calm", dir: "West", c: [["Pebble Grey", "#D6D3CB"], ["Pearl White", "#F4F2ED"], ["Powder Blue", "#C9DAE4"]] },
+          { name: "Honey Almond Welcome", dir: "South-East", c: [["Warm Almond", "#ECE0CD"], ["Soft Peach", "#EFCBB4"], ["Ivory", "#F6F2E9"]] },
+          { name: "Gentle Oat & Mint", dir: "North-West", c: [["Light Oat", "#EEE7DA"], ["Whisper Mint", "#DCE9DD"], ["Dove Grey", "#CFCBC3"]] },
+          { name: "Heritage Cream & Sage", dir: "North", c: [["Heritage Cream", "#F2EBDD"], ["Meadow Sage", "#B4C6B2"], ["Muted Clay", "#C7927A"]] }
+        ],
+        master: [
+          { name: "Terracotta Blush & Taupe", dir: "South-West", c: [["Terracotta Blush", "#CF967E"], ["Warm Taupe", "#D7C6B3"], ["Cream Silk", "#F3EDE2"]] },
+          { name: "Earthy Sand Sanctuary", dir: "South-West", c: [["Earthy Sand", "#D8C5AF"], ["Soft Ivory", "#F5F0E6"], ["Cocoa Hint", "#A88D77"]] },
+          { name: "Dusty Rose Retreat", dir: "South-West", c: [["Dusty Rose", "#D5ABA0"], ["Almond Milk", "#F1E8DC"], ["Warm Beige", "#DECBB6"]] },
+          { name: "Apricot Evening Calm", dir: "South", c: [["Soft Apricot", "#EBCBB4"], ["Warm White", "#F5F1E9"], ["Clay Accent", "#C78E74"]] },
+          { name: "Lavender Linen Rest", dir: "North-West", c: [["Misty Lavender", "#D8D1E0"], ["Dove Linen", "#E6E2DB"], ["Off-White", "#F4F2EE"]] },
+          { name: "Sage & Warm Cream", dir: "North", c: [["Restful Sage", "#C1CFC0"], ["Butter Ivory", "#F4EEE2"], ["Warm Wood", "#C7AF94"]] },
+          { name: "Caramel & Biscuit Suite", dir: "South-West", c: [["Biscuit Beige", "#E0CEB7"], ["Light Caramel", "#CAA584"], ["Silk White", "#F6F2EB"]] },
+          { name: "Petal Peach Comfort", dir: "South", c: [["Petal Peach", "#F0D3C0"], ["Soft Sand", "#E2D3C0"], ["Pearl Cream", "#F6F2EA"]] },
+          { name: "Warm Greige Serenity", dir: "West", c: [["Warm Greige", "#D6CEC2"], ["Cotton Cream", "#F4F0E7"], ["Muted Slate", "#9EA6AA"]] },
+          { name: "Sandalwood & Ivory", dir: "South-West", c: [["Sandalwood", "#E4D1B4"], ["Warm Ivory", "#F5F0E3"], ["Rosewood Hint", "#B88473"]] }
+        ],
+        kids: [
+          { name: "Sky Blue & Cotton", dir: "West", c: [["Pastel Sky", "#C8DDE9"], ["Cotton White", "#F4F1EA"], ["Gentle Peach", "#F0D1BC"]] },
+          { name: "Fresh Mint Study", dir: "North", c: [["Mint Leaf", "#D0E5D5"], ["Crisp Cream", "#F5F1E6"], ["Soft Sage", "#A8C3AD"]] },
+          { name: "Aqua & Cloud White", dir: "North", c: [["Pale Aqua", "#CCE4E3"], ["Cloud White", "#F4F3EF"], ["Butter Hint", "#F3E4B8"]] },
+          { name: "Lilac Dream Mist", dir: "North-West", c: [["Lilac Mist", "#DCD5E7"], ["Airy White", "#F3F1ED"], ["Powder Blue", "#CFE0EB"]] },
+          { name: "Buttercream Joy", dir: "East", c: [["Butter Cream", "#F4E8C3"], ["Warm White", "#F8F5ED"], ["Leaf Green", "#C2DAC2"]] },
+          { name: "Soft Peach Play", dir: "South-East", c: [["Soft Peach", "#F2D4BE"], ["Ivory", "#F6F2E9"], ["Sky Accent", "#CBE0EC"]] },
+          { name: "Pistachio Wonder", dir: "North", c: [["Pistachio", "#D3E3CE"], ["Milk White", "#F5F2EB"], ["Warm Oat", "#E6D9C5"]] },
+          { name: "Breeze Blue & Grey", dir: "West", c: [["Breeze Blue", "#CEDFE9"], ["Soft Pearl", "#F2F0EC"], ["Dove Grey", "#D5D4D0"]] },
+          { name: "Lemon Cream Calm", dir: "East", c: [["Pale Lemon", "#F5E9C2"], ["Alabaster", "#F7F4EC"], ["Mint Accent", "#CEE2D2"]] },
+          { name: "Blush Cloud Corner", dir: "North-West", c: [["Soft Blush", "#EED6D0"], ["Warm Cotton", "#F6F2EC"], ["Sage Note", "#C4D5C5"]] }
+        ],
+        kitchen: [
+          { name: "Saffron Cream & Ivory", dir: "South-East", c: [["Saffron Cream", "#F5E2C3"], ["Crisp Ivory", "#F7F3EA"], ["Warm Oak", "#D4B692"]] },
+          { name: "Soft Peach Glow", dir: "South-East", c: [["Peach Glow", "#EFC8B1"], ["Warm White", "#F6F2EA"], ["Light Clay", "#CE8E70"]] },
+          { name: "Butter Yellow Bright", dir: "South-East", c: [["Butter Yellow", "#F4E4B4"], ["Porcelain Cream", "#F7F4EC"], ["Sandstone", "#DFCBB0"]] },
+          { name: "Honey Apricot Warmth", dir: "East", c: [["Soft Apricot", "#F0D1BA"], ["Vanilla Cream", "#F6F0E3"], ["Brass Tan", "#CFA87A"]] },
+          { name: "Terracotta & Cream", dir: "South-East", c: [["Light Terracotta", "#D89A7E"], ["Cream Tile", "#F4EFE4"], ["Warm Linen", "#E5D8C5"]] },
+          { name: "Pale Turmeric Energy", dir: "South-East", c: [["Pale Turmeric", "#F2DC9F"], ["Ivory White", "#F8F5EE"], ["Oat Beige", "#E1D3BE"]] },
+          { name: "Greige & Soft Peach", dir: "North-West", c: [["Light Greige", "#DED8CD"], ["Soft Peach", "#EECAB4"], ["Warm White", "#F5F2EC"]] },
+          { name: "Coral Mist Kitchen", dir: "South-East", c: [["Soft Coral", "#EBBBA6"], ["Ivory", "#F6F2E9"], ["Almond", "#E5D6C2"]] },
+          { name: "Vanilla & Pistachio", dir: "East", c: [["Vanilla", "#F4ECD8"], ["Pistachio Hint", "#D4E2D1"], ["Teak Trim", "#C9A984"]] },
+          { name: "Warm Biscuit Classic", dir: "South-East", c: [["Warm Biscuit", "#E8D5BC"], ["Cream", "#F5F1E8"], ["Terracotta Line", "#C98567"]] }
+        ],
+        pooja: [
+          { name: "Sacred Ivory & Gold", dir: "North-East", c: [["Sacred Ivory", "#F7F3E7"], ["Soft Turmeric", "#F3DF9E"], ["Sandalwood", "#EBD9BA"]] },
+          { name: "Temple Cream Serenity", dir: "North-East", c: [["Temple Cream", "#F5EEDB"], ["Golden Mist", "#F0DAA0"], ["Warm White", "#F9F6F0"]] },
+          { name: "Sandalwood Sanctuary", dir: "North-East", c: [["Pale Sandalwood", "#EFE0C3"], ["Pure Ivory", "#F7F4EC"], ["Lotus Peach", "#EDD0BA"]] },
+          { name: "Pale Lemon Morning", dir: "East", c: [["Pale Lemon", "#F6E7B8"], ["Chalk White", "#F8F6F1"], ["Warm Beige", "#E8DAC2"]] },
+          { name: "Soft Marigold Niche", dir: "East", c: [["Soft Marigold", "#F2CE8A"], ["Sacred Cream", "#F6F1E5"], ["Light Teak", "#CDA981"]] },
+          { name: "Jasmine White Pure", dir: "North-East", c: [["Jasmine White", "#F8F5EE"], ["Warm Linen", "#EFE8DA"], ["Pale Gold", "#EBD399"]] },
+          { name: "Kesar & Pearl Glow", dir: "East", c: [["Soft Kesar", "#F3D8A8"], ["Pearl Cream", "#F7F3EA"], ["Sandal Beige", "#E4D1B5"]] },
+          { name: "Lotus Blush Calm", dir: "North-East", c: [["Lotus Blush", "#F2DDD3"], ["Ivory", "#F7F4EC"], ["Soft Gold", "#E9D19E"]] },
+          { name: "Turmeric & Alabaster", dir: "North-East", c: [["Turmeric Mist", "#F4E3AE"], ["Alabaster", "#F6F3EC"], ["Warm Stone", "#DFD2BE"]] },
+          { name: "Morning Dawn Ivory", dir: "East", c: [["Dawn Ivory", "#F5EFE0"], ["Soft Peach Hint", "#F0D3BC"], ["Pure White", "#FAF8F3"]] }
+        ],
+        study: [
+          { name: "Focus Sage & Cream", dir: "North-East", c: [["Focus Sage", "#C8D7C8"], ["Quiet Cream", "#F3EFE5"], ["Sky Slate", "#CCD9E2"]] },
+          { name: "Clear Mint Desk", dir: "North", c: [["Mint Grey", "#D2DED5"], ["Linen White", "#F4F2EC"], ["Eucalyptus", "#B2C4B5"]] },
+          { name: "Pale Sky Clarity", dir: "North-East", c: [["Pale Sky", "#CDDCE6"], ["Warm White", "#F5F3EE"], ["Soft Sand", "#E2D6C5"]] },
+          { name: "Sunlit Cream Focus", dir: "East", c: [["Sunlit Cream", "#F3EBD3"], ["Gentle Olive", "#BFCAB4"], ["Ivory", "#F7F4EC"]] },
+          { name: "Pistachio Study Nook", dir: "North", c: [["Soft Pistachio", "#D4E1D0"], ["Cotton Cream", "#F5F2EA"], ["Taupe Hint", "#CFC2B2"]] },
+          { name: "Dusty Blue & Oat", dir: "West", c: [["Dusty Blue", "#C6D3DC"], ["Warm Oat", "#EFE8DC"], ["Pearl", "#F6F4EF"]] },
+          { name: "Botanical Sage Calm", dir: "North-East", c: [["Botanical Sage", "#BCCBB9"], ["Warm Ivory", "#F4F0E6"], ["Teak", "#C2A17E"]] },
+          { name: "Soft Aqua Library", dir: "North", c: [["Soft Aqua", "#CBE0DF"], ["Alabaster", "#F5F2EC"], ["Stone Grey", "#CFCBC4"]] },
+          { name: "Warm Linen Scholar", dir: "East", c: [["Warm Linen", "#ECE4D6"], ["Pale Yellow", "#F2E5BC"], ["Sage Note", "#BDCCB9"]] },
+          { name: "Misty Grey-Green", dir: "West", c: [["Grey-Green", "#CFD8D0"], ["Paper White", "#F5F4F0"], ["Soft Clay", "#CEA08C"]] }
+        ],
+        dining: [
+          { name: "Peach Cream Gatherings", dir: "East", c: [["Peach Cream", "#EED0BA"], ["Ivory Linen", "#F4EFE4"], ["Fresh Sage", "#B9C9B6"]] },
+          { name: "Warm Biscuit Feast", dir: "West", c: [["Biscuit Beige", "#E4D5C1"], ["Soft Cream", "#F3EEE4"], ["Muted Clay", "#C88970"]] },
+          { name: "Light Oat & Green", dir: "North-West", c: [["Light Oat", "#F0E9DC"], ["Green Mist", "#CFE0D1"], ["Warm Sand", "#DFCEBA"]] },
+          { name: "Terracotta Peach Warm", dir: "East", c: [["Terracotta Peach", "#E4BEA5"], ["Warm Cream", "#F4ECE0"], ["Olive Mist", "#BFCAB7"]] },
+          { name: "Apricot Evening Table", dir: "East", c: [["Soft Apricot", "#F0D1B8"], ["Chalk Cream", "#F6F2E9"], ["Teak Gold", "#CFA87C"]] },
+          { name: "Sage Wainscot Classic", dir: "North", c: [["Soft Sage", "#C5D4C3"], ["Warm Ivory", "#F5F0E5"], ["Soft Peach", "#ECCCB7"]] },
+          { name: "Sandstone & Ivory", dir: "South", c: [["Sandstone", "#E3D3BC"], ["Pure Ivory", "#F5F1E8"], ["Coral Hint", "#DC9B82"]] },
+          { name: "Honey Cream Cheer", dir: "East", c: [["Honey Cream", "#F2E3BF"], ["Warm White", "#F6F3EB"], ["Sage Accent", "#B5C6B3"]] },
+          { name: "Blush Clay Dining", dir: "West", c: [["Blush Clay", "#DFBEB1"], ["Linen Cream", "#F4EEE4"], ["Soft Taupe", "#C9B8A5"]] },
+          { name: "Pearl & Soft Blue", dir: "West", c: [["Soft Powder Blue", "#CEDCE5"], ["Warm Pearl", "#F3F0EA"], ["Biscuit Trim", "#E0D1BC"]] }
+        ],
+        exterior: [
+          { name: "Ivory & Pistachio Sage", dir: "North", c: [["Bright Off-White", "#F3F0E8"], ["Pistachio Sage", "#CBD8C6"], ["Sage Trim", "#8DA18F"]] },
+          { name: "Sunlit Ivory & Terracotta", dir: "East", c: [["Sunlit Ivory", "#F5F0E3"], ["Sandstone", "#E2D1B8"], ["Terracotta Trim", "#BA6F52"]] },
+          { name: "Cream Stucco & Clay", dir: "South", c: [["Warm Cream", "#EFE7D8"], ["Clay Beige", "#D6BE9F"], ["Deep Terracotta", "#B25E44"]] },
+          { name: "Pearl & Pebble Facade", dir: "West", c: [["Pearl White", "#F2EFEA"], ["Pebble Grey", "#C8C6C0"], ["Warm Slate", "#747976"]] },
+          { name: "Mint Breeze Bungalow", dir: "North", c: [["Mint White", "#EBF1EA"], ["Light Sage", "#B8CBB8"], ["Warm Stone", "#D6CCB9"]] },
+          { name: "Butter Ivory Elevation", dir: "East", c: [["Butter Ivory", "#F5ECCD"], ["Almond Stone", "#DFCEB4"], ["Earthy Brick", "#BC7658"]] },
+          { name: "Classic Sandal & Teak", dir: "South-West", c: [["Sandal Cream", "#EDE2CE"], ["Taupe Band", "#C5B49D"], ["Rust Terracotta", "#B46A4D"]] },
+          { name: "Sky Whisper Villa", dir: "North-East", c: [["Off-White", "#F4F2EC"], ["Pale Sky Panel", "#CCDCE5"], ["Warm Beige", "#DDD0BE"]] },
+          { name: "Soft Peach Porch", dir: "South-East", c: [["Warm Peach Cream", "#F0D5BE"], ["Ivory", "#F6F2E9"], ["Clay Border", "#C48165"]] },
+          { name: "Linen & Dove Duplex", dir: "North-West", c: [["Linen Cream", "#F2ECE0"], ["Dove Grey", "#CFCBC3"], ["Soft Sage", "#9FB29E"]] }
+        ],
+        balcony: [
+          { name: "Ivory, Mint & Terracotta", dir: "East", c: [["Soft Ivory", "#F5F0E4"], ["Pale Mint", "#D3E4D6"], ["Light Terracotta", "#CF8D72"]] },
+          { name: "Morning White & Sage", dir: "North-East", c: [["Morning White", "#F6F4EE"], ["Garden Sage", "#BDCEBC"], ["Warm Cane", "#D9C3A3"]] },
+          { name: "Sunlit Cream & Clay", dir: "East", c: [["Sunlit Cream", "#F4ECDA"], ["Clay Pot", "#CB8A6E"], ["Olive Leaf", "#A6B59C"]] },
+          { name: "Sky Breeze Veranda", dir: "North", c: [["Soft Sky", "#CFE0EA"], ["Crisp White", "#F6F4F0"], ["Light Sand", "#E2D5C2"]] },
+          { name: "Pistachio Patio Calm", dir: "North", c: [["Pistachio", "#CFE0CE"], ["Alabaster", "#F6F2E9"], ["Stone Tan", "#D4C2AA"]] },
+          { name: "Peach Dawn Balcony", dir: "South-East", c: [["Soft Peach", "#F0D3BC"], ["Ivory", "#F6F2E9"], ["Terracotta Rim", "#C47E62"]] },
+          { name: "Lemon Cream Retreat", dir: "East", c: [["Pale Lemon", "#F5E7BC"], ["Warm White", "#F7F4EC"], ["Mint Pot", "#CBE0CE"]] },
+          { name: "Oat & Eucalyptus", dir: "North-West", c: [["Light Oat", "#EFE7DA"], ["Eucalyptus", "#C2D3C4"], ["Warm Grey", "#CFCBC4"]] },
+          { name: "Sandalwood & Greenery", dir: "South", c: [["Sandal Beige", "#E7D7C0"], ["Soft Cream", "#F4EFE5"], ["Muted Brick", "#C27F64"]] },
+          { name: "Pearl & Soft Aqua", dir: "West", c: [["Pearl White", "#F3F1EC"], ["Soft Aqua", "#CCE2E2"], ["Teak Trim", "#C9A882"]] }
+        ]
+      };
+
+      const comboTabsEl = document.getElementById("comboRoomTabs");
+      const comboGridEl = document.getElementById("vastuComboGrid");
+      const comboSummaryEl = document.getElementById("comboActiveSummary");
+      const comboStrengthEl = document.getElementById("comboTintStrength");
+      const comboOrigBtn = document.getElementById("comboToggleOrig");
+      let activeComboRoom = "living";
+      let comboShowOrig = false;
+
+      function renderComboTabs() {
+        comboTabsEl.innerHTML = galleryOrder.map((key) => {
+          const r = ROOMS[key];
+          const on = key === activeComboRoom;
+          return `<button type="button" class="vastu-guide-tab${on ? " active" : ""}" role="tab" aria-selected="${on}" data-combo-room="${key}">${HP.escapeHtml(r.shortTitle)} (10)</button>`;
+        }).join("");
+        comboTabsEl.querySelectorAll("[data-combo-room]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeComboRoom = btn.getAttribute("data-combo-room");
+            renderComboTabs();
+            renderComboGrid();
+          });
+        });
+      }
+
+      function renderComboGrid() {
+        const r = ROOMS[activeComboRoom];
+        const list = VASTU_ROOM_COMBOS[activeComboRoom] || [];
+        comboSummaryEl.textContent = `${r.title} — ${list.length} Vaastu Colour Combinations`;
+        const op = comboShowOrig ? "0" : (parseInt(comboStrengthEl.value, 10) / 100).toFixed(2);
+        comboGridEl.style.setProperty("--combo-tint-op", op);
+
+        comboGridEl.innerHTML = list.map((item, idx) => {
+          const [m1, m2, m3] = item.c;
+          const link = HP.studioLink({
+            main: m1[1],
+            secondary: m2[1],
+            accent: m3[1],
+            label: `Vaastu ${r.shortTitle} - ${item.name}`,
+            sample: r.sample
+          });
+          const copyStr = `${r.shortTitle} (${item.name}): ${m1[0]} ${m1[1]}, ${m2[0]} ${m2[1]}, ${m3[0]} ${m3[1]}`;
+          return `
+            <article class="vastu-combo-card">
+              <div class="vastu-combo-media">
+                <img src="${r.img}" alt="${HP.escapeHtml(r.shortTitle)} preview tinted with ${HP.escapeHtml(item.name)} (${m1[1]})" ${HP.imgDimAttrs(r.img)} loading="lazy" decoding="async" />
+                <div class="vastu-combo-tint" style="background:${m1[1]};"></div>
+                <span class="vastu-combo-badge">#${idx + 1} · ${HP.escapeHtml(r.shortTitle)}</span>
+                <span class="vastu-combo-dir">${HP.escapeHtml(item.dir)}</span>
+              </div>
+              <div class="vastu-combo-body">
+                <h3 class="vastu-combo-title">${HP.escapeHtml(item.name)}</h3>
+                <div class="vastu-combo-swatches">
+                  ${item.c.map((sw) => `
+                    <button type="button" class="vastu-combo-sw" onclick="HomePaint.copyText('${sw[1]}', 'Copied ${HP.escapeHtml(sw[0])} (${sw[1]})')">
+                      <i style="background:${sw[1]};"></i>
+                      <span>${HP.escapeHtml(sw[0])}</span>
+                      <code>${sw[1]}</code>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="vastu-combo-footer">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="HomePaint.copyText('${HP.escapeHtml(copyStr)}', 'Copied palette!')">Copy Palette</button>
+                  <a href="${link}" class="btn btn-primary btn-sm">Try in Studio</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      comboStrengthEl.addEventListener("input", () => {
+        comboShowOrig = false;
+        comboOrigBtn.textContent = "Show Original";
+        comboGridEl.style.setProperty("--combo-tint-op", (parseInt(comboStrengthEl.value, 10) / 100).toFixed(2));
+      });
+      comboOrigBtn.addEventListener("click", () => {
+        comboShowOrig = !comboShowOrig;
+        comboOrigBtn.textContent = comboShowOrig ? "Show Tinted" : "Show Original";
+        comboGridEl.style.setProperty("--combo-tint-op", comboShowOrig ? "0" : (parseInt(comboStrengthEl.value, 10) / 100).toFixed(2));
+      });
+
+      // Hook up "View 10 Combos" buttons on the 9-card gallery
+      document.querySelectorAll("[data-jump-room]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeComboRoom = btn.getAttribute("data-jump-room");
+          renderComboTabs();
+          renderComboGrid();
+          const sec = document.getElementById("room-combos-gallery");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      renderComboTabs();
+      renderComboGrid();
 
       // Initialize finder
       updateFinder();

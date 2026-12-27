@@ -166,13 +166,13 @@
                   <a href="exterior-painting-ideas.html?cat=Boundary+Walls" role="menuitem">Boundary Walls, Balconies &amp; Gates</a>
                   <div class="nav-mega-heading" style="margin-top:8px;">Predefined Designs</div>
                   <a href="ready-made-projects.html" role="menuitem">14 Ready-Made Projects<span>Flats, duplexes, bungalows &amp; whole homes</span></a>
-                  <a href="vastu-wall-colours.html" role="menuitem">Vastu Wall Colours Finder<span>Room &amp; direction guide + live preview</span></a>
+                  <a href="vastu-wall-colours.html" role="menuitem">Vaastu Shastra Home Guide<span>Plot, room grid &amp; 90 wall colour combos</span></a>
                 </div>
               </div>
             </div>
 
-            <!-- Vastu Wall Colours Direct Top-Level Link -->
-            <a href="vastu-wall-colours.html" class="nav-link${isActive("vastu-wall-colours.html")}">Vastu Colours</a>
+            <!-- Vaastu Shastra Home Guide Direct Top-Level Link -->
+            <a href="vastu-wall-colours.html" class="nav-link${isActive("vastu-wall-colours.html")}">Vaastu Shastra Home Guide</a>
 
             <!-- 4. Brands, Shades & Colour Generator -->
             <div class="nav-dropdown">
@@ -271,6 +271,7 @@
         <div class="mobile-drawer-body" style="gap:2px;">
           ${isStudioPage ? "" : `<a href="photo-painting-studio.html" class="btn btn-primary btn-block mb-2" style="color:#fff;">Open Photo Painting Studio</a>`}
           <a href="/" class="${isActive("index.html").trim()}" style="padding:12px 10px;border-bottom:1px solid var(--border);min-height:44px;display:flex;align-items:center;">Home</a>
+          <a href="vastu-wall-colours.html" class="${isActive("vastu-wall-colours.html").trim()}" style="padding:12px 10px;border-bottom:1px solid var(--border);min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--forest-dark);">Vaastu Shastra Home Guide</a>
 
           <div class="mobile-acc open">
             <button type="button" class="mobile-acc-btn" aria-expanded="true">Photo Painting Studio <span class="caret">▾</span></button>
@@ -313,7 +314,7 @@
               <a href="exterior-painting-ideas.html?cat=Villas">Villas &amp; Bungalows</a>
               <div class="mobile-acc-sublabel">Predefined Designs</div>
               <a href="ready-made-projects.html">14 Ready-Made Whole-Home Sets</a>
-              <a href="vastu-wall-colours.html">Vastu Wall Colours Finder</a>
+              <a href="vastu-wall-colours.html">Vaastu Shastra Home Guide</a>
             </div>
           </div>
 
@@ -448,7 +449,7 @@
                 <li><a href="interior-painting-ideas.html">Interior Painting Ideas</a></li>
                 <li><a href="exterior-painting-ideas.html">Exterior Painting Ideas</a></li>
                 <li><a href="ready-made-projects.html">Ready-Made Projects</a></li>
-                <li><a href="vastu-wall-colours.html">Vastu Wall Colours</a></li>
+                <li><a href="vastu-wall-colours.html">Vaastu Shastra Home Guide</a></li>
                 <li><a href="painting-brushes-and-tools.html">Brushes &amp; Rollers Guide</a></li>
                 <li><a href="colour-combination-generator.html">Colour Combination Generator</a></li>
                 <li><a href="paint-brand-and-shade-explorer.html">Brand &amp; Shade Explorer</a></li>
