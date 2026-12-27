@@ -548,11 +548,24 @@
       object-fit: cover;
       display: block;
     }
+    .vastu-combo-accent-bar {
+      height: 8px;
+      width: 100%;
+      flex-shrink: 0;
+    }
     .vastu-combo-tint {
       position: absolute;
       inset: 0;
       mix-blend-mode: multiply;
-      opacity: var(--combo-tint-op, 0.34);
+      opacity: var(--combo-tint-op, 0.56);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .vastu-combo-tint-soft {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: color;
+      opacity: calc(var(--combo-tint-op, 0.56) * 0.68);
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
@@ -708,6 +721,16 @@
         "@type": "Question",
         "name": "Which corner is best for water tank, kitchen, and cash locker in Vastu?",
         "acceptedAnswer": { "@type": "Answer", "text": "Place underground water tanks, borewells, or indoor fountains in the North-East (Ishan) corner, and overhead water tanks in the South-West or West. Locate the kitchen and electrical appliances in the South-East (Agni) corner with the cook facing East. Position your cash locker or valuables almirah against the South or South-West wall so its door opens toward the North (Kuber direction)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which photos and paintings should be placed on which wall as per Vaastu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hang calm waterfalls or green meadows on the North wall, sacred or meditative art on the North-East wall, a rising sun or seven running white horses (moving inward) on the East wall, mountain landscapes or happy family portraits on the South/South-West wall, and calm sunset or children's achievement frames on the West wall. Avoid paintings showing war, storms, sinking ships, sadness, or wild aggressive animals." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which gardens and plants are best for an Indian home as per Vaastu Shastra?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Keep open lawns, flowering beds, Tulsi, marigold, jasmine, and small herbs in the North, East, or North-East, and grow taller shade trees (neem, mango, coconut, ashoka) along the South and West boundary. Indoors, money plants (trained upward), lucky bamboo, jade, snake plant, and peace lily work well. Avoid thorny cacti at the entrance, bonsai indoors, milky-sap plants, and dry/wilting foliage." }
       }
     ]
   }
@@ -737,7 +760,7 @@
         <div class="section-header mb-3">
           <span class="eyebrow">Plots, Layout &amp; Placement</span>
           <h2>Complete Indian Vastu Shastra Guide for Homes</h2>
-          <p class="lead mb-0">Switch between the 5 tabs below to explore traditional Indian Vastu principles covering plot shapes and slopes, front and rear exteriors, the 9-zone room grid, corner-by-corner placement, and Panchabhuta wall colours.</p>
+          <p class="lead mb-0">Switch between the 7 tabs below to explore traditional Indian Vaastu principles covering plot shapes &amp; slopes, front &amp; rear layout, the 9-zone room grid, corner placement, Panchabhuta colours, wall photos &amp; artwork, and gardens &amp; plants.</p>
         </div>
 
         <div class="vastu-guide-shell">
@@ -747,6 +770,8 @@
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-zones" id="vtab-btn-zones" data-vtab="zones">3. 9-Zone Room Grid</button>
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-corners" id="vtab-btn-corners" data-vtab="corners">4. Corner Placement</button>
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-colours" id="vtab-btn-colours" data-vtab="colours">5. Panchabhuta Colours</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-photos" id="vtab-btn-photos" data-vtab="photos">6. Wall Photos &amp; Art</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-gardens" id="vtab-btn-gardens" data-vtab="gardens">7. Gardens &amp; Plants</button>
           </div>
 
           <!-- TAB 1: PLOT / LAND SHAPE & SLOPE -->
@@ -941,6 +966,92 @@
               <a href="#vastu-finder" id="btnJumpToFinder" class="btn btn-primary" style="min-height:46px;">Test These Colours in the Room Finder ↓</a>
             </div>
           </div>
+          <!-- TAB 6: WHICH PHOTOS & WALL ART TO PLACE ON WHICH WALL -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-photos" aria-labelledby="vtab-btn-photos">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>🌊 North Wall (Water · Kuber) <span class="vastu-chip-tag good">Flow &amp; Prosperity</span></h3>
+                <p>Hang calm <strong>waterfall paintings</strong>, gently flowing rivers, lush green meadows, blue scenic art, or tasteful Kuber/prosperity symbols. Ensure water appears to flow <em>into</em> the home rather than out toward a door.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🙏 North-East Wall (Ishan) <span class="vastu-chip-tag good">Calm &amp; Sacred</span></h3>
+                <p>Ideal for sacred deities, peaceful <strong>meditation artwork</strong>, calm sunrise over clear water, or pure <strong>white lotus</strong> paintings that inspire clarity and stillness.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🌅 East Wall (Indra · Morning Sun) <span class="vastu-chip-tag good">Growth &amp; Energy</span></h3>
+                <p>Best wall for a <strong>rising sun painting</strong>, lush green bamboo forests, or <strong>seven running white horses</strong> (always running inward, never toward an exit door!). Also great for bright cheerful framed art.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🏔️ South &amp; South-West Wall (Earth) <span class="vastu-chip-tag note">Stability &amp; Bonding</span></h3>
+                <p>Place grounded, solid imagery: majestic <strong>mountain peaks</strong> (calm, no fierce storms), tall sturdy trees, and happy framed <strong>family portraits</strong> (especially in the South-West to encourage family unity and stability).</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🌇 West Wall (Varuna) <span class="vastu-chip-tag note">Calm &amp; Reflection</span></h3>
+                <p>Well suited to serene coastal horizons, gentle sunset landscapes, or neatly framed <strong>children's achievements and drawings</strong> in soft wood or muted gold frames.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🕊️ North-West Wall (Vayu) <span class="vastu-chip-tag good">Airy &amp; Light</span></h3>
+                <p>Choose airy sky scenes, peaceful flying white cranes/birds, or warm travel photographs that evoke pleasant movement without visual clutter.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🖼️ Room-Specific Photo Tips</h3>
+                <ul>
+                  <li><strong>Living Room:</strong> Warm smiling family portraits, welcoming nature landscapes, or serene botanical prints.</li>
+                  <li><strong>Master Bedroom:</strong> Paired, harmonious imagery (loving birds, calm florals, or Radha-Krishna) — avoid solitary/lonely figures.</li>
+                  <li><strong>Study / Home Office:</strong> Uplifting quotes, awards, green landscapes, or clear goal boards on North/East walls.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-warn">
+                <h3>⛔ Artwork &amp; Photos to Avoid <span class="vastu-chip-tag avoid">Skip These</span></h3>
+                <ul>
+                  <li>Avoid depictions of <strong>war, battles, violence, sinking ships</strong>, storms, or crying/sad faces.</li>
+                  <li>Avoid wild aggressive animals, stagnant murky water, dry/dead trees, or broken/stopped wall clocks.</li>
+                  <li>Keep frames dust-free, level, and undamaged; avoid hanging heavy art directly above the headboard if it feels oppressive.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 7: TYPES OF GARDENS & AUSPICIOUS PLANTS -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-gardens" aria-labelledby="vtab-btn-gardens">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>🌿 Front Lawn &amp; Courtyard Garden <span class="vastu-chip-tag good">North · East · NE</span></h3>
+                <p>Keep open lawn space, low soft grass, and seasonal flowering beds in the <strong>North, East, or North-East</strong>. A small clean birdbath or gentle water bowl adds freshness without blocking sunlight or airflow.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>🌱 Balcony, Kitchen &amp; Herb Garden <span class="vastu-chip-tag good">East · North · SE</span></h3>
+                <p>Grow everyday Indian herbs on sunlit sills or balconies — <strong>mint, coriander, curry leaf, lemongrass, basil, and medicinal aloe vera</strong> — in neat breathable terracotta or ceramic pots.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🌳 Tall Shade &amp; Rock Garden <span class="vastu-chip-tag note">South &amp; West Rear</span></h3>
+                <p>Place taller dense shade trees and heavier rock/stone features along the <strong>South and West boundary</strong>. Trees like <strong>neem, mango, coconut, or ashoka</strong> block harsh afternoon heat and ground the plot.</p>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>🪴 Terrace &amp; Rooftop Garden</h3>
+                <p>Arrange lightweight flowering pots and herbs toward the <strong>North &amp; East</strong>; place heavier planters, bamboo screens, and shaded pergola seating toward the <strong>South &amp; West</strong>. Ensure clean waterproofing and drainage sloping toward North/East.</p>
+              </div>
+              <div class="vastu-info-card highlight-green">
+                <h3>✅ Auspicious Plants &amp; Best Placement</h3>
+                <ul>
+                  <li><strong>Tulsi (Holy Basil):</strong> North, East, or North-East courtyard/balcony in a clean raised pot.</li>
+                  <li><strong>Money Plant:</strong> Indoors in North, North-East, or South-East — guide vines <strong>upward</strong>, not trailing onto the floor.</li>
+                  <li><strong>Lucky Bamboo &amp; Jade:</strong> East or South-East corner of living rooms and study desks.</li>
+                  <li><strong>Marigold &amp; Jasmine:</strong> Near the main entrance for natural fragrance and welcoming colour.</li>
+                  <li><strong>Snake Plant &amp; Peace Lily:</strong> Great indoor air-freshness companions for bright corners and bedrooms.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-warn">
+                <h3>⛔ Plants to Avoid Near Gate &amp; Indoors <span class="vastu-chip-tag avoid">Keep Away</span></h3>
+                <ul>
+                  <li>Avoid <strong>thorny cacti and prickly plants</strong> directly at the entrance or inside bedrooms.</li>
+                  <li>Avoid keeping <strong>bonsai trees</strong> indoors in traditional Vaastu (symbolically linked with stunted growth).</li>
+                  <li>Avoid milky-sap plants (like euphorbia/crown of thorns) and immediately remove <strong>dead, dried, or wilting</strong> leaves and pots.</li>
+                  <li>Never let heavy creepers choke or block the main entrance gate or front nameplate.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1050,7 +1161,7 @@
           <span id="comboActiveSummary" style="font-weight:700;font-size:0.9rem;color:var(--forest-dark);">Showing 10 Vaastu colour combinations</span>
           <div class="vastu-combo-strength">
             <label for="comboTintStrength">Preview Tint</label>
-            <input type="range" id="comboTintStrength" min="15" max="60" value="34" />
+            <input type="range" id="comboTintStrength" min="20" max="85" value="56" />
             <button type="button" id="comboToggleOrig" class="mini-btn" style="flex:0 0 auto;min-width:auto;min-height:36px;padding:4px 10px;font-size:0.76rem;">Show Original</button>
           </div>
         </div>
@@ -1581,7 +1692,9 @@
         { q: "Can I preview Vastu paint colours on my own room photo?", a: "Yes. Click 'Try This Vastu Colour on My Photo' in the finder above or 'Try in Studio' on any room card to open our free manual Photo Painting Studio with the selected Vastu shade pre-loaded — no login required." },
         { q: "Which plot shape is best for a house according to Vastu Shastra?", a: "Square (Chaturasra) and rectangular (Ayatakar, ideally up to a 1:2 length-to-width ratio) plots are considered best in Vastu Shastra because they promote balance, stability, and easy room zoning. Gau-Mukhi (narrower front, wider back) plots are also auspicious for residences, especially when facing North or East. Triangular, L-shaped, circular, or plots with missing North-East or South-West corners are generally avoided or balanced using light colours, mirrors, or plants." },
         { q: "What should be placed in the front and rear of a house as per Vastu?", a: "Keep the front of the house (ideally facing North, East, or North-East) clean, bright, and welcoming with more open setback, warm entrance lighting, a clear nameplate, and auspicious plants like Tulsi, marigold, jasmine, or money plant — avoiding thorny plants, electric poles, trash bins, or shoe clutter right at the gate. Keep the rear South and West sides structurally heavier with higher boundary walls and taller shade trees (like neem, mango, or coconut) to soften harsh afternoon heat." },
-        { q: "Which corner is best for water tank, kitchen, and cash locker in Vastu?", a: "Place underground water tanks, borewells, or indoor fountains in the North-East (Ishan) corner, and overhead water tanks in the South-West or West. Locate the kitchen and electrical appliances in the South-East (Agni) corner with the cook facing East. Position your cash locker or valuables almirah against the South or South-West wall so its door opens toward the North (Kuber direction)." }
+        { q: "Which corner is best for water tank, kitchen, and cash locker in Vastu?", a: "Place underground water tanks, borewells, or indoor fountains in the North-East (Ishan) corner, and overhead water tanks in the South-West or West. Locate the kitchen and electrical appliances in the South-East (Agni) corner with the cook facing East. Position your cash locker or valuables almirah against the South or South-West wall so its door opens toward the North (Kuber direction)." },
+        { q: "Which photos and paintings should be placed on which wall as per Vaastu?", a: "Hang calm waterfalls or green meadows on the North wall, sacred or meditative art on the North-East wall, a rising sun or seven running white horses (moving inward) on the East wall, mountain landscapes or happy family portraits on the South/South-West wall, and calm sunset or children's achievement frames on the West wall. Avoid paintings showing war, storms, sinking ships, sadness, or wild aggressive animals." },
+        { q: "Which gardens and plants are best for an Indian home as per Vaastu Shastra?", a: "Keep open lawns, flowering beds, Tulsi, marigold, jasmine, and small herbs in the North, East, or North-East, and grow taller shade trees (neem, mango, coconut, ashoka) along the South and West boundary. Indoors, money plants (trained upward), lucky bamboo, jade, snake plant, and peace lily work well. Avoid thorny cacti at the entrance, bonsai indoors, milky-sap plants, and dry/wilting foliage." }
       ];
       const faqWrap = document.getElementById("vastuFaqList");
       faqWrap.innerHTML = faqs.map((f, i) => `
@@ -1646,115 +1759,114 @@
       // =========================================================================
       const VASTU_ROOM_COMBOS = {
         living: [
-          { name: "Mint & Ivory Serenity", dir: "North", c: [["Soft Mint", "#DCEBE0"], ["Warm Ivory", "#F4EFE4"], ["Sage Trim", "#97AE99"]] },
-          { name: "Pistachio Daylight", dir: "North", c: [["Pistachio Mist", "#CFE0CE"], ["Alabaster", "#F6F3EB"], ["Soft Olive", "#A4B297"]] },
-          { name: "Morning Cream & Gold", dir: "East", c: [["Cream Silk", "#F4EEDB"], ["Pale Sunbeam", "#F2E4B5"], ["Teak Sand", "#D6BE9B"]] },
-          { name: "Sky Breeze Lounge", dir: "East", c: [["Soft Sky", "#CFE0EA"], ["Cotton White", "#F5F3EE"], ["Warm Oat", "#E6DAC6"]] },
-          { name: "Eucalyptus & Linen", dir: "North-East", c: [["Eucalyptus", "#C4D6C7"], ["Sacred Ivory", "#F7F3E7"], ["Pearl Grey", "#DDDAD2"]] },
-          { name: "Warm Sandstone Harmony", dir: "South", c: [["Sandstone", "#E6D7C0"], ["Soft Terracotta", "#C98569"], ["Cream", "#F4EFE6"]] },
-          { name: "Pearl & Pebble Calm", dir: "West", c: [["Pebble Grey", "#D6D3CB"], ["Pearl White", "#F4F2ED"], ["Powder Blue", "#C9DAE4"]] },
-          { name: "Honey Almond Welcome", dir: "South-East", c: [["Warm Almond", "#ECE0CD"], ["Soft Peach", "#EFCBB4"], ["Ivory", "#F6F2E9"]] },
-          { name: "Gentle Oat & Mint", dir: "North-West", c: [["Light Oat", "#EEE7DA"], ["Whisper Mint", "#DCE9DD"], ["Dove Grey", "#CFCBC3"]] },
-          { name: "Heritage Cream & Sage", dir: "North", c: [["Heritage Cream", "#F2EBDD"], ["Meadow Sage", "#B4C6B2"], ["Muted Clay", "#C7927A"]] }
+          { name: "Mint Leaf & Ivory", dir: "North", c: [["Fresh Mint", "#9EC8A8"], ["Warm Ivory", "#F5F0E3"], ["Forest Trim", "#3F6B50"]] },
+          { name: "Sky Blue Serenity", dir: "East", c: [["Clear Sky Blue", "#8EBAD9"], ["Cotton White", "#F4F2EC"], ["Slate Navy", "#496985"]] },
+          { name: "Butter Yellow Daylight", dir: "East", c: [["Sunlit Yellow", "#E7CC74"], ["Alabaster", "#F6F3EB"], ["Warm Ochre", "#B78B36"]] },
+          { name: "Sage Green Harmony", dir: "North-East", c: [["Botanical Sage", "#8FA88B"], ["Pearl Cream", "#F4EFE6"], ["Olive Accent", "#5B6F54"]] },
+          { name: "Warm Terracotta Earth", dir: "South", c: [["Soft Terracotta", "#C97D60"], ["Sandstone", "#E6D5BE"], ["Cream Trim", "#F5F0E6"]] },
+          { name: "Teal Aqua Calm", dir: "North", c: [["Aqua Mist", "#7AB4B2"], ["Snow Cream", "#F5F4EF"], ["Deep Teal", "#36696A"]] },
+          { name: "Lavender Breeze", dir: "North-West", c: [["Soft Lavender", "#B5A5C9"], ["Dove White", "#F4F2F6"], ["Plum Taupe", "#6E5E7E"]] },
+          { name: "Peach Glow Welcome", dir: "South-East", c: [["Warm Peach", "#E4A882"], ["Vanilla Cream", "#F7F1E6"], ["Burnt Clay", "#A86244"]] },
+          { name: "Pearl Grey Balance", dir: "West", c: [["Mist Blue-Grey", "#A4B2BC"], ["Warm White", "#F5F3EE"], ["Charcoal Hint", "#525E66"]] },
+          { name: "Pistachio & Gold", dir: "North-East", c: [["Pistachio Green", "#B2CB9A"], ["Soft Cream", "#F5F0E2"], ["Antique Gold", "#B9924A"]] }
         ],
         master: [
-          { name: "Terracotta Blush & Taupe", dir: "South-West", c: [["Terracotta Blush", "#CF967E"], ["Warm Taupe", "#D7C6B3"], ["Cream Silk", "#F3EDE2"]] },
-          { name: "Earthy Sand Sanctuary", dir: "South-West", c: [["Earthy Sand", "#D8C5AF"], ["Soft Ivory", "#F5F0E6"], ["Cocoa Hint", "#A88D77"]] },
-          { name: "Dusty Rose Retreat", dir: "South-West", c: [["Dusty Rose", "#D5ABA0"], ["Almond Milk", "#F1E8DC"], ["Warm Beige", "#DECBB6"]] },
-          { name: "Apricot Evening Calm", dir: "South", c: [["Soft Apricot", "#EBCBB4"], ["Warm White", "#F5F1E9"], ["Clay Accent", "#C78E74"]] },
-          { name: "Lavender Linen Rest", dir: "North-West", c: [["Misty Lavender", "#D8D1E0"], ["Dove Linen", "#E6E2DB"], ["Off-White", "#F4F2EE"]] },
-          { name: "Sage & Warm Cream", dir: "North", c: [["Restful Sage", "#C1CFC0"], ["Butter Ivory", "#F4EEE2"], ["Warm Wood", "#C7AF94"]] },
-          { name: "Caramel & Biscuit Suite", dir: "South-West", c: [["Biscuit Beige", "#E0CEB7"], ["Light Caramel", "#CAA584"], ["Silk White", "#F6F2EB"]] },
-          { name: "Petal Peach Comfort", dir: "South", c: [["Petal Peach", "#F0D3C0"], ["Soft Sand", "#E2D3C0"], ["Pearl Cream", "#F6F2EA"]] },
-          { name: "Warm Greige Serenity", dir: "West", c: [["Warm Greige", "#D6CEC2"], ["Cotton Cream", "#F4F0E7"], ["Muted Slate", "#9EA6AA"]] },
-          { name: "Sandalwood & Ivory", dir: "South-West", c: [["Sandalwood", "#E4D1B4"], ["Warm Ivory", "#F5F0E3"], ["Rosewood Hint", "#B88473"]] }
+          { name: "Terracotta Blush Suite", dir: "South-West", c: [["Terracotta Blush", "#C47F6B"], ["Warm Taupe", "#D8C6B2"], ["Cream Silk", "#F5EFE4"]] },
+          { name: "Dusty Rose & Ivory", dir: "South-West", c: [["Dusty Rose", "#C98F89"], ["Almond Milk", "#F2E9DE"], ["Mauve Clay", "#8F5F5B"]] },
+          { name: "Earthy Sand & Cocoa", dir: "South-West", c: [["Warm Sand", "#C9AE8F"], ["Soft Ivory", "#F5F0E6"], ["Deep Walnut", "#785C46"]] },
+          { name: "Soft Lavender Rest", dir: "North-West", c: [["Lavender Mist", "#B3A4C8"], ["Pearl White", "#F5F3F7"], ["Soft Violet", "#76638E"]] },
+          { name: "Restful Sage Green", dir: "North", c: [["Calm Sage", "#93AE92"], ["Warm Cream", "#F4EEE3"], ["Pine Trim", "#4B664C"]] },
+          { name: "Apricot Evening Glow", dir: "South", c: [["Soft Apricot", "#E2A681"], ["Linen White", "#F5F1E9"], ["Copper Clay", "#A46342"]] },
+          { name: "Powder Blue Calm", dir: "West", c: [["Powder Blue", "#96B5CB"], ["Cotton Cream", "#F4F2ED"], ["Steel Blue", "#4C6A80"]] },
+          { name: "Muted Coral Warmth", dir: "South", c: [["Muted Coral", "#D48872"], ["Biscuit", "#E6D7C3"], ["Ivory", "#F6F2EB"]] },
+          { name: "Warm Greige Retreat", dir: "West", c: [["Warm Greige", "#B6AEA1"], ["Paper Cream", "#F5F2EB"], ["Stone Brown", "#6F685D"]] },
+          { name: "Golden Sandalwood", dir: "South-West", c: [["Sandalwood", "#D4B684"], ["Warm Ivory", "#F5F0E3"], ["Teak Accent", "#8E6C42"]] }
         ],
         kids: [
-          { name: "Sky Blue & Cotton", dir: "West", c: [["Pastel Sky", "#C8DDE9"], ["Cotton White", "#F4F1EA"], ["Gentle Peach", "#F0D1BC"]] },
-          { name: "Fresh Mint Study", dir: "North", c: [["Mint Leaf", "#D0E5D5"], ["Crisp Cream", "#F5F1E6"], ["Soft Sage", "#A8C3AD"]] },
-          { name: "Aqua & Cloud White", dir: "North", c: [["Pale Aqua", "#CCE4E3"], ["Cloud White", "#F4F3EF"], ["Butter Hint", "#F3E4B8"]] },
-          { name: "Lilac Dream Mist", dir: "North-West", c: [["Lilac Mist", "#DCD5E7"], ["Airy White", "#F3F1ED"], ["Powder Blue", "#CFE0EB"]] },
-          { name: "Buttercream Joy", dir: "East", c: [["Butter Cream", "#F4E8C3"], ["Warm White", "#F8F5ED"], ["Leaf Green", "#C2DAC2"]] },
-          { name: "Soft Peach Play", dir: "South-East", c: [["Soft Peach", "#F2D4BE"], ["Ivory", "#F6F2E9"], ["Sky Accent", "#CBE0EC"]] },
-          { name: "Pistachio Wonder", dir: "North", c: [["Pistachio", "#D3E3CE"], ["Milk White", "#F5F2EB"], ["Warm Oat", "#E6D9C5"]] },
-          { name: "Breeze Blue & Grey", dir: "West", c: [["Breeze Blue", "#CEDFE9"], ["Soft Pearl", "#F2F0EC"], ["Dove Grey", "#D5D4D0"]] },
-          { name: "Lemon Cream Calm", dir: "East", c: [["Pale Lemon", "#F5E9C2"], ["Alabaster", "#F7F4EC"], ["Mint Accent", "#CEE2D2"]] },
-          { name: "Blush Cloud Corner", dir: "North-West", c: [["Soft Blush", "#EED6D0"], ["Warm Cotton", "#F6F2EC"], ["Sage Note", "#C4D5C5"]] }
+          { name: "Sky Blue Explorer", dir: "West", c: [["Cheerful Sky", "#7FB4DC"], ["Cotton White", "#F4F2EC"], ["Peach Accent", "#E5A580"]] },
+          { name: "Mint Leaf Study", dir: "North", c: [["Fresh Mint", "#8AC4A0"], ["Crisp Cream", "#F5F1E6"], ["Teal Pop", "#3E7C6B"]] },
+          { name: "Sunshine Lemon Joy", dir: "East", c: [["Sunny Lemon", "#EBD06D"], ["Warm White", "#F8F6EE"], ["Soft Sky", "#8BBAD9"]] },
+          { name: "Lilac Cloud Dream", dir: "North-West", c: [["Pastel Lilac", "#BBA8D6"], ["Airy White", "#F4F2F8"], ["Plum Soft", "#796499"]] },
+          { name: "Aqua Wave Play", dir: "North", c: [["Bright Aqua", "#7AC4C1"], ["Cloud White", "#F4F6F5"], ["Butter Yellow", "#EBD17C"]] },
+          { name: "Peach Blossom", dir: "South-East", c: [["Blossom Peach", "#ECA588"], ["Ivory", "#F7F2EA"], ["Sage Leaf", "#8FAE8F"]] },
+          { name: "Pistachio Garden", dir: "North", c: [["Pistachio Green", "#A4CA8C"], ["Milk White", "#F6F4EC"], ["Honey Ochre", "#C99F4C"]] },
+          { name: "Soft Berry Blush", dir: "North-West", c: [["Petal Pink", "#E0A6B4"], ["Warm Cotton", "#F7F2F4"], ["Dove Grey", "#9E9AA3"]] },
+          { name: "Periwinkle Calm", dir: "West", c: [["Periwinkle", "#9AAFD9"], ["Pearl White", "#F4F5F9"], ["Warm Sand", "#D9C3A3"]] },
+          { name: "Sage & Marigold", dir: "East", c: [["Soft Sage", "#9CB89B"], ["Cream", "#F6F2E8"], ["Marigold", "#E2A84B"]] }
         ],
         kitchen: [
-          { name: "Saffron Cream & Ivory", dir: "South-East", c: [["Saffron Cream", "#F5E2C3"], ["Crisp Ivory", "#F7F3EA"], ["Warm Oak", "#D4B692"]] },
-          { name: "Soft Peach Glow", dir: "South-East", c: [["Peach Glow", "#EFC8B1"], ["Warm White", "#F6F2EA"], ["Light Clay", "#CE8E70"]] },
-          { name: "Butter Yellow Bright", dir: "South-East", c: [["Butter Yellow", "#F4E4B4"], ["Porcelain Cream", "#F7F4EC"], ["Sandstone", "#DFCBB0"]] },
-          { name: "Honey Apricot Warmth", dir: "East", c: [["Soft Apricot", "#F0D1BA"], ["Vanilla Cream", "#F6F0E3"], ["Brass Tan", "#CFA87A"]] },
-          { name: "Terracotta & Cream", dir: "South-East", c: [["Light Terracotta", "#D89A7E"], ["Cream Tile", "#F4EFE4"], ["Warm Linen", "#E5D8C5"]] },
-          { name: "Pale Turmeric Energy", dir: "South-East", c: [["Pale Turmeric", "#F2DC9F"], ["Ivory White", "#F8F5EE"], ["Oat Beige", "#E1D3BE"]] },
-          { name: "Greige & Soft Peach", dir: "North-West", c: [["Light Greige", "#DED8CD"], ["Soft Peach", "#EECAB4"], ["Warm White", "#F5F2EC"]] },
-          { name: "Coral Mist Kitchen", dir: "South-East", c: [["Soft Coral", "#EBBBA6"], ["Ivory", "#F6F2E9"], ["Almond", "#E5D6C2"]] },
-          { name: "Vanilla & Pistachio", dir: "East", c: [["Vanilla", "#F4ECD8"], ["Pistachio Hint", "#D4E2D1"], ["Teak Trim", "#C9A984"]] },
-          { name: "Warm Biscuit Classic", dir: "South-East", c: [["Warm Biscuit", "#E8D5BC"], ["Cream", "#F5F1E8"], ["Terracotta Line", "#C98567"]] }
+          { name: "Saffron Gold Energy", dir: "South-East", c: [["Saffron Gold", "#E5B460"], ["Crisp Ivory", "#F7F3EA"], ["Warm Oak", "#9D6E3E"]] },
+          { name: "Soft Peach Agni", dir: "South-East", c: [["Peach Glow", "#E59E79"], ["Warm White", "#F6F2EA"], ["Terracotta", "#AD5D40"]] },
+          { name: "Butter Yellow Bright", dir: "South-East", c: [["Butter Yellow", "#E9D06F"], ["Porcelain Cream", "#F7F4EC"], ["Olive Trim", "#7F8756"]] },
+          { name: "Terracotta Clay", dir: "South-East", c: [["Warm Terracotta", "#CC7D5E"], ["Cream Tile", "#F4EFE4"], ["Tan Granite", "#A6876A"]] },
+          { name: "Apricot Morning", dir: "East", c: [["Bright Apricot", "#E8AE7B"], ["Vanilla Cream", "#F6F0E3"], ["Brass Accent", "#B48341"]] },
+          { name: "Turmeric Warmth", dir: "South-East", c: [["Turmeric Mist", "#DFBE5A"], ["Ivory White", "#F8F5EE"], ["Clay Spice", "#A8694B"]] },
+          { name: "Coral Peach Fresh", dir: "South-East", c: [["Soft Coral", "#DF8E78"], ["Ivory", "#F6F2E9"], ["Sage Herb", "#849E82"]] },
+          { name: "Pistachio & Cream", dir: "East", c: [["Fresh Pistachio", "#A9C48E"], ["Vanilla", "#F6F1E4"], ["Teak Trim", "#9C734B"]] },
+          { name: "Light Greige & Peach", dir: "North-West", c: [["Warm Greige", "#BDB5A6"], ["Soft Peach", "#E7A885"], ["White", "#F6F4F0"]] },
+          { name: "Honey Ochre Classic", dir: "South-East", c: [["Honey Ochre", "#D9A85B"], ["Cream", "#F5F1E8"], ["Cinnamon", "#9E5E3D"]] }
         ],
         pooja: [
-          { name: "Sacred Ivory & Gold", dir: "North-East", c: [["Sacred Ivory", "#F7F3E7"], ["Soft Turmeric", "#F3DF9E"], ["Sandalwood", "#EBD9BA"]] },
-          { name: "Temple Cream Serenity", dir: "North-East", c: [["Temple Cream", "#F5EEDB"], ["Golden Mist", "#F0DAA0"], ["Warm White", "#F9F6F0"]] },
-          { name: "Sandalwood Sanctuary", dir: "North-East", c: [["Pale Sandalwood", "#EFE0C3"], ["Pure Ivory", "#F7F4EC"], ["Lotus Peach", "#EDD0BA"]] },
-          { name: "Pale Lemon Morning", dir: "East", c: [["Pale Lemon", "#F6E7B8"], ["Chalk White", "#F8F6F1"], ["Warm Beige", "#E8DAC2"]] },
-          { name: "Soft Marigold Niche", dir: "East", c: [["Soft Marigold", "#F2CE8A"], ["Sacred Cream", "#F6F1E5"], ["Light Teak", "#CDA981"]] },
-          { name: "Jasmine White Pure", dir: "North-East", c: [["Jasmine White", "#F8F5EE"], ["Warm Linen", "#EFE8DA"], ["Pale Gold", "#EBD399"]] },
-          { name: "Kesar & Pearl Glow", dir: "East", c: [["Soft Kesar", "#F3D8A8"], ["Pearl Cream", "#F7F3EA"], ["Sandal Beige", "#E4D1B5"]] },
-          { name: "Lotus Blush Calm", dir: "North-East", c: [["Lotus Blush", "#F2DDD3"], ["Ivory", "#F7F4EC"], ["Soft Gold", "#E9D19E"]] },
-          { name: "Turmeric & Alabaster", dir: "North-East", c: [["Turmeric Mist", "#F4E3AE"], ["Alabaster", "#F6F3EC"], ["Warm Stone", "#DFD2BE"]] },
-          { name: "Morning Dawn Ivory", dir: "East", c: [["Dawn Ivory", "#F5EFE0"], ["Soft Peach Hint", "#F0D3BC"], ["Pure White", "#FAF8F3"]] }
+          { name: "Turmeric & Sacred Ivory", dir: "North-East", c: [["Soft Turmeric", "#E7C55D"], ["Sacred Ivory", "#F8F4E8"], ["Sandalwood", "#C49D6A"]] },
+          { name: "Kesar Gold Sanctum", dir: "East", c: [["Kesar Gold", "#E5B15A"], ["Temple Cream", "#F6F0E0"], ["Deep Brass", "#9D7336"]] },
+          { name: "Sandalwood Peace", dir: "North-East", c: [["Sandalwood", "#D6BA8D"], ["Pure Ivory", "#F8F5ED"], ["Lotus Peach", "#E2AA88"]] },
+          { name: "Lotus Blush Serenity", dir: "North-East", c: [["Lotus Pink", "#DFB1A8"], ["Ivory", "#F7F4EC"], ["Soft Gold", "#C9A154"]] },
+          { name: "Marigold Glow Niche", dir: "East", c: [["Marigold", "#E8AE55"], ["Sacred Cream", "#F6F1E5"], ["Teakwood", "#93683E"]] },
+          { name: "Pale Lemon Dawn", dir: "East", c: [["Lemon Cream", "#ECD87F"], ["Chalk White", "#F8F6F1"], ["Warm Beige", "#C9B08A"]] },
+          { name: "Sky Lotus Quiet", dir: "North-East", c: [["Whisper Sky", "#B0CCE0"], ["Jasmine White", "#F8F6F0"], ["Gold Hint", "#CCAB62"]] },
+          { name: "Mint Tulsi Calm", dir: "North-East", c: [["Tulsi Mint", "#B4D1B8"], ["Pure Ivory", "#F8F5ED"], ["Sandal Trim", "#C6A678"]] },
+          { name: "Amber Peach Blessing", dir: "East", c: [["Amber Peach", "#E5B285"], ["Alabaster", "#F6F3EC"], ["Brass Gold", "#A67C3D"]] },
+          { name: "Champagne & Cream", dir: "North-East", c: [["Champagne", "#DEC99A"], ["Pure White", "#FAF8F3"], ["Muted Clay", "#B9886A"]] }
         ],
         study: [
-          { name: "Focus Sage & Cream", dir: "North-East", c: [["Focus Sage", "#C8D7C8"], ["Quiet Cream", "#F3EFE5"], ["Sky Slate", "#CCD9E2"]] },
-          { name: "Clear Mint Desk", dir: "North", c: [["Mint Grey", "#D2DED5"], ["Linen White", "#F4F2EC"], ["Eucalyptus", "#B2C4B5"]] },
-          { name: "Pale Sky Clarity", dir: "North-East", c: [["Pale Sky", "#CDDCE6"], ["Warm White", "#F5F3EE"], ["Soft Sand", "#E2D6C5"]] },
-          { name: "Sunlit Cream Focus", dir: "East", c: [["Sunlit Cream", "#F3EBD3"], ["Gentle Olive", "#BFCAB4"], ["Ivory", "#F7F4EC"]] },
-          { name: "Pistachio Study Nook", dir: "North", c: [["Soft Pistachio", "#D4E1D0"], ["Cotton Cream", "#F5F2EA"], ["Taupe Hint", "#CFC2B2"]] },
-          { name: "Dusty Blue & Oat", dir: "West", c: [["Dusty Blue", "#C6D3DC"], ["Warm Oat", "#EFE8DC"], ["Pearl", "#F6F4EF"]] },
-          { name: "Botanical Sage Calm", dir: "North-East", c: [["Botanical Sage", "#BCCBB9"], ["Warm Ivory", "#F4F0E6"], ["Teak", "#C2A17E"]] },
-          { name: "Soft Aqua Library", dir: "North", c: [["Soft Aqua", "#CBE0DF"], ["Alabaster", "#F5F2EC"], ["Stone Grey", "#CFCBC4"]] },
-          { name: "Warm Linen Scholar", dir: "East", c: [["Warm Linen", "#ECE4D6"], ["Pale Yellow", "#F2E5BC"], ["Sage Note", "#BDCCB9"]] },
-          { name: "Misty Grey-Green", dir: "West", c: [["Grey-Green", "#CFD8D0"], ["Paper White", "#F5F4F0"], ["Soft Clay", "#CEA08C"]] }
+          { name: "Focus Sage Green", dir: "North-East", c: [["Focus Sage", "#8BA98C"], ["Quiet Cream", "#F3EFE5"], ["Deep Forest", "#3B5E46"]] },
+          { name: "Clear Sky Blue", dir: "North-East", c: [["Clear Sky", "#85B2D4"], ["Warm White", "#F5F3EE"], ["Navy Slate", "#466580"]] },
+          { name: "Fresh Mint Clarity", dir: "North", c: [["Mint Green", "#96C4A8"], ["Linen White", "#F4F2EC"], ["Eucalyptus", "#57816A"]] },
+          { name: "Sunlit Cream & Gold", dir: "East", c: [["Warm Butter", "#E4CC7E"], ["Ivory", "#F7F4EC"], ["Olive Wood", "#7C7B52"]] },
+          { name: "Soft Aqua Focus", dir: "North", c: [["Soft Aqua", "#7FB9B6"], ["Alabaster", "#F5F2EC"], ["Deep Teal", "#386B6B"]] },
+          { name: "Dusty Blue Library", dir: "West", c: [["Dusty Blue", "#8CA5BA"], ["Warm Oat", "#EFE8DC"], ["Charcoal Slate", "#4E606E"]] },
+          { name: "Pistachio Desk", dir: "North", c: [["Pistachio", "#A9C692"], ["Cotton Cream", "#F5F2EA"], ["Taupe", "#8D7F6F"]] },
+          { name: "Lavender Calm", dir: "North-West", c: [["Soft Lavender", "#B1A3C6"], ["Paper White", "#F5F4F7"], ["Grey Plum", "#6C607E"]] },
+          { name: "Botanical Olive", dir: "East", c: [["Light Olive", "#9EAD82"], ["Warm Ivory", "#F4F0E6"], ["Teak", "#8C6946"]] },
+          { name: "Warm Sand & Slate", dir: "West", c: [["Warm Sand", "#CCB79B"], ["Crisp White", "#F5F3EE"], ["Soft Slate", "#64737E"]] }
         ],
         dining: [
-          { name: "Peach Cream Gatherings", dir: "East", c: [["Peach Cream", "#EED0BA"], ["Ivory Linen", "#F4EFE4"], ["Fresh Sage", "#B9C9B6"]] },
-          { name: "Warm Biscuit Feast", dir: "West", c: [["Biscuit Beige", "#E4D5C1"], ["Soft Cream", "#F3EEE4"], ["Muted Clay", "#C88970"]] },
-          { name: "Light Oat & Green", dir: "North-West", c: [["Light Oat", "#F0E9DC"], ["Green Mist", "#CFE0D1"], ["Warm Sand", "#DFCEBA"]] },
-          { name: "Terracotta Peach Warm", dir: "East", c: [["Terracotta Peach", "#E4BEA5"], ["Warm Cream", "#F4ECE0"], ["Olive Mist", "#BFCAB7"]] },
-          { name: "Apricot Evening Table", dir: "East", c: [["Soft Apricot", "#F0D1B8"], ["Chalk Cream", "#F6F2E9"], ["Teak Gold", "#CFA87C"]] },
-          { name: "Sage Wainscot Classic", dir: "North", c: [["Soft Sage", "#C5D4C3"], ["Warm Ivory", "#F5F0E5"], ["Soft Peach", "#ECCCB7"]] },
-          { name: "Sandstone & Ivory", dir: "South", c: [["Sandstone", "#E3D3BC"], ["Pure Ivory", "#F5F1E8"], ["Coral Hint", "#DC9B82"]] },
-          { name: "Honey Cream Cheer", dir: "East", c: [["Honey Cream", "#F2E3BF"], ["Warm White", "#F6F3EB"], ["Sage Accent", "#B5C6B3"]] },
-          { name: "Blush Clay Dining", dir: "West", c: [["Blush Clay", "#DFBEB1"], ["Linen Cream", "#F4EEE4"], ["Soft Taupe", "#C9B8A5"]] },
-          { name: "Pearl & Soft Blue", dir: "West", c: [["Soft Powder Blue", "#CEDCE5"], ["Warm Pearl", "#F3F0EA"], ["Biscuit Trim", "#E0D1BC"]] }
+          { name: "Peach Cream Feast", dir: "East", c: [["Warm Peach", "#E4A682"], ["Ivory Linen", "#F4EFE4"], ["Sage Trim", "#7F9B7D"]] },
+          { name: "Terracotta Clay", dir: "East", c: [["Soft Terracotta", "#C98263"], ["Warm Cream", "#F4ECE0"], ["Olive Leaf", "#7E8E68"]] },
+          { name: "Honey Yellow Cheer", dir: "East", c: [["Honey Yellow", "#E7CA6C"], ["Warm White", "#F6F3EB"], ["Teak Gold", "#A88142"]] },
+          { name: "Fresh Sage Dining", dir: "North", c: [["Fresh Sage", "#93AE91"], ["Warm Ivory", "#F5F0E5"], ["Soft Peach", "#E0A888"]] },
+          { name: "Blush Rose Gathering", dir: "West", c: [["Blush Clay", "#CF9288"], ["Linen Cream", "#F4EEE4"], ["Warm Taupe", "#8F7C6B"]] },
+          { name: "Apricot Evening", dir: "East", c: [["Apricot Glow", "#E7AF80"], ["Chalk Cream", "#F6F2E9"], ["Copper", "#A46340"]] },
+          { name: "Mint Mist Brunch", dir: "North-West", c: [["Mint Mist", "#9CC6AA"], ["Light Oat", "#F0E9DC"], ["Deep Sage", "#4E745B"]] },
+          { name: "Sandstone & Coral", dir: "South", c: [["Muted Coral", "#D68A72"], ["Sandstone", "#E3D3BC"], ["Pure Ivory", "#F5F1E8"]] },
+          { name: "Powder Blue Table", dir: "West", c: [["Powder Blue", "#92B4CC"], ["Warm Pearl", "#F3F0EA"], ["Biscuit Trim", "#BFA486"]] },
+          { name: "Golden Biscuit", dir: "West", c: [["Warm Biscuit", "#CFB28F"], ["Soft Cream", "#F4EFE6"], ["Sienna", "#9B6042"]] }
         ],
         exterior: [
-          { name: "Ivory & Pistachio Sage", dir: "North", c: [["Bright Off-White", "#F3F0E8"], ["Pistachio Sage", "#CBD8C6"], ["Sage Trim", "#8DA18F"]] },
-          { name: "Sunlit Ivory & Terracotta", dir: "East", c: [["Sunlit Ivory", "#F5F0E3"], ["Sandstone", "#E2D1B8"], ["Terracotta Trim", "#BA6F52"]] },
-          { name: "Cream Stucco & Clay", dir: "South", c: [["Warm Cream", "#EFE7D8"], ["Clay Beige", "#D6BE9F"], ["Deep Terracotta", "#B25E44"]] },
-          { name: "Pearl & Pebble Facade", dir: "West", c: [["Pearl White", "#F2EFEA"], ["Pebble Grey", "#C8C6C0"], ["Warm Slate", "#747976"]] },
-          { name: "Mint Breeze Bungalow", dir: "North", c: [["Mint White", "#EBF1EA"], ["Light Sage", "#B8CBB8"], ["Warm Stone", "#D6CCB9"]] },
-          { name: "Butter Ivory Elevation", dir: "East", c: [["Butter Ivory", "#F5ECCD"], ["Almond Stone", "#DFCEB4"], ["Earthy Brick", "#BC7658"]] },
-          { name: "Classic Sandal & Teak", dir: "South-West", c: [["Sandal Cream", "#EDE2CE"], ["Taupe Band", "#C5B49D"], ["Rust Terracotta", "#B46A4D"]] },
-          { name: "Sky Whisper Villa", dir: "North-East", c: [["Off-White", "#F4F2EC"], ["Pale Sky Panel", "#CCDCE5"], ["Warm Beige", "#DDD0BE"]] },
-          { name: "Soft Peach Porch", dir: "South-East", c: [["Warm Peach Cream", "#F0D5BE"], ["Ivory", "#F6F2E9"], ["Clay Border", "#C48165"]] },
-          { name: "Linen & Dove Duplex", dir: "North-West", c: [["Linen Cream", "#F2ECE0"], ["Dove Grey", "#CFCBC3"], ["Soft Sage", "#9FB29E"]] }
+          { name: "Pistachio Sage Villa", dir: "North", c: [["Pistachio Sage", "#9EB896"], ["Off-White", "#F4F1E9"], ["Forest Band", "#4C6A4A"]] },
+          { name: "Terracotta & Ivory", dir: "East", c: [["Warm Terracotta", "#C47252"], ["Sunlit Ivory", "#F5F0E3"], ["Sandstone", "#D8C1A0"]] },
+          { name: "Sky Blue & Pearl", dir: "North-East", c: [["Soft Sky Blue", "#8EB6D1"], ["Pearl White", "#F4F3EE"], ["Slate Trim", "#536E82"]] },
+          { name: "Butter Yellow Classic", dir: "East", c: [["Butter Yellow", "#E5CA78"], ["Crisp Cream", "#F6F2E8"], ["Brick Trim", "#A66346"]] },
+          { name: "Mint Breeze Bungalow", dir: "North", c: [["Mint Green", "#96BFAA"], ["Alabaster", "#F4F3EE"], ["Deep Sage", "#4C705F"]] },
+          { name: "Sandstone & Clay", dir: "South", c: [["Clay Beige", "#C9A882"], ["Warm Cream", "#EFE7D8"], ["Rust Band", "#9E533B"]] },
+          { name: "Pebble Blue-Grey", dir: "West", c: [["Blue-Grey", "#9BA7B0"], ["Pearl White", "#F3F1EC"], ["Warm Slate", "#586269"]] },
+          { name: "Peach Porch Welcome", dir: "South-East", c: [["Warm Peach", "#DFA07B"], ["Ivory", "#F6F2E9"], ["Terracotta", "#A85E42"]] },
+          { name: "Olive Stone Duplex", dir: "South-West", c: [["Warm Olive", "#9EA884"], ["Cream Stucco", "#F2EBDD"], ["Bronze Trim", "#705D42"]] },
+          { name: "Sandalwood & Rust", dir: "South-West", c: [["Sandalwood", "#CFAF84"], ["Linen White", "#F4EFE4"], ["Deep Clay", "#9C5A40"]] }
         ],
         balcony: [
-          { name: "Ivory, Mint & Terracotta", dir: "East", c: [["Soft Ivory", "#F5F0E4"], ["Pale Mint", "#D3E4D6"], ["Light Terracotta", "#CF8D72"]] },
-          { name: "Morning White & Sage", dir: "North-East", c: [["Morning White", "#F6F4EE"], ["Garden Sage", "#BDCEBC"], ["Warm Cane", "#D9C3A3"]] },
-          { name: "Sunlit Cream & Clay", dir: "East", c: [["Sunlit Cream", "#F4ECDA"], ["Clay Pot", "#CB8A6E"], ["Olive Leaf", "#A6B59C"]] },
-          { name: "Sky Breeze Veranda", dir: "North", c: [["Soft Sky", "#CFE0EA"], ["Crisp White", "#F6F4F0"], ["Light Sand", "#E2D5C2"]] },
-          { name: "Pistachio Patio Calm", dir: "North", c: [["Pistachio", "#CFE0CE"], ["Alabaster", "#F6F2E9"], ["Stone Tan", "#D4C2AA"]] },
-          { name: "Peach Dawn Balcony", dir: "South-East", c: [["Soft Peach", "#F0D3BC"], ["Ivory", "#F6F2E9"], ["Terracotta Rim", "#C47E62"]] },
-          { name: "Lemon Cream Retreat", dir: "East", c: [["Pale Lemon", "#F5E7BC"], ["Warm White", "#F7F4EC"], ["Mint Pot", "#CBE0CE"]] },
-          { name: "Oat & Eucalyptus", dir: "North-West", c: [["Light Oat", "#EFE7DA"], ["Eucalyptus", "#C2D3C4"], ["Warm Grey", "#CFCBC4"]] },
-          { name: "Sandalwood & Greenery", dir: "South", c: [["Sandal Beige", "#E7D7C0"], ["Soft Cream", "#F4EFE5"], ["Muted Brick", "#C27F64"]] },
-          { name: "Pearl & Soft Aqua", dir: "West", c: [["Pearl White", "#F3F1EC"], ["Soft Aqua", "#CCE2E2"], ["Teak Trim", "#C9A882"]] }
+          { name: "Pale Mint & Terracotta", dir: "East", c: [["Pale Mint", "#95C3A2"], ["Soft Ivory", "#F5F0E4"], ["Terracotta", "#C47555"]] },
+          { name: "Sky Breeze Veranda", dir: "North", c: [["Clear Sky", "#8BB9D8"], ["Crisp White", "#F6F4F0"], ["Teak Sand", "#BA9C76"]] },
+          { name: "Sunlit Marigold Pot", dir: "East", c: [["Marigold Cream", "#E5C46E"], ["Warm White", "#F7F4EC"], ["Leaf Green", "#6C9166"]] },
+          { name: "Garden Sage Retreat", dir: "North-East", c: [["Garden Sage", "#8FA98B"], ["Morning White", "#F6F4EE"], ["Cane Tan", "#BD9A72"]] },
+          { name: "Peach Dawn Balcony", dir: "South-East", c: [["Soft Peach", "#E4A380"], ["Ivory", "#F6F2E9"], ["Clay Rim", "#AE6144"]] },
+          { name: "Aqua Mist Lounge", dir: "North", c: [["Soft Aqua", "#7DB8B6"], ["Pearl White", "#F3F5F4"], ["Sandstone", "#C9B396"]] },
+          { name: "Pistachio Patio", dir: "North", c: [["Pistachio", "#A9C894"], ["Alabaster", "#F6F2E9"], ["Olive Brown", "#7E7A56"]] },
+          { name: "Lavender Evening", dir: "North-West", c: [["Soft Lavender", "#B5A5C8"], ["Light Oat", "#F3F0F4"], ["Sage Note", "#8AA18B"]] },
+          { name: "Coral & Ivory Deck", dir: "South", c: [["Muted Coral", "#D48870"], ["Warm Cream", "#F4EFE5"], ["Terracotta", "#A45940"]] },
+          { name: "Sandalwood & Greenery", dir: "West", c: [["Sandal Beige", "#CEB18C"], ["Soft Cream", "#F4EFE5"], ["Deep Green", "#4D7053"]] }
         ]
       };
-
       const comboTabsEl = document.getElementById("comboRoomTabs");
       const comboGridEl = document.getElementById("vastuComboGrid");
       const comboSummaryEl = document.getElementById("comboActiveSummary");
@@ -1796,11 +1908,13 @@
           });
           const copyStr = `${r.shortTitle} (${item.name}): ${m1[0]} ${m1[1]}, ${m2[0]} ${m2[1]}, ${m3[0]} ${m3[1]}`;
           return `
-            <article class="vastu-combo-card">
+            <article class="vastu-combo-card" style="border-color:${m1[1]};">
+              <div class="vastu-combo-accent-bar" style="background:linear-gradient(90deg, ${m1[1]} 0%, ${m1[1]} 45%, ${m2[1]} 45%, ${m2[1]} 78%, ${m3[1]} 78%, ${m3[1]} 100%);"></div>
               <div class="vastu-combo-media">
                 <img src="${r.img}" alt="${HP.escapeHtml(r.shortTitle)} preview tinted with ${HP.escapeHtml(item.name)} (${m1[1]})" ${HP.imgDimAttrs(r.img)} loading="lazy" decoding="async" />
-                <div class="vastu-combo-tint" style="background:${m1[1]};"></div>
-                <span class="vastu-combo-badge">#${idx + 1} · ${HP.escapeHtml(r.shortTitle)}</span>
+                <div class="vastu-combo-tint" style="background:linear-gradient(135deg, ${m1[1]} 0%, ${m2[1]} 100%);"></div>
+                <div class="vastu-combo-tint-soft" style="background:${m1[1]};"></div>
+                <span class="vastu-combo-badge" style="background:${m3[1]};color:${HP.contrastText(m3[1])};box-shadow:0 2px 8px rgba(0,0,0,0.22);">#${idx + 1} · ${HP.escapeHtml(r.shortTitle)}</span>
                 <span class="vastu-combo-dir">${HP.escapeHtml(item.dir)}</span>
               </div>
               <div class="vastu-combo-body">
