@@ -661,6 +661,73 @@
       .vastu-combo-footer .btn { min-height: 44px; }
       .vastu-combo-sw { min-height: 44px; }
     }
+    /* Wall Art & Garden Photo Showcase Figures + Print Styles */
+    .vastu-photo-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 720px) {
+      .vastu-photo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    .vastu-photo-fig {
+      margin: 0;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .vastu-photo-fig img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .vastu-photo-fig figcaption {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-white);
+    }
+    .vastu-photo-fig figcaption strong {
+      display: block;
+      color: var(--forest-dark);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+    .vastu-compass-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      color: var(--forest-dark);
+      font-weight: 600;
+    }
+    .vastu-compass-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    @media print {
+      #site-header, #site-footer, .vastu-guide-tabs, .vastu-combo-toolbar, #vastu-finder, #room-combos-gallery, .cta-banner, .vastu-no-print { display: none !important; }
+      .vastu-guide-panel { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+      body { background: #fff !important; }
+      .vastu-guide-shell { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -760,10 +827,17 @@
         <div class="section-header mb-3">
           <span class="eyebrow">Plots, Layout &amp; Placement</span>
           <h2>Complete Indian Vastu Shastra Guide for Homes</h2>
-          <p class="lead mb-0">Switch between the 7 tabs below to explore traditional Indian Vaastu principles covering plot shapes &amp; slopes, front &amp; rear layout, the 9-zone room grid, corner placement, Panchabhuta colours, wall photos &amp; artwork, and gardens &amp; plants.</p>
+          <p class="lead mb-0">Switch between the 8 tabs below for complete Indian Vaastu Shastra guidance — plot shape &amp; slope, front &amp; rear layout, 9-zone room grid, corner placement, Panchabhuta colours, wall photos &amp; art, gardens &amp; plants, and practical zero-demolition remedies.</p>
         </div>
 
         <div class="vastu-guide-shell">
+          <div class="vastu-compass-strip" aria-label="Quick Vaastu direction legend">
+            <span>NE · Ishan (Water / Pooja)</span>
+            <span>E · Indra (Morning Sun / Entry)</span>
+            <span>SE · Agni (Fire / Kitchen)</span>
+            <span>SW · Nairutya (Earth / Master)</span>
+            <span>N · Kuber (Wealth / Living)</span>
+          </div>
           <div class="vastu-guide-tabs" role="tablist" aria-label="Complete Indian Vastu Shastra Guide sections">
             <button type="button" class="vastu-guide-tab active" role="tab" aria-selected="true" aria-controls="vtab-plot" id="vtab-btn-plot" data-vtab="plot">1. Plot Shape &amp; Slope</button>
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-frontrear" id="vtab-btn-frontrear" data-vtab="frontrear">2. Front &amp; Rear</button>
@@ -772,6 +846,7 @@
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-colours" id="vtab-btn-colours" data-vtab="colours">5. Panchabhuta Colours</button>
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-photos" id="vtab-btn-photos" data-vtab="photos">6. Wall Photos &amp; Art</button>
             <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-gardens" id="vtab-btn-gardens" data-vtab="gardens">7. Gardens &amp; Plants</button>
+            <button type="button" class="vastu-guide-tab" role="tab" aria-selected="false" aria-controls="vtab-remedies" id="vtab-btn-remedies" data-vtab="remedies">8. Remedies &amp; Checklist</button>
           </div>
 
           <!-- TAB 1: PLOT / LAND SHAPE & SLOPE -->
@@ -968,6 +1043,16 @@
           </div>
           <!-- TAB 6: WHICH PHOTOS & WALL ART TO PLACE ON WHICH WALL -->
           <div class="vastu-guide-panel" role="tabpanel" id="vtab-photos" aria-labelledby="vtab-btn-photos">
+            <div class="vastu-photo-pair">
+              <figure class="vastu-photo-fig">
+                <img src="assets/images/vastu-wall-art-east.jpg" width="960" height="720" loading="lazy" decoding="async" alt="East-facing Indian living room wall with framed golden rising sun above seven running white horses moving inward" />
+                <figcaption><strong>East Wall Art Example (Indra)</strong>Golden rising sun and seven running white horses moving inward toward the room center on cream &amp; soft sage walls.</figcaption>
+              </figure>
+              <figure class="vastu-photo-fig">
+                <img src="assets/images/vastu-wall-art-sw.jpg" width="960" height="720" loading="lazy" decoding="async" alt="South-West Indian lounge wall with serene earthy mountain landscape painting above teakwood sideboard" />
+                <figcaption><strong>South-West Wall Art Example (Nairutya)</strong>Calm, grounded mountain landscape framed in warm teak on a taupe-beige wall to support stability and harmony.</figcaption>
+              </figure>
+            </div>
             <div class="vastu-info-grid">
               <div class="vastu-info-card highlight-green">
                 <h3>🌊 North Wall (Water · Kuber) <span class="vastu-chip-tag good">Flow &amp; Prosperity</span></h3>
@@ -1014,6 +1099,16 @@
 
           <!-- TAB 7: TYPES OF GARDENS & AUSPICIOUS PLANTS -->
           <div class="vastu-guide-panel" role="tabpanel" id="vtab-gardens" aria-labelledby="vtab-btn-gardens">
+            <div class="vastu-photo-pair">
+              <figure class="vastu-photo-fig">
+                <img src="assets/images/vastu-front-garden.jpg" width="960" height="720" loading="lazy" decoding="async" alt="North-East Indian front courtyard garden with raised terracotta Tulsi Vrindavan planter, marigold, and jasmine flowers" />
+                <figcaption><strong>Front Courtyard &amp; Tulsi Garden (North / East)</strong>Raised terracotta Tulsi Vrindavan, low green lawn, marigold &amp; white jasmine lining a bright sunlit stone entry path.</figcaption>
+              </figure>
+              <figure class="vastu-photo-fig">
+                <img src="assets/images/vastu-balcony-herbs.jpg" width="960" height="720" loading="lazy" decoding="async" alt="East-facing Indian apartment balcony herb garden with tulsi, mint, aloe vera, lucky bamboo, and upward-trained money plant" />
+                <figcaption><strong>Balcony &amp; Herb Garden (East / North)</strong>Healthy tulsi, mint, aloe vera, lucky bamboo, and money plant trained upward on a trellis against soft mint &amp; ivory walls.</figcaption>
+              </figure>
+            </div>
             <div class="vastu-info-grid">
               <div class="vastu-info-card highlight-green">
                 <h3>🌿 Front Lawn &amp; Courtyard Garden <span class="vastu-chip-tag good">North · East · NE</span></h3>
@@ -1049,6 +1144,40 @@
                   <li>Avoid milky-sap plants (like euphorbia/crown of thorns) and immediately remove <strong>dead, dried, or wilting</strong> leaves and pots.</li>
                   <li>Never let heavy creepers choke or block the main entrance gate or front nameplate.</li>
                 </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 8: ZERO-DEMOLITION REMEDIES & PRE-PAINTING CHECKLIST -->
+          <div class="vastu-guide-panel" role="tabpanel" id="vtab-remedies" aria-labelledby="vtab-btn-remedies">
+            <div class="vastu-info-grid">
+              <div class="vastu-info-card highlight-green">
+                <h3>🎨 Easy Paint Remedies (No Demolition) <span class="vastu-chip-tag good">Rented / Flats</span></h3>
+                <ul>
+                  <li><strong>Kitchen not in South-East:</strong> Paint a soft warm cream, peach, or pale yellow wall behind the stove to keep warmth balanced without structural changes.</li>
+                  <li><strong>Dark / narrow North or East room:</strong> Use light-reflecting ivory, soft mint, or pale cream emulsion with warm LED lighting to lift natural brightness.</li>
+                  <li><strong>Missing or cut corner:</strong> Use calm light walls, clean soft illumination, and a small healthy plant pot (or tasteful mirror on North/East wall) to restore visual balance.</li>
+                  <li><strong>Master bedroom outside South-West:</strong> Anchor the headboard wall in warm taupe, dusty rose, or muted terracotta blush for grounded restful sleep.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-terra">
+                <h3>✅ Pre-Painting &amp; Griha Pravesh Checklist</h3>
+                <ul>
+                  <li>Repair hairline cracks, seepage, and damp patches first (fresh smooth walls are key to a welcoming home).</li>
+                  <li>Apply primer and wall putty cleanly before 2–3 coats of low-VOC interior emulsion for healthier indoor air.</li>
+                  <li>Start exterior painting in dry weather; choose heat-reflective ivory, cream, or soft sage for Indian summers.</li>
+                  <li>Refresh the main entrance door, threshold, and nameplate before moving in or hosting family celebrations.</li>
+                  <li>Keep doors, hinges, taps, and light fixtures squeak-free and leak-free once painting finishes.</li>
+                </ul>
+              </div>
+              <div class="vastu-info-card highlight-green" style="grid-column:1 / -1;">
+                <h3>📄 Save or Print This Vaastu Home Guide</h3>
+                <p>Keep a clean reference copy of plot guidelines, the 9-zone room grid, corner placements, wall art tips, gardens, and directional colours handy while talking with your painter, architect, or family.</p>
+                <div class="flex-wrap vastu-no-print" style="gap:10px;margin-top:8px;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="window.print()" style="min-height:44px;">🖨️ Print / Save PDF Guide</button>
+                  <a href="paint-calculator.html" class="btn btn-outline btn-sm" style="min-height:44px;">Open Paint Quantity Calculator →</a>
+                  <a href="photo-painting-studio.html" class="btn btn-terracotta btn-sm" style="min-height:44px;">Test Colours on My Photo →</a>
+                </div>
               </div>
             </div>
           </div>
@@ -1200,7 +1329,7 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261227b" defer></script>
+  <script src="assets/js/site.js?v=20261227c" defer></script>
   <script src="assets/js/data.js?v=20261225b" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {

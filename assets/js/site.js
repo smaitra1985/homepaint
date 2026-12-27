@@ -65,7 +65,11 @@
     "assets/images/vastu-pooja-room.jpg": [1080, 810],
     "assets/images/vastu-study-room.jpg": [1080, 810],
     "assets/images/vastu-dining-room.jpg": [1080, 810],
-    "assets/images/vastu-exterior-entrance.jpg": [1080, 810]
+    "assets/images/vastu-exterior-entrance.jpg": [1080, 810],
+    "assets/images/vastu-wall-art-east.jpg": [960, 720],
+    "assets/images/vastu-wall-art-sw.jpg": [960, 720],
+    "assets/images/vastu-front-garden.jpg": [960, 720],
+    "assets/images/vastu-balcony-herbs.jpg": [960, 720]
   };
 
   function imgDimAttrs(src) {
