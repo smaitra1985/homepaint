@@ -34,17 +34,23 @@ window.HP_ANALYTICS = {
     document.head.appendChild(meta);
   }
 
-  // Load Google Analytics 4 (gtag.js) only when explicitly enabled with a valid G- ID
+  // Load Google Analytics 4 (gtag.js) only when explicitly enabled with a valid G- ID.
+  // Reuse the existing gtag.js loader if Google Ads (AW-...) already loaded it in <head>.
   if (cfg.enabled && /^G-[A-Z0-9]+$/i.test(String(cfg.gaMeasurementId || "").trim())) {
     const id = String(cfg.gaMeasurementId).trim();
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(s);
+    const hasGtagLoader = !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    if (!hasGtagLoader) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+    }
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+    }
     window.gtag("config", id, { anonymize_ip: true });
   }
 })();
