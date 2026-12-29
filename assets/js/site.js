@@ -79,7 +79,9 @@
     "assets/images/guide-wall-maintenance.jpg": [960, 720],
     "assets/images/guide-snow-house-care.jpg": [960, 720],
     "assets/images/guide-heat-house-care.jpg": [960, 720],
-    "assets/images/guide-rainy-monsoon-care.jpg": [960, 720]
+    "assets/images/guide-rainy-monsoon-care.jpg": [960, 720],
+    "assets/images/guide-putty-design-trowel.jpg": [960, 720],
+    "assets/images/guide-paint-design-geometric.jpg": [960, 720]
   };
 
   function imgDimAttrs(src) {
@@ -259,6 +261,7 @@
                   <div class="nav-mega-heading">Paint Types, Surfaces &amp; Care</div>
                   <a href="paint-types-and-care-guide.html" role="menuitem">Paint Types &amp; Care Guide<span>Complete illustrated homeowner handbook</span></a>
                   <a href="paint-types-and-care-guide.html#types-of-painting" role="menuitem">Types of Painting &amp; Putty<span>Emulsion, distemper, cement &amp; acrylic putty</span></a>
+                  <a href="paint-types-and-care-guide.html#putty-designs" role="menuitem">Putty &amp; Wall Painting Designs<span>Wave, brick, ombre, stripes &amp; geometric art</span></a>
                   <a href="paint-types-and-care-guide.html#types-of-brushes" role="menuitem">Brushes, Rollers &amp; Uses<span>Flat, trim, foam, round, fan &amp; sponge</span></a>
                   <a href="paint-types-and-care-guide.html#types-of-door-paints" role="menuitem">Door, Floor &amp; Enamel Paints<span>PU, wood stain, epoxy &amp; anti-rust metal</span></a>
                   <a href="paint-types-and-care-guide.html#home-maintenance" role="menuitem">House, Wall, Door &amp; Floor Care<span>Cleaning, touch-ups &amp; recoat cycles</span></a>

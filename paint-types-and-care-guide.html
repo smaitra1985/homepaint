@@ -27,7 +27,7 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261229a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261229b" />
   <link rel="icon" type="image/png" href="assets/images/logo-homepaintingtool.png" />
   <link rel="apple-touch-icon" href="assets/images/logo-homepaintingtool.png" />
   <link rel="manifest" href="site.webmanifest" />
@@ -330,6 +330,82 @@
         break-inside: avoid;
       }
     }
+
+    /* Visual CSS swatch previews for Putty & Wall Painting Designs */
+    .design-preview {
+      height: 82px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dp-wave {
+      background: repeating-radial-gradient(circle at 0 50%, #F2ECE1 0, #F2ECE1 8px, #E3D9C7 9px, #EFE8DB 14px);
+    }
+    .dp-trowel {
+      background: linear-gradient(125deg, #F5F0E6 0%, #DFD5C3 38%, #F4EEE3 68%, #D8CCB7 100%);
+    }
+    .dp-brick {
+      background-color: #D7CCB9;
+      background-image:
+        linear-gradient(335deg, #F3EDE2 23px, transparent 23px),
+        linear-gradient(155deg, #EFE8DA 23px, transparent 23px),
+        linear-gradient(335deg, #F3EDE2 23px, transparent 23px),
+        linear-gradient(155deg, #EFE8DA 23px, transparent 23px);
+      background-size: 58px 42px;
+      background-position: 0 2px, 4px 23px, 29px 23px, 34px 2px;
+    }
+    .dp-grooved {
+      background: repeating-linear-gradient(135deg, #EFE8DA 0 18px, #D6CBB8 18px 21px, #F6F1E8 21px 39px);
+    }
+    .dp-floral {
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,0.75) 0 12px, transparent 13px),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.7) 0 14px, transparent 15px),
+        radial-gradient(circle at 50% 50%, rgba(196,181,160,0.45) 0 20px, transparent 21px),
+        #EDE5D7;
+    }
+    .dp-venetian {
+      background:
+        radial-gradient(ellipse at 20% 25%, #FAF7F2 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, #C9BEA9 0%, transparent 55%),
+        linear-gradient(110deg, #E8E0D2, #F4EFE6 45%, #D5C8B2 72%, #EDE7DB);
+    }
+    .dp-ombre {
+      background: linear-gradient(180deg, #FAF7F2 0%, #DFEAE2 52%, #7E9A87 100%);
+    }
+    .dp-twotone {
+      background: linear-gradient(180deg, #FAF7F2 0 54%, #2B5340 54% 100%);
+    }
+    .dp-stripes {
+      background: repeating-linear-gradient(90deg, #F5EFE6 0 22px, #C78269 22px 44px);
+    }
+    .dp-geo {
+      background:
+        linear-gradient(125deg, #1E4434 0 38%, transparent 38%),
+        linear-gradient(235deg, #B86144 0 34%, transparent 34%),
+        linear-gradient(180deg, #F4EFE6 0 100%);
+    }
+    .dp-arch {
+      background:
+        radial-gradient(circle at 50% 98%, #B86144 0 56px, transparent 57px),
+        linear-gradient(180deg, #F5EFE6 0 100%);
+    }
+    .dp-sponge {
+      background:
+        radial-gradient(circle at 22% 30%, rgba(143,163,149,0.52) 0 26px, transparent 42px),
+        radial-gradient(circle at 68% 45%, rgba(184,97,68,0.28) 0 28px, transparent 46px),
+        radial-gradient(circle at 42% 80%, rgba(114,142,123,0.45) 0 24px, transparent 40px),
+        #F2ECE1;
+    }
+    .dp-mandala {
+      background:
+        repeating-conic-gradient(from 0deg at 50% 50%, #F2ECE1 0deg 15deg, rgba(184,97,68,0.28) 15deg 30deg);
+    }
+    .dp-metallic {
+      background: linear-gradient(120deg, #C7A46B 0%, #F2E2BD 32%, #9A7742 58%, #E6CFA0 82%, #8C6A37 100%);
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -343,14 +419,16 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Types of House Painting", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-painting" },
         { "@type": "ListItem", "position": 2, "name": "Types of Wall Putty & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-putty" },
-        { "@type": "ListItem", "position": 3, "name": "Types of Brushes, Rollers & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-brushes" },
-        { "@type": "ListItem", "position": 4, "name": "Types of Door Paints & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-door-paints" },
-        { "@type": "ListItem", "position": 5, "name": "Floor Paints & Coatings", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#floor-paints" },
-        { "@type": "ListItem", "position": 6, "name": "Enamel Paints & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#enamel-paints" },
-        { "@type": "ListItem", "position": 7, "name": "House Colour, Wall, Door & Floor Maintenance", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#home-maintenance" },
-        { "@type": "ListItem", "position": 8, "name": "Snow Climate Colours & Winter Paint Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#snow-colors-care" },
-        { "@type": "ListItem", "position": 9, "name": "Heat-Reflective Paint & Hot-Summer Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#heat-paint-care" },
-        { "@type": "ListItem", "position": 10, "name": "Rainy & Monsoon Paint Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#rainy-monsoon-care" }
+        { "@type": "ListItem", "position": 3, "name": "Types of Putty Designs for Walls", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#putty-designs" },
+        { "@type": "ListItem", "position": 4, "name": "Types of Wall Painting Designs", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#painting-designs" },
+        { "@type": "ListItem", "position": 5, "name": "Types of Brushes, Rollers & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-brushes" },
+        { "@type": "ListItem", "position": 6, "name": "Types of Door Paints & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#types-of-door-paints" },
+        { "@type": "ListItem", "position": 7, "name": "Floor Paints & Coatings", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#floor-paints" },
+        { "@type": "ListItem", "position": 8, "name": "Enamel Paints & Uses", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#enamel-paints" },
+        { "@type": "ListItem", "position": 9, "name": "House Colour, Wall, Door & Floor Maintenance", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#home-maintenance" },
+        { "@type": "ListItem", "position": 10, "name": "Snow Climate Colours & Winter Paint Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#snow-colors-care" },
+        { "@type": "ListItem", "position": 11, "name": "Heat-Reflective Paint & Hot-Summer Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#heat-paint-care" },
+        { "@type": "ListItem", "position": 12, "name": "Rainy & Monsoon Paint Care", "url": "https://homepaintingtool.com/paint-types-and-care-guide.html#rainy-monsoon-care" }
       ]
     }
   }
@@ -438,6 +516,8 @@
       <nav class="guide-jump-bar" aria-label="Jump to guide topic">
         <a href="#types-of-painting">Types of Painting</a>
         <a href="#types-of-putty">Wall Putty</a>
+        <a href="#putty-designs">Putty Designs</a>
+        <a href="#painting-designs">Painting Designs</a>
         <a href="#types-of-brushes">Brushes &amp; Rollers</a>
         <a href="#types-of-door-paints">Door Paints</a>
         <a href="#floor-paints">Floor Paints</a>
@@ -595,6 +675,134 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </article>
+
+        <!-- 2B. TYPES OF PUTTY DESIGNS FOR WALLS -->
+        <article id="putty-designs" class="topic-feature">
+          <div class="topic-split">
+            <div class="topic-photo">
+              <img src="assets/images/guide-putty-design-trowel.jpg" alt="Warm cream-ivory wall with combed wave-ridge and trowel-sculpted decorative putty texture catching diagonal sunlight" width="960" height="720" loading="lazy" decoding="async" />
+              <p class="topic-caption">Sculpted wave and trowel putty textures turn a plain feature wall into soft architectural art.</p>
+            </div>
+            <div class="topic-content">
+              <span class="eyebrow">02B · Textured Reliefs</span>
+              <h2>Types of Putty Designs for Walls</h2>
+              <p>Beyond smooth levelling, white cement and acrylic putty can be combed, trowelled, or stencilled while still damp to create durable 3D feature walls behind TV units, beds, and foyers.</p>
+              <ul style="padding-left:18px;font-size:0.9rem;color:var(--text-muted);line-height:1.58;">
+                <li><strong>Best paint over putty art:</strong> Matte or soft-sheen acrylic emulsion highlights gentle shadows; metallic glaze accentuates raised ridges.</li>
+                <li><strong>Care tip:</strong> Vacuum with a soft brush attachment — textured relief collects dust slightly faster than flat walls, so avoid deep grooves in dusty hallways.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-subgrid cols-3">
+            <div class="mini-spec-card">
+              <div class="design-preview dp-wave" aria-hidden="true"></div>
+              <h3>Combed / Wave Ridge</h3>
+              <p>Swept in arcs or straight parallel grooves using a notched trowel or putty comb before drying.</p>
+              <span class="spec-meta">Tool: Notched comb · TV &amp; foyer walls</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-trowel" aria-hidden="true"></div>
+              <h3>Rustic Trowel / Knockdown</h3>
+              <p>Layered overlapping trowel strokes flattened softly for a warm Mediterranean or earthy wabi-sabi look.</p>
+              <span class="spec-meta">Tool: Steel trowel · Living rooms</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-brick" aria-hidden="true"></div>
+              <h3>Faux Brick / Stone Relief</h3>
+              <p>Thick putty applied through masking tape or brick stencils creates painted brick walls at a fraction of stone cost.</p>
+              <span class="spec-meta">Tool: Tape / stencil · Cafes &amp; balconies</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-grooved" aria-hidden="true"></div>
+              <h3>Geometric / 3D Linear Grooves</h3>
+              <p>Taped diagonal stripes or fluted panels sculpted with straight edges for sleek modern Indian flats.</p>
+              <span class="spec-meta">Tool: Masking tape · Dining &amp; entry</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-floral" aria-hidden="true"></div>
+              <h3>Floral / Embossed Stencil</h3>
+              <p>Raised botanical or mandala motifs trowelled through thick stencil sheets, then sanded lightly and topcoated.</p>
+              <span class="spec-meta">Tool: 3D stencil · Pooja &amp; bedrooms</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-venetian" aria-hidden="true"></div>
+              <h3>Smooth Venetian / Marble Skim</h3>
+              <p>Ultra-fine burnished putty layers sealed with clear wax/glaze for subtle cloud-like marble movement.</p>
+              <span class="spec-meta">Tool: Steel float · Luxury lounges</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2C. TYPES OF WALL PAINTING DESIGNS -->
+        <article id="painting-designs" class="topic-feature">
+          <div class="topic-split reverse">
+            <div class="topic-photo">
+              <img src="assets/images/guide-paint-design-geometric.jpg" alt="Modern living room accent wall with crisp geometric tape painting design in cream, sage-forest green, and terracotta" width="960" height="720" loading="lazy" decoding="async" />
+              <p class="topic-caption">Painter's tape, arches, ombre blends, and colour blocking give rooms character without heavy panelling.</p>
+            </div>
+            <div class="topic-content">
+              <span class="eyebrow">02C · Creative Wall Patterns</span>
+              <h2>Types of Wall Painting Designs &amp; Ideas</h2>
+              <p>You can create designer accent walls using everyday roller, brush, sponge, and masking-tape techniques — and test combinations virtually on your own photo before buying paint.</p>
+              <div class="flex-wrap mt-3 no-print" style="gap:8px;">
+                <a href="photo-painting-studio.html?sample=living&amp;brush=sponge" class="btn btn-primary btn-sm">Preview Wall Patterns in Studio →</a>
+                <a href="colour-combination-generator.html" class="btn btn-outline btn-sm">Build 2–3 Colour Combos</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-subgrid cols-4">
+            <div class="mini-spec-card">
+              <div class="design-preview dp-ombre" aria-hidden="true"></div>
+              <h3>Ombre / Gradient Fade</h3>
+              <p>Soft transition from pale cream at the ceiling into deeper sage, sky blue, or clay near the floor.</p>
+              <span class="spec-meta">Best for: Bedrooms &amp; kids rooms</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-twotone" aria-hidden="true"></div>
+              <h3>Two-Tone Half Wall</h3>
+              <p>Darker washable shade on the lower 3–4 ft hides scuffs while bright cream above keeps rooms airy.</p>
+              <span class="spec-meta">Best for: Hallways &amp; dining rooms</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-stripes" aria-hidden="true"></div>
+              <h3>Vertical / Horizontal Stripes</h3>
+              <p>Vertical bands visually raise low ceilings; wide horizontal bands make narrow rooms feel broader.</p>
+              <span class="spec-meta">Best for: Small rooms &amp; stairs</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-geo" aria-hidden="true"></div>
+              <h3>Geometric Tape Colour Block</h3>
+              <p>Crisp triangles, hexagons, or intersecting angles combining 60-30-10 base, secondary, and accent colours.</p>
+              <span class="spec-meta">Best for: Living &amp; study walls</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-arch" aria-hidden="true"></div>
+              <h3>Painted Arch / Headboard</h3>
+              <p>A rounded painted arch frames a bed, reading nook, or entryway console with minimal paint.</p>
+              <span class="spec-meta">Best for: Rental &amp; studio flats</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-sponge" aria-hidden="true"></div>
+              <h3>Sponge / Limewash Cloud</h3>
+              <p>Dabbed sea-sponge or cross-brushed mineral wash creates breathable, velvety depth that hides small marks.</p>
+              <span class="spec-meta">Best for: Master lounges &amp; foyers</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-mandala" aria-hidden="true"></div>
+              <h3>Stencil &amp; Mandala Accent</h3>
+              <p>Repeating geometric, jaali, or floral stencil patterns add artisanal charm behind sofas or pooja niches.</p>
+              <span class="spec-meta">Best for: Traditional Indian homes</span>
+            </div>
+            <div class="mini-spec-card">
+              <div class="design-preview dp-metallic" aria-hidden="true"></div>
+              <h3>Metallic / Pearl Swirl</h3>
+              <p>Subtle gold, champagne, or copper topcoat glazed over warm neutral base paint for festive evening glow.</p>
+              <span class="spec-meta">Best for: Feature &amp; TV walls</span>
+            </div>
           </div>
         </article>
 
@@ -1110,6 +1318,6 @@
 
   <script src="assets/js/ads-config.js" defer></script>
   <script src="assets/js/analytics-config.js" defer></script>
-  <script src="assets/js/site.js?v=20261229a" defer></script>
+  <script src="assets/js/site.js?v=20261229b" defer></script>
 </body>
 </html>
