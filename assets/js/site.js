@@ -69,7 +69,17 @@
     "assets/images/vastu-wall-art-east.jpg": [960, 720],
     "assets/images/vastu-wall-art-sw.jpg": [960, 720],
     "assets/images/vastu-front-garden.jpg": [960, 720],
-    "assets/images/vastu-balcony-herbs.jpg": [960, 720]
+    "assets/images/vastu-balcony-herbs.jpg": [960, 720],
+    "assets/images/guide-paint-types.jpg": [960, 720],
+    "assets/images/guide-wall-putty.jpg": [960, 720],
+    "assets/images/guide-brushes-rollers.jpg": [960, 720],
+    "assets/images/guide-door-paints.jpg": [960, 720],
+    "assets/images/guide-floor-paints.jpg": [960, 720],
+    "assets/images/guide-enamel-paint.jpg": [960, 720],
+    "assets/images/guide-wall-maintenance.jpg": [960, 720],
+    "assets/images/guide-snow-house-care.jpg": [960, 720],
+    "assets/images/guide-heat-house-care.jpg": [960, 720],
+    "assets/images/guide-rainy-monsoon-care.jpg": [960, 720]
   };
 
   function imgDimAttrs(src) {
@@ -244,14 +254,25 @@
               <button type="button" class="nav-dropdown-btn" aria-expanded="false">
                 Guides <span aria-hidden="true" style="font-size:0.7em">▾</span>
               </button>
-              <div class="nav-dropdown-menu align-right" role="menu">
-                <div class="nav-mega-heading">Learn &amp; Support</div>
-                <a href="painting-guides.html" role="menuitem">All 12 Painting Guides<span>Tips, prep, finishes &amp; Indian weather</span></a>
-                <a href="painting-guides.html#primer-versus-putty" role="menuitem">Primer vs Wall Putty</a>
-                <a href="painting-guides.html#matte-satin-gloss-finishes" role="menuitem">Matte vs Satin vs Gloss</a>
-                <a href="about-us.html" role="menuitem" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px;">About Us</a>
-                <a href="contact-us.html" role="menuitem">Contact Us</a>
-                <a href="privacy-policy.html" role="menuitem">Privacy Policy &amp; Disclaimer</a>
+              <div class="nav-dropdown-menu mega-2 align-right" role="menu">
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Paint Types, Surfaces &amp; Care</div>
+                  <a href="paint-types-and-care-guide.html" role="menuitem">Paint Types &amp; Care Guide<span>Complete illustrated homeowner handbook</span></a>
+                  <a href="paint-types-and-care-guide.html#types-of-painting" role="menuitem">Types of Painting &amp; Putty<span>Emulsion, distemper, cement &amp; acrylic putty</span></a>
+                  <a href="paint-types-and-care-guide.html#types-of-brushes" role="menuitem">Brushes, Rollers &amp; Uses<span>Flat, trim, foam, round, fan &amp; sponge</span></a>
+                  <a href="paint-types-and-care-guide.html#types-of-door-paints" role="menuitem">Door, Floor &amp; Enamel Paints<span>PU, wood stain, epoxy &amp; anti-rust metal</span></a>
+                  <a href="paint-types-and-care-guide.html#home-maintenance" role="menuitem">House, Wall, Door &amp; Floor Care<span>Cleaning, touch-ups &amp; recoat cycles</span></a>
+                  <a href="paint-types-and-care-guide.html#snow-colors-care" role="menuitem">Snow, Heat &amp; Monsoon Care<span>Climate colours &amp; seasonal protection</span></a>
+                </div>
+                <div class="nav-mega-col">
+                  <div class="nav-mega-heading">Articles &amp; Support</div>
+                  <a href="painting-guides.html" role="menuitem">All 12 Painting Guides<span>Tips, prep, finishes &amp; Indian weather</span></a>
+                  <a href="painting-guides.html#primer-versus-putty" role="menuitem">Primer vs Wall Putty</a>
+                  <a href="painting-guides.html#matte-satin-gloss-finishes" role="menuitem">Matte vs Satin vs Gloss</a>
+                  <a href="about-us.html" role="menuitem" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px;">About Us</a>
+                  <a href="contact-us.html" role="menuitem">Contact Us</a>
+                  <a href="privacy-policy.html" role="menuitem">Privacy Policy &amp; Disclaimer</a>
+                </div>
               </div>
             </div>
           </nav>
@@ -373,6 +394,13 @@
           <div class="mobile-acc">
             <button type="button" class="mobile-acc-btn" aria-expanded="false">Guides &amp; Policies <span class="caret">▾</span></button>
             <div class="mobile-acc-panel">
+              <div class="mobile-acc-sublabel">Paint Types &amp; Weather Care</div>
+              <a href="paint-types-and-care-guide.html">Paint Types &amp; Care Guide (Photos)</a>
+              <a href="paint-types-and-care-guide.html#types-of-putty">Types of Putty &amp; Brushes</a>
+              <a href="paint-types-and-care-guide.html#types-of-door-paints">Door, Floor &amp; Enamel Paints</a>
+              <a href="paint-types-and-care-guide.html#home-maintenance">Wall, Door &amp; Floor Maintenance</a>
+              <a href="paint-types-and-care-guide.html#snow-colors-care">Snow, Heat &amp; Monsoon Care</a>
+              <div class="mobile-acc-sublabel">Articles &amp; Info</div>
               <a href="painting-guides.html">All 12 Painting Guides</a>
               <a href="about-us.html">About Us</a>
               <a href="contact-us.html">Contact Us</a>
@@ -500,6 +528,7 @@
                 <li><a href="paint-calculator.html">Paint Calculator</a></li>
                 <li><a href="wall-area-calculator.html">Wall Area Calculator</a></li>
                 <li><a href="painting-cost-calculator.html">Painting Cost Calculator</a></li>
+                <li><a href="paint-types-and-care-guide.html">Paint Types &amp; Care Guide</a></li>
                 <li><a href="painting-guides.html">Painting Guides &amp; Tips</a></li>
               </ul>
             </div>
